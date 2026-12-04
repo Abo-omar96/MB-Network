@@ -412,6 +412,34 @@
       color: var(--text);
     }
 
+    .quick-actions .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.22);
+    }
+
+    .quick-actions .btn-danger {
+      background: linear-gradient(135deg, #fb7185, #dc2626);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(220, 38, 38, 0.18);
+    }
+
+    .quick-actions .btn {
+      border: none;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+
+    .quick-actions .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .report-filter-card {
+      border-color: rgba(129, 140, 248, 0.18);
+      background:
+        linear-gradient(135deg, rgba(129, 140, 248, 0.06), transparent 42%),
+        var(--surface);
+    }
+
     body.dark .form-group label,
     body.dark th {
       color: #cbd5e1;
@@ -421,6 +449,13 @@
       position: relative;
       overflow: hidden;
       min-height: 128px;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 38px rgba(79, 70, 229, 0.12);
+      border-color: rgba(129, 140, 248, 0.55);
     }
 
     .kpi-card::after {
@@ -434,9 +469,82 @@
       background: var(--primary-soft);
     }
 
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #818cf8, #4f46e5);
+    }
+
+    .kpi-card.sales-card::before {
+      background: linear-gradient(90deg, #818cf8, #22d3ee);
+    }
+
+    .kpi-card.expense-card::before {
+      background: linear-gradient(90deg, #fb7185, #ef4444);
+    }
+
+    .kpi-card.warning-card::before {
+      background: linear-gradient(90deg, #fbbf24, #f97316);
+    }
+
+    .kpi-card.assets-card::before {
+      background: linear-gradient(90deg, #34d399, #10b981);
+    }
+
+    .kpi-card.negative-card::before {
+      background: linear-gradient(90deg, #fb7185, #dc2626);
+    }
+
+    .kpi-card.negative-card {
+      background: linear-gradient(135deg, var(--surface) 68%, rgba(220, 38, 38, 0.08));
+    }
+
+    .kpi-card.sales-card {
+      background: linear-gradient(135deg, var(--surface) 68%, rgba(79, 70, 229, 0.06));
+    }
+
+    .kpi-card.expense-card {
+      background: linear-gradient(135deg, var(--surface) 68%, rgba(239, 68, 68, 0.06));
+    }
+
+    .kpi-card.warning-card {
+      background: linear-gradient(135deg, var(--surface) 68%, rgba(245, 158, 11, 0.06));
+    }
+
+    .kpi-card.assets-card {
+      background: linear-gradient(135deg, var(--surface) 68%, rgba(16, 185, 129, 0.06));
+    }
+
+    .kpi-val {
+      transition: transform .18s ease;
+    }
+
+    .kpi-card:hover .kpi-val {
+      transform: scale(1.025);
+    }
+
     .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
     .kpi-val { font-size: 22px; font-weight: 800; margin: 6px 0 4px; }
     .kpi-sub { font-size: 11px; color: var(--muted); }
+
+    .main,
+    .card,
+    .table-wrap,
+    .topbar,
+    .topbar-actions,
+    .grid-4,
+    .grid-2,
+    .grid-pos {
+      min-width: 0;
+    }
+
+    .quick-actions,
+    .quick-actions .btn,
+    .global-sync-button {
+      box-sizing: border-box;
+    }
 
     .form-grid {
       display: grid;
@@ -559,6 +667,14 @@
 
     .modal-header h3 { margin: 0; font-size: 16px; }
 
+    @media (max-width: 1200px) {
+      .app { grid-template-columns: 240px 1fr; }
+      .main { padding-inline: 20px; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-pos { grid-template-columns: 1fr 1fr; }
+      .sidebar { padding-inline: 10px; }
+    }
+
     @media (max-width: 980px) {
       .app { grid-template-columns: 1fr; }
       .sidebar {
@@ -627,6 +743,29 @@
         align-items: stretch;
         margin-bottom: 14px;
       }
+      .topbar-actions {
+        display: flex;
+        width: 100%;
+      }
+      .global-sync-button {
+        width: 100%;
+        justify-content: center;
+      }
+      .quick-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .quick-actions .btn {
+        width: 100%;
+        min-width: 0 !important;
+      }
+      .kpi-card {
+        min-width: 0;
+      }
+      .kpi-card:hover {
+        transform: none;
+      }
       .page-title h2 { font-size: 19px; }
       .page-title p { font-size: 12px; }
       .topbar-actions {
@@ -685,6 +824,19 @@
       .grid-4 { grid-template-columns: 1fr; }
       .topbar-actions { grid-template-columns: 1fr; }
       .topbar-actions .btn:last-child { grid-column: auto; }
+      .quick-actions {
+        grid-template-columns: 1fr !important;
+      }
+      .quick-actions .btn {
+        min-height: 44px;
+      }
+      .card h3 {
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .customer-search-box input {
+        padding-inline: 38px 62px;
+      }
       .brand p { display: none; }
       .nav {
         display: grid;
@@ -697,6 +849,14 @@
       .sidebar, .topbar, .btn, .action-btns, .import-box { display: none !important; }
       body { background: #fff; }
       .card { box-shadow: none; border: none; }
+    }
+
+    @media (hover: none) {
+      .kpi-card:hover,
+      .quick-actions .btn:hover {
+        transform: none;
+        filter: none;
+      }
     }
   </style>
 </head>
@@ -1205,7 +1365,7 @@
           </button>
         </div>
 
-        <div class="card" style="margin-bottom:18px;">
+        <div class="card report-filter-card" style="margin-bottom:18px;">
           <h3>فلتر إجمالي المبيعات</h3>
           <div class="form-grid">
             <div class="form-group">
@@ -1233,22 +1393,22 @@
         </div>
 
         <div class="grid-4">
-          <div class="card kpi-card">
+          <div class="card kpi-card sales-card">
             <div class="kpi-label">إجمالي الفواتير المسجلة</div>
             <div class="kpi-val">${formatMoney(m.salesTotal)}</div>
             <div class="kpi-sub">عدد الفواتير: ${state.invoices.length}</div>
           </div>
-          <div class="card kpi-card">
+          <div class="card kpi-card expense-card">
             <div class="kpi-label">إجمالي المصروفات</div>
             <div class="kpi-val" style="color:var(--danger)">${formatMoney(m.expenses)}</div>
             <div class="kpi-sub">عدد الحركات: ${(state.expenses || []).length}</div>
           </div>
-          <div class="card kpi-card">
+          <div class="card kpi-card warning-card">
             <div class="kpi-label">تذاكر صيانة وتركيب نشطة</div>
             <div class="kpi-val" style="color:var(--warning)">${m.openTickets}</div>
             <div class="kpi-sub">إجمالي التذاكر: ${state.tickets.length}</div>
           </div>
-          <div class="card kpi-card">
+          <div class="card kpi-card ${m.netAssets < 0 ? 'negative-card' : 'assets-card'}">
             <div class="kpi-label">صافي الأصول التقديري</div>
             <div class="kpi-val" style="color:${m.netAssets < 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(m.netAssets)}</div>
             <div class="kpi-sub">النقدية: ${formatMoney(m.cashOnHand)}</div>
@@ -2625,14 +2785,14 @@
       const total = filteredExpenses.reduce((s, x) => s + Number(x.amount || 0), 0);
       el.innerHTML = `
         <div class="grid-4">
-          <div class="card kpi-card">
+          <div class="card kpi-card expense-card">
             <div class="kpi-label">إجمالي المصروفات</div>
             <div class="kpi-val" id="expenseFilteredTotal" style="color:var(--danger)">${formatMoney(total)}</div>
             <div class="kpi-sub">${expenses.length} حركة مسجلة</div>
           </div>
         </div>
 
-        <div class="card" style="margin-bottom:18px;">
+        <div class="card report-filter-card" style="margin-bottom:18px;">
           <h3>فلتر المصروفات</h3>
           <div class="form-grid">
             <div class="form-group">
@@ -2928,10 +3088,10 @@
     function renderTreasury(el, m) {
       el.innerHTML = `
         <div class="grid-4">
-          <div class="card"><div class="kpi-label">النقدية بالخزينة</div><div class="kpi-val">${formatMoney(m.cashOnHand)}</div></div>
-          <div class="card"><div class="kpi-label">المصروفات</div><div class="kpi-val" style="color:var(--danger)">${formatMoney(m.expenses)}</div></div>
-          <div class="card"><div class="kpi-label">العُهد المفتوحة</div><div class="kpi-val" style="color:var(--warning)">${formatMoney(m.custody)}</div></div>
-          <div class="card"><div class="kpi-label">صافي الأصول</div><div class="kpi-val" style="color:${m.netAssets < 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(m.netAssets)}</div></div>
+          <div class="card kpi-card sales-card"><div class="kpi-label">النقدية بالخزينة</div><div class="kpi-val">${formatMoney(m.cashOnHand)}</div></div>
+          <div class="card kpi-card expense-card"><div class="kpi-label">المصروفات</div><div class="kpi-val" style="color:var(--danger)">${formatMoney(m.expenses)}</div></div>
+          <div class="card kpi-card warning-card"><div class="kpi-label">العُهد المفتوحة</div><div class="kpi-val" style="color:var(--warning)">${formatMoney(m.custody)}</div></div>
+          <div class="card kpi-card ${m.netAssets < 0 ? 'negative-card' : 'assets-card'}"><div class="kpi-label">صافي الأصول</div><div class="kpi-val" style="color:${m.netAssets < 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(m.netAssets)}</div></div>
         </div>
 
         <div class="card" style="margin-bottom:18px;">
