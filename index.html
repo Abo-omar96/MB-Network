@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ميجابايت ستور — نظام الإدارة والحسابات v3</title>
+  <title>ميجابايت ستور — شبكات  v3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -958,6 +958,42 @@
       .topbar { align-items: flex-start; }
       .global-sync-button #globalSyncText { display: none; }
     }
+    .dashboard-hero { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:22px; margin-bottom:18px; border:1px solid rgba(125,211,252,.25); border-radius:20px; background:linear-gradient(120deg, rgba(14,165,233,.22), rgba(20,184,166,.12) 52%, rgba(7,17,31,.1)); overflow:hidden; position:relative; }
+    .dashboard-hero::after { content:'◌'; position:absolute; left:18px; top:-43px; color:rgba(45,212,191,.17); font-size:155px; line-height:1; }
+    .dashboard-hero > * { position:relative; z-index:1; }
+    .dashboard-eyebrow { color:#67e8f9; font-size:11px; font-weight:800; letter-spacing:.08em; }
+    .dashboard-hero h3 { margin:4px 0; font-size:21px; }
+    .dashboard-hero p { margin:0; color:var(--muted); font-size:13px; }
+    .dashboard-date { padding:8px 11px; border:1px solid rgba(125,211,252,.2); border-radius:12px; background:rgba(2,15,31,.36); color:#dff8ff; font-size:12px; font-weight:700; white-space:nowrap; }
+    .report-kpis { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+    .report-kpi { padding:15px; min-height:116px; border-radius:16px; background:linear-gradient(145deg, rgba(20,46,75,.88), rgba(7,22,40,.94)); border:1px solid var(--border); box-shadow:var(--shadow); }
+    .report-kpi .label { display:flex; justify-content:space-between; gap:6px; color:var(--muted); font-size:11px; font-weight:700; }
+    .report-kpi .value { margin-top:8px; font-size:19px; font-weight:800; overflow-wrap:anywhere; }
+    .report-kpi .meta { margin-top:3px; color:#91aac7; font-size:10px; }
+    .report-kpi .signal { width:7px; height:7px; border-radius:50%; background:#2dd4bf; box-shadow:0 0 11px #2dd4bf; flex:0 0 auto; }
+    .report-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:18px; margin-bottom:18px; }
+    .report-card { padding:18px; min-width:0; }
+    .report-card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:16px; }
+    .report-card-header h3 { margin:0; font-size:14px; }
+    .report-card-header span { color:var(--muted); font-size:11px; }
+    .trend-chart { height:190px; display:flex; align-items:flex-end; justify-content:space-between; gap:9px; padding-top:16px; border-bottom:1px solid var(--border); background:repeating-linear-gradient(to top, transparent 0, transparent 45px, rgba(148,189,231,.08) 46px); }
+    .trend-column { flex:1; height:100%; display:flex; align-items:flex-end; justify-content:center; gap:3px; min-width:0; position:relative; }
+    .trend-bar { min-width:8px; max-width:22px; width:40%; border-radius:7px 7px 2px 2px; background:linear-gradient(to top,#0284c7,#38bdf8); }
+    .trend-bar.expense { background:linear-gradient(to top,#be123c,#fb7185); }
+    .trend-label { position:absolute; bottom:-23px; color:var(--muted); font-size:10px; white-space:nowrap; }
+    .chart-legend { display:flex; gap:14px; margin-top:30px; font-size:11px; color:var(--muted); }
+    .legend-dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-left:5px; background:#38bdf8; } .legend-dot.expense { background:#fb7185; }
+    .breakdown { display:grid; gap:12px; }
+    .breakdown-row { display:grid; grid-template-columns:minmax(76px,1fr) 2fr auto; align-items:center; gap:10px; font-size:11px; }
+    .breakdown-row strong { font-size:12px; }
+    .progress-track { height:8px; overflow:hidden; border-radius:999px; background:rgba(148,189,231,.12); }
+    .progress-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg,#2dd4bf,#38bdf8); }
+    .progress-fill.warning { background:linear-gradient(90deg,#fbbf24,#fb7185); }
+    .insight-list { display:grid; gap:9px; }
+    .insight-item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 11px; border:1px solid rgba(148,189,231,.12); border-radius:12px; background:rgba(2,15,31,.21); }
+    .insight-item small { display:block; color:var(--muted); margin-top:1px; } .insight-item strong { font-size:12px; }
+    @media (max-width: 1200px) { .report-kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width: 680px) { .dashboard-hero { padding:15px; align-items:flex-start; } .dashboard-hero h3 { font-size:16px; } .dashboard-hero p { font-size:11px; } .dashboard-date { padding:6px 8px; font-size:10px; } .report-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .report-kpi { min-height:99px; padding:11px; } .report-kpi .value { font-size:15px; } .report-grid { grid-template-columns:1fr; gap:12px; } .report-card { padding:14px; } .trend-chart { height:155px; gap:5px; } .breakdown-row { grid-template-columns:74px 1fr auto; gap:6px; } }
   </style>
 </head>
 <body>
@@ -1160,6 +1196,9 @@
     }
 
     let firebaseSyncTimer = null;
+    let firebaseRealtimeSource = null;
+    let firebaseWriteInFlight = false;
+    let firebaseWriteQueued = false;
 
     function getFirebaseSettings() {
       return state.settings?.cloudEnabled
@@ -1205,21 +1244,30 @@
     function queueFirebaseSync() {
       if (!state.settings?.cloudEnabled) return;
       clearTimeout(firebaseSyncTimer);
-      firebaseSyncTimer = setTimeout(syncFirebaseNow, 700);
+      // الحفظ يتم فور اعتماد أي تغيير، لا عند إغلاق الصفحة فقط.
+      firebaseSyncTimer = setTimeout(() => syncFirebaseNow(false), 0);
     }
 
-    async function syncFirebaseNow() {
+    async function syncFirebaseNow(announce = true) {
       const endpoint = getFirebaseEndpoint();
       if (!endpoint) {
         updateCloudStatus('غير مفعل', 'warn');
         return;
       }
 
+      if (firebaseWriteInFlight) {
+        firebaseWriteQueued = true;
+        return;
+      }
+
       updateCloudStatus('جارٍ المزامنة...', 'warn');
+      firebaseWriteInFlight = true;
       let authenticatedEndpoint = endpoint;
+      const updatedAt = Math.max(Date.now(), Number(localStorage.getItem(`${STORAGE_KEY}_updatedAt`) || 0));
+      localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(updatedAt));
       const payload = {
         state: state,
-        updatedAt: Date.now()
+        updatedAt
       };
 
       try {
@@ -1232,14 +1280,63 @@
         });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         updateCloudStatus('متصل ومزامن', 'success');
-        showToast('تمت المزامنة السحابية');
+        if (announce) showToast('تمت المزامنة السحابية');
       } catch (error) {
         updateCloudStatus('فشل الاتصال - راجع قواعد Firebase', 'danger');
-        showToast('تعذر الاتصال بقاعدة Firebase');
+        if (announce) showToast('تعذر الاتصال بقاعدة Firebase');
+      } finally {
+        firebaseWriteInFlight = false;
+        if (firebaseWriteQueued) {
+          firebaseWriteQueued = false;
+          syncFirebaseNow(false);
+        }
       }
     }
 
-    async function loadFirebaseState() {
+    function applyCloudState(cloud, announce = false) {
+      if (!cloud?.state) return false;
+      const localUpdated = Number(localStorage.getItem(`${STORAGE_KEY}_updatedAt`) || 0);
+      const cloudUpdated = Number(cloud.updatedAt || 0);
+      // نتجاهل إشعار النسخة التي أرسلها هذا الجهاز أو أي نسخة أقدم محلياً.
+      if (cloudUpdated && cloudUpdated <= localUpdated) return false;
+      state = sanitizeState({ ...structuredClone(defaultData), ...cloud.state });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(cloudUpdated || Date.now()));
+      updateCloudStatus('محدّث لحظياً', 'success');
+      render();
+      if (announce) showToast('تم استلام تحديث من السحابة');
+      return true;
+    }
+
+    function stopFirebaseRealtimeListener() {
+      if (firebaseRealtimeSource) firebaseRealtimeSource.close();
+      firebaseRealtimeSource = null;
+    }
+
+    async function startFirebaseRealtimeListener() {
+      stopFirebaseRealtimeListener();
+      const endpoint = getFirebaseEndpoint();
+      if (!endpoint || !state.settings?.cloudEnabled || !window.EventSource) return;
+      try {
+        const token = await getFirebaseAuthToken();
+        const source = new EventSource(addFirebaseAuth(endpoint, token));
+        firebaseRealtimeSource = source;
+        const handleChange = (event) => {
+          try {
+            const change = JSON.parse(event.data);
+            if (change.path === '/' && change.data?.state) applyCloudState(change.data, true);
+            else if (change.path === '/state' || change.path === '/updatedAt' || change.path?.startsWith('/state/')) loadFirebaseState(false);
+          } catch { /* يبقى الاتصال قائماً عند وصول حدث غير متوقع */ }
+        };
+        source.addEventListener('put', handleChange);
+        source.addEventListener('patch', handleChange);
+        source.onerror = () => updateCloudStatus('إعادة اتصال بالمزامنة...', 'warn');
+      } catch {
+        updateCloudStatus('تعذر تشغيل المتابعة اللحظية', 'danger');
+      }
+    }
+
+    async function loadFirebaseState(announce = true) {
       const endpoint = getFirebaseEndpoint();
       if (!endpoint || !state.settings?.cloudEnabled) return;
 
@@ -1252,18 +1349,8 @@
         const cloud = await response.json();
 
         if (cloud?.state) {
-          const localUpdated = Number(localStorage.getItem(`${STORAGE_KEY}_updatedAt`) || 0);
-          const cloudUpdated = Number(cloud.updatedAt || 0);
-          if (!localUpdated || cloudUpdated >= localUpdated) {
-            state = sanitizeState({ ...structuredClone(defaultData), ...cloud.state });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(cloudUpdated));
-            updateCloudStatus('تم تحميل البيانات السحابية', 'success');
-            render();
-            showToast('تمت مزامنة البيانات من Firebase');
-          } else {
-            updateCloudStatus('متصل ومزامن', 'success');
-          }
+          const updated = applyCloudState(cloud, announce);
+          if (!updated) updateCloudStatus('متصل ومزامن', 'success');
         } else {
           updateCloudStatus('متصل - لا توجد بيانات سحابية', 'success');
         }
@@ -1483,110 +1570,68 @@
       enhanceMobileTables();
     }
 
+    function getDashboardReports() {
+      const now = new Date();
+      const months = Array.from({ length: 6 }, (_, index) => {
+        const date = new Date(now.getFullYear(), now.getMonth() - (5 - index), 1);
+        const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+        return { key, label: date.toLocaleDateString('ar-EG', { month: 'short' }), sales: 0, expenses: 0 };
+      });
+      const monthMap = new Map(months.map(month => [month.key, month]));
+      state.invoices.forEach(invoice => { const month = monthMap.get(String(invoice.date || '').slice(0, 7)); if (month) month.sales += Number(invoice.total || 0); });
+      (state.expenses || []).forEach(expense => { const month = monthMap.get(String(expense.date || '').slice(0, 7)); if (month) month.expenses += Number(expense.amount || 0); });
+      const categories = {};
+      (state.expenses || []).forEach(expense => { const key = expense.category || 'أخرى'; categories[key] = (categories[key] || 0) + Number(expense.amount || 0); });
+      const expenseCategories = Object.entries(categories).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      const cashSales = state.invoices.filter(invoice => invoice.method === 'cash').reduce((sum, invoice) => sum + Number(invoice.total || 0), 0);
+      const creditSales = state.invoices.filter(invoice => invoice.method === 'credit').reduce((sum, invoice) => sum + Number(invoice.total || 0), 0);
+      const ticketGroups = { new: 0, in_progress: 0, waiting_part: 0, ready: 0, delivered: 0 };
+      state.tickets.forEach(ticket => { if (ticketGroups[ticket.status] !== undefined) ticketGroups[ticket.status]++; });
+      return { months, expenseCategories, cashSales, creditSales, ticketGroups };
+    }
+
     function renderDashboard(el, m) {
       const filters = state.reportFilters || structuredClone(defaultData.reportFilters);
-      const filteredSales = state.invoices.filter(i => inPeriod(i.date, filters.salesPreset, filters.salesStart, filters.salesEnd));
-      const filteredSalesTotal = filteredSales.reduce((s, i) => s + Number(i.total || 0), 0);
+      const filteredSales = state.invoices.filter(invoice => inPeriod(invoice.date, filters.salesPreset, filters.salesStart, filters.salesEnd));
+      const filteredSalesTotal = filteredSales.reduce((sum, invoice) => sum + Number(invoice.total || 0), 0);
+      const reports = getDashboardReports();
+      const chartMax = Math.max(1, ...reports.months.flatMap(month => [month.sales, month.expenses]));
+      const totalSales = Math.max(1, m.salesTotal);
+      const avgInvoice = state.invoices.length ? m.salesTotal / state.invoices.length : 0;
+      const collectionRate = Math.round((reports.cashSales / totalSales) * 100);
+      const largestExpense = reports.expenseCategories[0] || ['لا توجد مصروفات', 0];
+      const dueCustomers = state.customers.filter(customer => Number(customer.balance || 0) > 0).sort((a, b) => Number(b.balance) - Number(a.balance)).slice(0, 4);
+      const todayLabel = new Date().toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
       el.innerHTML = `
+        <section class="dashboard-hero">
+          <div><div class="dashboard-eyebrow">MEGABYTE COMMAND CENTER</div><h3>شبكات</h3><p>اتخذ القرار من ملخص المبيعات والسيولة والتشغيل في مكان واحد.</p></div>
+          <div class="dashboard-date">${todayLabel}</div>
+        </section>
         <div class="quick-actions" style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="openQuickInvoice()" style="flex:1;min-width:180px;min-height:48px;">
-            + إضافة فاتورة
-          </button>
-          <button class="btn btn-danger" onclick="openQuickExpense()" style="flex:1;min-width:180px;min-height:48px;">
-            + إضافة مصروف
-          </button>
+          <button class="btn btn-primary" onclick="openQuickInvoice()" style="flex:1;min-width:180px;min-height:48px;">+ إصدار فاتورة جديدة</button>
+          <button class="btn btn-danger" onclick="openQuickExpense()" style="flex:1;min-width:180px;min-height:48px;">+ تسجيل مصروف</button>
+          <button class="btn btn-outline" onclick="switchTab('treasury')" style="flex:1;min-width:180px;min-height:48px;">عرض تقرير الخزينة</button>
         </div>
-
         <div class="card report-filter-card" style="margin-bottom:18px;">
-          <h3>فلتر إجمالي المبيعات</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label>الفترة</label>
-              <select id="dashboardSalesPreset" onchange="updateDashboardSalesPeriod()">
-                <option value="all" ${filters.salesPreset === 'all' ? 'selected' : ''}>كل الفترات</option>
-                <option value="today" ${filters.salesPreset === 'today' ? 'selected' : ''}>اليوم</option>
-                <option value="week" ${filters.salesPreset === 'week' ? 'selected' : ''}>آخر 7 أيام</option>
-                <option value="month" ${filters.salesPreset === 'month' ? 'selected' : ''}>هذا الشهر</option>
-                <option value="year" ${filters.salesPreset === 'year' ? 'selected' : ''}>هذه السنة</option>
-                <option value="custom" ${filters.salesPreset === 'custom' ? 'selected' : ''}>فترة يدوية</option>
-              </select>
-            </div>
-            <div class="form-group" id="dashboardSalesCustomDates" style="${filters.salesPreset === 'custom' ? '' : 'display:none'}">
-              <div class="form-grid" style="gap:8px;">
-                <input type="date" id="dashboardSalesStart" value="${filters.salesStart || ''}" onchange="updateDashboardSalesPeriod()" />
-                <input type="date" id="dashboardSalesEnd" value="${filters.salesEnd || ''}" onchange="updateDashboardSalesPeriod()" />
-              </div>
-            </div>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
-            <span class="kpi-label">إجمالي المبيعات للفترة المحددة</span>
-            <strong id="dashboardFilteredSales" style="font-size:20px;color:var(--success)">${formatMoney(filteredSalesTotal)}</strong>
-          </div>
+          <div class="report-card-header"><div><h3>مبيعات الفترة المحددة</h3><span>استخدم الفلتر لتحديث المؤشر فوراً</span></div><strong id="dashboardFilteredSales" style="font-size:20px;color:var(--accent)">${formatMoney(filteredSalesTotal)}</strong></div>
+          <div class="form-grid"><div class="form-group"><label>الفترة</label><select id="dashboardSalesPreset" onchange="updateDashboardSalesPeriod()"><option value="all" ${filters.salesPreset === 'all' ? 'selected' : ''}>كل الفترات</option><option value="today" ${filters.salesPreset === 'today' ? 'selected' : ''}>اليوم</option><option value="week" ${filters.salesPreset === 'week' ? 'selected' : ''}>آخر 7 أيام</option><option value="month" ${filters.salesPreset === 'month' ? 'selected' : ''}>هذا الشهر</option><option value="year" ${filters.salesPreset === 'year' ? 'selected' : ''}>هذه السنة</option><option value="custom" ${filters.salesPreset === 'custom' ? 'selected' : ''}>فترة يدوية</option></select></div><div class="form-group" id="dashboardSalesCustomDates" style="${filters.salesPreset === 'custom' ? '' : 'display:none'}"><div class="form-grid" style="gap:8px;"><input type="date" id="dashboardSalesStart" value="${filters.salesStart || ''}" onchange="updateDashboardSalesPeriod()" /><input type="date" id="dashboardSalesEnd" value="${filters.salesEnd || ''}" onchange="updateDashboardSalesPeriod()" /></div></div></div>
         </div>
-
-        <div class="grid-4">
-          <div class="card kpi-card sales-card">
-            <div class="kpi-label">إجمالي الفواتير المسجلة</div>
-            <div class="kpi-val">${formatMoney(m.salesTotal)}</div>
-            <div class="kpi-sub">عدد الفواتير: ${state.invoices.length}</div>
-          </div>
-          <div class="card kpi-card expense-card">
-            <div class="kpi-label">إجمالي المصروفات</div>
-            <div class="kpi-val" style="color:var(--danger)">${formatMoney(m.expenses)}</div>
-            <div class="kpi-sub">عدد الحركات: ${(state.expenses || []).length}</div>
-          </div>
-          <div class="card kpi-card warning-card">
-            <div class="kpi-label">تذاكر صيانة وتركيب نشطة</div>
-            <div class="kpi-val" style="color:var(--warning)">${m.openTickets}</div>
-            <div class="kpi-sub">إجمالي التذاكر: ${state.tickets.length}</div>
-          </div>
-          <div class="card kpi-card ${m.netAssets < 0 ? 'negative-card' : 'assets-card'}">
-            <div class="kpi-label">صافي الأصول التقديري</div>
-            <div class="kpi-val" style="color:${m.netAssets < 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(m.netAssets)}</div>
-            <div class="kpi-sub">النقدية: ${formatMoney(m.cashOnHand)}</div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <h3>أحدث الفواتير</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>#</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>الدفع</th></tr></thead>
-                <tbody>
-                  ${state.invoices.slice().reverse().map(inv => `
-                    <tr>
-                      <td>#${inv.id}</td>
-                      <td>${getCustomerName(inv.customerId)}</td>
-                      <td>${inv.date}</td>
-                      <td><strong>${formatMoney(inv.total)}</strong></td>
-                      <td><span class="badge b-blue">${inv.method === 'cash' ? 'نقدي' : 'آجل'}</span></td>
-                    </tr>
-                  `).join('') || '<tr><td colspan="5">لا توجد فواتير</td></tr>'}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>تذاكر الصيانة والتركيب الحالية</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>الكود</th><th>العميل</th><th>الخدمة</th><th>الحالة</th></tr></thead>
-                <tbody>
-                  ${state.tickets.map(t => `
-                    <tr>
-                      <td><strong>${t.code}</strong></td>
-                      <td>${getCustomerName(t.customerId)}</td>
-                      <td>${t.serviceType}</td>
-                      <td><span class="badge b-teal">${ticketStatusLabel(t.status)}</span></td>
-                    </tr>
-                  `).join('') || '<tr><td colspan="4">لا توجد تذاكر</td></tr>'}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+        <section class="report-kpis">
+          <div class="report-kpi"><div class="label">إجمالي المبيعات <i class="signal"></i></div><div class="value">${formatMoney(m.salesTotal)}</div><div class="meta">${state.invoices.length} فاتورة مسجلة</div></div>
+          <div class="report-kpi"><div class="label">متوسط الفاتورة <i class="signal"></i></div><div class="value">${formatMoney(avgInvoice)}</div><div class="meta">لكل عملية بيع</div></div>
+          <div class="report-kpi"><div class="label">النقدية بالخزينة <i class="signal"></i></div><div class="value">${formatMoney(m.cashOnHand)}</div><div class="meta">بعد المصروفات والعُهد</div></div>
+          <div class="report-kpi"><div class="label">المستحقات <i class="signal"></i></div><div class="value">${formatMoney(m.receivables)}</div><div class="meta">لدى ${dueCustomers.length || 0} من أعلى العملاء</div></div>
+          <div class="report-kpi"><div class="label">المصروفات <i class="signal"></i></div><div class="value">${formatMoney(m.expenses)}</div><div class="meta">الأكبر: ${largestExpense[0]}</div></div>
+          <div class="report-kpi"><div class="label">تذاكر نشطة <i class="signal"></i></div><div class="value">${m.openTickets}</div><div class="meta">جاهزة للتسليم: ${reports.ticketGroups.ready}</div></div>
+        </section>
+        <section class="report-grid">
+          <div class="card report-card"><div class="report-card-header"><div><h3>اتجاه المبيعات والمصروفات</h3><span>آخر 6 أشهر</span></div><span>مقارنة شهرية</span></div><div class="trend-chart">${reports.months.map(month => `<div class="trend-column" title="مبيعات: ${formatMoney(month.sales)} | مصروفات: ${formatMoney(month.expenses)}"><div class="trend-bar" style="height:${Math.max(month.sales ? 8 : 0, (month.sales / chartMax) * 100)}%"></div><div class="trend-bar expense" style="height:${Math.max(month.expenses ? 8 : 0, (month.expenses / chartMax) * 100)}%"></div><span class="trend-label">${month.label}</span></div>`).join('')}</div><div class="chart-legend"><span><i class="legend-dot"></i>المبيعات</span><span><i class="legend-dot expense"></i>المصروفات</span></div></div>
+          <div class="card report-card"><div class="report-card-header"><div><h3>قنوات التحصيل</h3><span>توزيع قيمة الفواتير</span></div><span>${collectionRate}% نقدي</span></div><div class="breakdown"><div class="breakdown-row"><strong>نقدي</strong><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, (reports.cashSales / totalSales) * 100)}%"></div></div><span>${formatMoney(reports.cashSales)}</span></div><div class="breakdown-row"><strong>آجل</strong><div class="progress-track"><div class="progress-fill warning" style="width:${Math.min(100, (reports.creditSales / totalSales) * 100)}%"></div></div><span>${formatMoney(reports.creditSales)}</span></div></div><div class="report-card-header" style="margin-top:22px;"><div><h3>أعلى بنود المصروفات</h3><span>حسب التصنيف</span></div></div><div class="breakdown">${reports.expenseCategories.map(([name, amount]) => `<div class="breakdown-row"><strong>${name}</strong><div class="progress-track"><div class="progress-fill warning" style="width:${Math.min(100, (amount / Math.max(1, m.expenses)) * 100)}%"></div></div><span>${formatMoney(amount)}</span></div>`).join('') || '<span class="kpi-sub">لا توجد مصروفات مسجلة.</span>'}</div></div>
+        </section>
+        <section class="report-grid">
+          <div class="card report-card"><div class="report-card-header"><div><h3>تنبيهات وإجراءات متابعة</h3><span>الأولوية المالية والتشغيلية</span></div><button class="btn btn-outline btn-sm" onclick="switchTab('customers')">إدارة العملاء</button></div><div class="insight-list">${dueCustomers.map(customer => `<div class="insight-item"><div><strong>${customer.name}</strong><small>${customer.phone || 'عميل بدون هاتف'}</small></div><span class="badge b-warn">${formatMoney(customer.balance)}</span></div>`).join('') || '<div class="insight-item"><div><strong>لا توجد مستحقات معلقة</strong><small>حالة التحصيل ممتازة</small></div><span class="badge b-green">مستقر</span></div>'}</div></div>
+          <div class="card report-card"><div class="report-card-header"><div><h3>حالة الصيانة والتركيبات</h3><span>توزيع العمل الحالي</span></div><button class="btn btn-outline btn-sm" onclick="switchTab('tickets')">فتح السجل</button></div><div class="breakdown"><div class="breakdown-row"><strong>جديد</strong><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, reports.ticketGroups.new * 20)}%"></div></div><span>${reports.ticketGroups.new}</span></div><div class="breakdown-row"><strong>قيد التنفيذ</strong><div class="progress-track"><div class="progress-fill warning" style="width:${Math.min(100, reports.ticketGroups.in_progress * 20)}%"></div></div><span>${reports.ticketGroups.in_progress}</span></div><div class="breakdown-row"><strong>بانتظار قطعة</strong><div class="progress-track"><div class="progress-fill warning" style="width:${Math.min(100, reports.ticketGroups.waiting_part * 20)}%"></div></div><span>${reports.ticketGroups.waiting_part}</span></div><div class="breakdown-row"><strong>جاهز للتسليم</strong><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, reports.ticketGroups.ready * 20)}%"></div></div><span>${reports.ticketGroups.ready}</span></div></div></div>
+        </section>
       `;
     }
 
@@ -1823,6 +1868,13 @@
       saveState();
       applyTheme();
       document.querySelector('.brand h1').textContent = state.settings.storeName;
+      if (state.settings.cloudEnabled) {
+        sessionStorage.removeItem('megabyte_firebase_id_token');
+        startFirebaseRealtimeListener();
+      } else {
+        stopFirebaseRealtimeListener();
+        updateCloudStatus('المزامنة متوقفة', 'warn');
+      }
       showToast('تم حفظ الإعدادات');
     }
 
@@ -3428,7 +3480,8 @@
 
     render();
     if (state.settings?.cloudEnabled) {
-      setTimeout(loadFirebaseState, 500);
+      // عند فتح البرنامج: نقرأ أحدث نسخة ثم نبقي اتصالاً لحظياً مع Firebase.
+      loadFirebaseState(false).finally(startFirebaseRealtimeListener);
     }
   </script>
 </body>
