@@ -1,0 +1,3107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ميجابايت ستور — نظام الإدارة والحسابات v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #f7f9fc;
+      --primary: #4f46e5;
+      --primary-dark: #312e81;
+      --primary-soft: #eef2ff;
+      --accent: #14b8a6;
+      --accent-soft: #ccfbf1;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 35px rgba(15, 23, 42, 0.07);
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #172033;
+      --primary: #818cf8;
+      --primary-dark: #4f46e5;
+      --primary-soft: #312e81;
+      --accent: #2dd4bf;
+      --accent-soft: #134e4a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(129, 140, 248, 0.10), transparent 24rem),
+        var(--bg);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(79, 70, 229, 0.07), transparent 24rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background:
+        linear-gradient(160deg, rgba(99, 102, 241, 0.25), transparent 36%),
+        linear-gradient(180deg, #111827 0%, #1e1b4b 100%);
+      color: #fff;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    body.dark .sidebar {
+      background:
+        linear-gradient(160deg, rgba(129, 140, 248, 0.16), transparent 36%),
+        linear-gradient(180deg, #111827 0%, #172033 100%);
+      border-left: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #818cf8, #4f46e5);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 { font-size: 15px; margin: 0; font-weight: 800; }
+    .brand p { font-size: 11px; margin: 2px 0 0; opacity: 0.85; }
+
+    .role-box {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .role-box label {
+      display: block;
+      font-size: 11px;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    .role-box select, input, select, textarea {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .role-box select {
+      background: #fff;
+      color: var(--text);
+      border: none;
+      font-weight: 700;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; transform: translateX(-3px); }
+    .nav-btn.active { background: #fff; color: var(--primary-dark); font-weight: 800; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+
+    body.dark .nav-btn.active {
+      background: #818cf8;
+      color: #fff;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .nav-btn.active .pill { background: var(--primary-soft); color: var(--primary); }
+
+    /* Main Content */
+    .main {
+      padding: 24px 30px 44px;
+      max-width: 1500px;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .page-title h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.3px; }
+    .page-title p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .global-sync-button {
+      min-height: 38px;
+      border-radius: 999px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: var(--shadow);
+    }
+
+    .global-sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+    }
+
+    .global-sync-button.success .global-sync-dot {
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+    }
+
+    .global-sync-button.danger .global-sync-dot {
+      background: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.18s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(0.94); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .grid-pos {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(226, 232, 240, .9);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #818cf8 !important;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.16);
+    }
+
+    .customer-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-alt);
+      overflow: hidden;
+      transition: .18s;
+    }
+
+    .customer-search-box:focus-within {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.14);
+      background: var(--surface);
+    }
+
+    .customer-search-box input {
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      min-height: 46px;
+      padding: 8px 42px 8px 70px;
+      font-size: 14px;
+    }
+
+    .customer-search-icon {
+      position: absolute;
+      right: 14px;
+      z-index: 1;
+      color: var(--muted);
+      font-size: 21px;
+      transform: rotate(-20deg);
+      pointer-events: none;
+    }
+
+    .customer-clear-search {
+      position: absolute;
+      left: 7px;
+      border: none;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 7px 9px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    tbody tr {
+      transition: background .15s;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    body.dark input,
+    body.dark select,
+    body.dark textarea,
+    body.dark .role-box select,
+    body.dark .btn-outline,
+    body.dark .modal,
+    body.dark .receipt-preview {
+      background: #172033;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    body.dark th {
+      background: #172033;
+      color: #cbd5e1;
+    }
+
+    body.dark tbody tr:hover {
+      background: #253249;
+    }
+
+    body.dark .card {
+      border-color: rgba(51, 65, 85, .95);
+    }
+
+    body.dark .brand {
+      background: rgba(255,255,255,.06);
+    }
+
+    body.dark .global-sync-button {
+      background: #172033;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    body.dark .form-group label,
+    body.dark th {
+      color: #cbd5e1;
+    }
+
+    .kpi-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 128px;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      left: -35px;
+      bottom: -55px;
+      background: var(--primary-soft);
+    }
+
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin: 6px 0 4px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12px; font-weight: 700; color: #334155; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: #334155;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .table-wrap { overflow-x: auto; max-height: 460px; overflow-y: auto; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .b-blue { background: var(--primary-soft); color: var(--primary); }
+    .b-teal { background: var(--accent-soft); color: var(--accent); }
+    .b-warn { background: var(--warning-soft); color: var(--warning); }
+    .b-green { background: var(--success-soft); color: var(--success); }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+
+    .action-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+
+    .import-box {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--surface-alt);
+      margin-bottom: 16px;
+    }
+
+    .receipt-preview {
+      background: #fffef7;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 { margin: 0; font-size: 16px; }
+
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        min-height: auto;
+        padding: 12px;
+        overflow: visible;
+      }
+      .brand { padding: 8px 10px; }
+      .role-box { margin-top: 0; }
+      .nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 8px 0 2px;
+        border-top: 1px solid rgba(255,255,255,.08);
+        scrollbar-width: thin;
+      }
+      .nav-btn {
+        width: auto;
+        min-width: max-content;
+        flex: 0 0 auto;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 13px;
+      }
+      .nav-btn:hover { transform: none; }
+      .main { padding: 18px 18px 36px; max-width: none; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-pos { grid-template-columns: 1fr; }
+      .table-wrap {
+        width: 100%;
+        max-height: 420px;
+        -webkit-overflow-scrolling: touch;
+      }
+      table { min-width: 640px; }
+      .card { padding: 16px; }
+      .topbar-actions .btn,
+      .topbar-actions label { min-height: 38px; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 14px; }
+      .sidebar { padding: 10px; }
+      .brand-badge {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+      }
+      .brand h1 { font-size: 14px; }
+      .brand p { font-size: 10px; }
+      .role-box {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 8px 10px;
+      }
+      .role-box label { margin-bottom: 4px; }
+      .nav { gap: 6px; }
+      .nav-btn {
+        font-size: 12px;
+        padding: 9px 11px;
+        border-radius: 10px;
+      }
+      .main { padding: 14px 10px 28px; }
+      .topbar {
+        align-items: stretch;
+        margin-bottom: 14px;
+      }
+      .page-title h2 { font-size: 19px; }
+      .page-title p { font-size: 12px; }
+      .topbar-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+      .topbar-actions .btn,
+      .topbar-actions label {
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        text-align: center;
+      }
+      .topbar-actions .btn:last-child {
+        grid-column: 1 / -1;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .grid-2, .grid-pos { gap: 12px; }
+      .card {
+        padding: 14px;
+        border-radius: 14px;
+      }
+      .kpi-card { min-height: 112px; }
+      .kpi-val { font-size: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: auto; }
+      input, select, textarea {
+        min-height: 42px;
+        font-size: 14px;
+      }
+      .btn {
+        min-height: 40px;
+        justify-content: center;
+      }
+      .btn-sm { min-height: 34px; }
+      .action-btns { min-width: 125px; }
+      .modal-backdrop { padding: 8px; align-items: flex-end; }
+      .modal {
+        max-height: 92vh;
+        border-radius: 16px 16px 10px 10px;
+        padding: 16px 14px;
+      }
+      .toast {
+        right: 10px;
+        left: 10px;
+        bottom: 10px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .topbar-actions { grid-template-columns: 1fr; }
+      .topbar-actions .btn:last-child { grid-column: auto; }
+      .brand p { display: none; }
+      .nav {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
+      }
+    }
+
+    @media print {
+      .sidebar, .topbar, .btn, .action-btns, .import-box { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">MB</div>
+        <div>
+          <h1>ميجابايت ستور</h1>
+          <p>إدارة الحسابات والشبكات والصيانة v3</p>
+        </div>
+      </div>
+
+      <div class="role-box">
+        <label for="roleSelect">الدور الوظيفي والصلاحيات:</label>
+        <select id="roleSelect" onchange="changeRole(this.value)">
+          <option value="admin">المدير / صاحب العمل (كامل)</option>
+          <option value="cashier">الكاشير / المبيعات</option>
+          <option value="tech">فني الصيانة والتركيبات</option>
+        </select>
+      </div>
+
+      <nav class="nav" id="navMenu"></nav>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="page-title">
+          <h2 id="pageTitle">لوحة التحكم الرئيسية</h2>
+          <p id="pageSub">متابعة فورية للمبيعات والعملاء والصيانة والسيولة</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="global-sync-button" id="globalSyncButton" onclick="handleGlobalSyncClick()">
+            <span class="global-sync-dot"></span>
+            <span id="globalSyncText">حالة المزامنة</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="viewContainer"></div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h3 id="modalTitle">نافذة التعديل</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal()">إغلاق</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'megabyte_store_v3_data';
+
+    const defaultData = {
+      role: 'admin',
+      activeTab: 'dashboard',
+      reportFilters: {
+        salesPreset: 'all',
+        salesStart: '',
+        salesEnd: '',
+        expensePreset: 'all',
+        expenseStart: '',
+        expenseEnd: '',
+        expenseCategory: 'all'
+      },
+      settings: {
+        storeName: 'ميجابايت ستور',
+        storePhone: '01000000000',
+        storeAddress: 'القاهرة',
+        invoiceNote: 'شكراً لتعاملكم معنا',
+        lowStockAlert: true,
+        theme: 'light',
+        cloudEnabled: true,
+        firebaseProjectId: 'megaerp-62367',
+        firebaseDatabaseUrl: 'https://megaerp-62367-default-rtdb.firebaseio.com',
+        firebaseApiKey: 'AIzaSyAk5l66aD7ZRshcH5RQohdKDuS-L-_agZ8'
+      },
+      expenseCategories: ['إيجار', 'كهرباء ومياه', 'إنترنت واتصالات', 'رواتب وأجور', 'صيانة وتشغيل', 'مستلزمات مكتبية', 'نقل ومواصلات', 'أخرى'],
+      expenses: [
+        { id: 501, category: 'كهرباء ومياه', desc: 'فاتورة كهرباء وإنترنت المحل', amount: 650, date: '2026-12-03', payment: 'cash' }
+      ],
+      customers: [
+        { id: 1, name: 'أحمد محمود حسن', phone: '01012345678', type: 'network', account: 'ahmed.net@tedata.net.eg', ip: '192.168.10.25', plan: 'باقة 30 ميجا', balance: 250, notes: 'تجديد يوم 10' },
+        { id: 2, name: 'شركة النور التجارية', phone: '01122334455', type: 'cameras', account: 'noor_dvr', ip: '192.168.100.12', plan: '8 كاميرات IP + NVR', balance: 1450, notes: 'صيانة دورية كل شهر' },
+        { id: 3, name: 'محمود سعيد علي', phone: '01298765432', type: 'pos', account: '', ip: '', plan: 'مبيعات أجهزة', balance: 0, notes: 'عميل لابتوب وحوامل شاشات' }
+      ],
+      products: [
+        { id: 1, name: 'حامل شاشة حائط MJK متحرك', category: 'حوامل وإكسسوارات', code: 'MJK-ARM-01', isService: false, cost: 320, price: 480, stock: 18, minStock: 5 },
+        { id: 2, name: 'كاميرا مراقبة خارجية 5MP', category: 'كاميرات وأنظمة أمنية', code: 'CAM-5MP-OUT', isService: false, cost: 850, price: 1200, stock: 12, minStock: 4 },
+        { id: 3, name: 'لابتوب Dell Latitude E7470', category: 'لابتوبات', code: 'DL-E7470-09', isService: false, cost: 6800, price: 8200, stock: 5, minStock: 2 },
+        { id: 4, name: 'تركيب وتمديد كابلات شبكة / كاميرات', category: 'خدمات فنية', code: 'SRV-INST-01', isService: true, cost: 0, price: 350, stock: 999, minStock: 0 }
+      ],
+      invoices: [
+        { id: 101, customerId: 1, format: '80mm', method: 'cash', discount: 0, paid: 250, total: 250, date: '2026-12-01', items: [{ name: 'تجديد باقة / خدمة شبكة', qty: 1, price: 250, cost: 0 }] },
+        { id: 102, customerId: 2, format: 'A4', method: 'credit', discount: 100, paid: 1000, total: 2450, date: '2026-12-02', items: [{ name: 'كاميرا مراقبة خارجية 5MP', qty: 2, price: 1200, cost: 850 }, { name: 'تركيب وتمديد كابلات شبكة / كاميرات', qty: 1, price: 150, cost: 0 }] }
+      ],
+      tickets: [
+        { id: 201, code: 'TKT-201', customerId: 2, serviceType: 'تركيب كاميرات', scope: 'إضافة كاميرا رقم 9 وضبط الرؤية الليلية', estCost: 600, status: 'in_progress', date: '2026-12-03' },
+        { id: 202, code: 'TKT-202', customerId: 3, serviceType: 'صيانة لابتوب', scope: 'تنظيف مروحة + تغيير معجون حراري + ويندوز', estCost: 300, status: 'ready', date: '2026-12-04' }
+      ],
+      treasury: [
+        { id: 401, type: 'receipt', desc: 'تحصيل دفعة من شركة النور التجارية', amount: 1000, date: '2026-12-02' },
+        { id: 403, type: 'custody', desc: 'عُهدة فني تركيبات (كابلات ومشابك)', amount: 400, date: '2026-12-04' }
+      ],
+      cart: [],
+      pendingImportRows: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        let loaded;
+        if (!raw) {
+          loaded = structuredClone(defaultData);
+        } else {
+          const saved = JSON.parse(raw);
+          loaded = { ...structuredClone(defaultData), ...saved };
+          loaded.reportFilters = {
+            ...structuredClone(defaultData.reportFilters),
+            ...(saved.reportFilters || {})
+          };
+          loaded.settings = {
+            ...structuredClone(defaultData.settings),
+            ...(saved.settings || {})
+          };
+          if (!Object.prototype.hasOwnProperty.call(saved, 'expenses')) {
+            loaded.expenses = (saved.treasury || [])
+              .filter(t => t.type === 'expense')
+              .map(t => ({
+                id: t.id,
+                category: 'أخرى',
+                desc: t.desc,
+                amount: Number(t.amount || 0),
+                date: t.date,
+                payment: 'cash'
+              }));
+          }
+          loaded.treasury = (loaded.treasury || []).filter(t => t.type !== 'expense');
+        }
+
+        loaded.expenseCategories = loaded.expenseCategories?.length
+          ? loaded.expenseCategories
+          : structuredClone(defaultData.expenseCategories);
+        loaded.expenses = Array.isArray(loaded.expenses) ? loaded.expenses : [];
+        loaded.products = Array.isArray(loaded.products)
+          ? loaded.products.filter(p => p.isService).map(p => ({ ...p, stock: 999 }))
+          : structuredClone(defaultData.products);
+        delete loaded.purchases;
+
+        if (!loaded.expenses.length) {
+          loaded.expenses = (loaded.treasury || [])
+            .filter(t => t.type === 'expense')
+            .map(t => ({
+              id: t.id,
+              category: 'أخرى',
+              desc: t.desc,
+              amount: Number(t.amount || 0),
+              date: t.date,
+              payment: 'cash'
+            }));
+        }
+        return loaded;
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(Date.now()));
+      queueFirebaseSync();
+    }
+
+    let firebaseSyncTimer = null;
+
+    function getFirebaseSettings() {
+      return state.settings?.cloudEnabled
+        ? state.settings
+        : defaultData.settings;
+    }
+
+    function getFirebaseEndpoint() {
+      const s = getFirebaseSettings();
+      if (!s?.firebaseDatabaseUrl) return null;
+      const base = s.firebaseDatabaseUrl.replace(/\/$/, '');
+      return `${base}/megabyte_store/state.json`;
+    }
+
+    async function getFirebaseAuthToken() {
+      const s = getFirebaseSettings();
+      if (!s?.firebaseApiKey) return null;
+
+      const cached = sessionStorage.getItem('megabyte_firebase_id_token');
+      if (cached) return cached;
+
+      const response = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(s.firebaseApiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ returnSecureToken: true })
+        }
+      );
+
+      if (!response.ok) throw new Error(`Firebase Auth HTTP ${response.status}`);
+      const auth = await response.json();
+      if (!auth.idToken) throw new Error('Firebase authentication did not return an ID token');
+      sessionStorage.setItem('megabyte_firebase_id_token', auth.idToken);
+      return auth.idToken;
+    }
+
+    function addFirebaseAuth(endpoint, token) {
+      if (!token) return endpoint;
+      return `${endpoint}?auth=${encodeURIComponent(token)}`;
+    }
+
+    function queueFirebaseSync() {
+      if (!state.settings?.cloudEnabled) return;
+      clearTimeout(firebaseSyncTimer);
+      firebaseSyncTimer = setTimeout(syncFirebaseNow, 700);
+    }
+
+    async function syncFirebaseNow() {
+      const endpoint = getFirebaseEndpoint();
+      if (!endpoint) {
+        updateCloudStatus('غير مفعل', 'warn');
+        return;
+      }
+
+      updateCloudStatus('جارٍ المزامنة...', 'warn');
+      let authenticatedEndpoint = endpoint;
+      const payload = {
+        state: state,
+        updatedAt: Date.now()
+      };
+
+      try {
+        const token = await getFirebaseAuthToken();
+        authenticatedEndpoint = addFirebaseAuth(endpoint, token);
+        const response = await fetch(authenticatedEndpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        updateCloudStatus('متصل ومزامن', 'success');
+        showToast('تمت المزامنة السحابية');
+      } catch (error) {
+        updateCloudStatus('فشل الاتصال - راجع قواعد Firebase', 'danger');
+        showToast('تعذر الاتصال بقاعدة Firebase');
+      }
+    }
+
+    async function loadFirebaseState() {
+      const endpoint = getFirebaseEndpoint();
+      if (!endpoint || !state.settings?.cloudEnabled) return;
+
+      updateCloudStatus('جارٍ تحميل البيانات...', 'warn');
+      try {
+        const token = await getFirebaseAuthToken();
+        const authenticatedEndpoint = addFirebaseAuth(endpoint, token);
+        const response = await fetch(authenticatedEndpoint);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const cloud = await response.json();
+
+        if (cloud?.state) {
+          const localUpdated = Number(localStorage.getItem(`${STORAGE_KEY}_updatedAt`) || 0);
+          const cloudUpdated = Number(cloud.updatedAt || 0);
+          if (!localUpdated || cloudUpdated >= localUpdated) {
+            state = { ...structuredClone(defaultData), ...cloud.state };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(cloudUpdated));
+            updateCloudStatus('تم تحميل البيانات السحابية', 'success');
+            render();
+            showToast('تمت مزامنة البيانات من Firebase');
+          } else {
+            updateCloudStatus('متصل ومزامن', 'success');
+          }
+        } else {
+          updateCloudStatus('متصل - لا توجد بيانات سحابية', 'success');
+        }
+      } catch (error) {
+        updateCloudStatus('فشل الاتصال - راجع قواعد Firebase', 'danger');
+      }
+    }
+
+    function updateCloudStatus(text, kind) {
+      const status = document.getElementById('cloudSyncStatus');
+      if (!status) return;
+      status.textContent = text;
+      status.className = `badge ${kind === 'success' ? 'b-green' : kind === 'danger' ? 'b-red' : 'b-warn'}`;
+
+      const button = document.getElementById('globalSyncButton');
+      const buttonText = document.getElementById('globalSyncText');
+      if (button) {
+        button.classList.remove('success', 'danger');
+        if (kind === 'success') button.classList.add('success');
+        if (kind === 'danger') button.classList.add('danger');
+      }
+      if (buttonText) buttonText.textContent = text;
+    }
+
+    function handleGlobalSyncClick() {
+      if (!state.settings?.cloudEnabled) {
+        switchTab('settings');
+        showToast('فعّل المزامنة السحابية من الإعدادات');
+        return;
+      }
+      syncFirebaseNow();
+    }
+
+    function syncGlobalCloudButton() {
+      if (state.settings?.cloudEnabled) {
+        updateCloudStatus('متصل بالمزامنة', 'success');
+      } else {
+        updateCloudStatus('المزامنة متوقفة', 'warn');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function formatMoney(n) {
+      return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ج.م';
+    }
+
+    function getPeriodRange(preset, startValue, endValue) {
+      const today = new Date();
+      const normalize = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      let start = null;
+      let end = normalize(today);
+
+      if (preset === 'today') {
+        start = normalize(today);
+      } else if (preset === 'week') {
+        start = normalize(today);
+        start.setDate(start.getDate() - 6);
+      } else if (preset === 'month') {
+        start = new Date(today.getFullYear(), today.getMonth(), 1);
+      } else if (preset === 'year') {
+        start = new Date(today.getFullYear(), 0, 1);
+      } else if (preset === 'custom') {
+        start = startValue ? normalize(new Date(`${startValue}T00:00:00`)) : null;
+        end = endValue ? normalize(new Date(`${endValue}T00:00:00`)) : normalize(today);
+      }
+
+      return { start, end };
+    }
+
+    function inPeriod(dateValue, preset, startValue, endValue) {
+      if (!dateValue) return preset === 'all';
+      if (preset === 'all') return true;
+
+      const date = normalizeDate(dateValue);
+      const range = getPeriodRange(preset, startValue, endValue);
+      if (!date) return false;
+      if (range.start && date < range.start) return false;
+      if (range.end && date > range.end) return false;
+      return true;
+    }
+
+    function normalizeDate(value) {
+      if (!value) return null;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+        const [year, month, day] = value.split('-').map(Number);
+        return new Date(year, month - 1, day);
+      }
+      const date = new Date(value);
+      return isNaN(date.getTime()) ? null : new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    }
+
+
+    function getCustomerName(id) {
+      const c = state.customers.find(x => x.id === Number(id));
+      return c ? c.name : 'عميل نقدي / غير محدد';
+    }
+
+    function customerTypeLabel(t) {
+      return ({ network: 'مشترك شبكة', cameras: 'كاميرات وتركيبات', pos: 'تجزئة وأجهزة', dealer: 'تاجر / موزع' })[t] || 'عام';
+    }
+
+    function ticketStatusLabel(s) {
+      return ({ new: 'جديد', in_progress: 'قيد التنفيذ', waiting_part: 'بانتظار قطعة', ready: 'جاهز للتسليم', delivered: 'تم التسليم' })[s] || s;
+    }
+
+    const tabs = [
+      { id: 'dashboard', label: 'لوحة التحكم', roles: ['admin', 'cashier', 'tech'] },
+      { id: 'pos', label: 'بيع الخدمات والفواتير', roles: ['admin', 'cashier'] },
+      { id: 'customers', label: 'العملاء واستيراد Excel', roles: ['admin', 'cashier'] },
+      { id: 'tickets', label: 'الصيانة والتركيبات', roles: ['admin', 'cashier', 'tech'] },
+      { id: 'inventory', label: 'الخدمات والأسعار', roles: ['admin', 'tech'] },
+      { id: 'expenses', label: 'المصروفات والتصنيفات', roles: ['admin'] },
+      { id: 'treasury', label: 'الخزينة والعُهد والتقارير', roles: ['admin'] },
+      { id: 'settings', label: 'الإعدادات', roles: ['admin'] }
+    ];
+
+    function changeRole(role) {
+      state.role = role;
+      const allowed = tabs.filter(t => t.roles.includes(role));
+      if (!allowed.some(t => t.id === state.activeTab)) {
+        state.activeTab = allowed[0].id;
+      }
+      saveState();
+      render();
+      showToast('تم تغيير الدور الوظيفي');
+    }
+
+    function switchTab(id) {
+      state.activeTab = id;
+      saveState();
+      render();
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('navMenu');
+      const visibleTabs = tabs.filter(t => t.roles.includes(state.role));
+      nav.innerHTML = visibleTabs.map(t => {
+        let count = '';
+        if (t.id === 'customers') count = `<span class="pill">${state.customers.length}</span>`;
+        if (t.id === 'tickets') count = `<span class="pill">${state.tickets.length}</span>`;
+        return `<button class="nav-btn ${state.activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
+          <span>${t.label}</span>${count}
+        </button>`;
+      }).join('');
+    }
+
+    function getMetrics() {
+      const salesTotal = state.invoices.reduce((s, i) => s + Number(i.total || 0), 0);
+      const receivables = state.customers.reduce((s, c) => s + Math.max(0, Number(c.balance || 0)), 0);
+      const stockValue = 0;
+
+      const receipts = state.treasury.filter(x => x.type === 'receipt').reduce((s, x) => s + Number(x.amount || 0), 0);
+      const expenses = (state.expenses || []).reduce((s, x) => s + Number(x.amount || 0), 0);
+      const custody = state.treasury.filter(x => x.type === 'custody').reduce((s, x) => s + Number(x.amount || 0), 0);
+      const cashOnHand = receipts - expenses - custody;
+
+      const netAssets = cashOnHand + receivables + stockValue;
+      const openTickets = state.tickets.filter(t => t.status !== 'delivered').length;
+
+      return { salesTotal, receivables, stockValue, cashOnHand, expenses, custody, netAssets, openTickets };
+    }
+
+    function render() {
+      document.getElementById('roleSelect').value = state.role;
+      if (state.settings?.storeName) {
+        document.querySelector('.brand h1').textContent = state.settings.storeName;
+      }
+      syncGlobalCloudButton();
+      applyTheme();
+      renderNav();
+
+      const m = getMetrics();
+      const container = document.getElementById('viewContainer');
+      const titleEl = document.getElementById('pageTitle');
+      const subEl = document.getElementById('pageSub');
+
+      const tabMeta = {
+        dashboard: ['لوحة التحكم الرئيسية', 'متابعة فورية للمبيعات والعملاء والصيانة والسيولة'],
+        pos: ['بيع الخدمات والفواتير', 'إصدار فواتير للخدمات 80mm أو A4 مع تعديل وحذف الفواتير'],
+        customers: ['العملاء واشتراكات الشبكة', 'إضافة، تعديل، حذف، والبحث السريع في بيانات العملاء'],
+        tickets: ['الصيانة وأوامر التركيب', 'متابعة تذاكر الصيانة والتركيب وتحديث الحالات أو حذفها'],
+        inventory: ['الخدمات والأسعار', 'إضافة وتعديل وحذف خدمات البيع وسعرها'],
+        expenses: ['المصروفات والتصنيفات', 'تسجيل مصروفات التشغيل وتصنيفها ومتابعة إجمالياتها'],
+        treasury: ['الخزينة والعُهد والتقارير المالية', 'حركات القبض والمصروفات والعُهد وحساب صافي الأصول'],
+        settings: ['إعدادات النظام', 'إدارة بيانات المتجر والتفضيلات والنسخ الاحتياطية']
+      };
+
+      titleEl.textContent = tabMeta[state.activeTab][0];
+      subEl.textContent = tabMeta[state.activeTab][1];
+
+      if (state.activeTab === 'dashboard') renderDashboard(container, m);
+      else if (state.activeTab === 'pos') renderPOS(container);
+      else if (state.activeTab === 'customers') renderCustomers(container);
+      else if (state.activeTab === 'tickets') renderTickets(container);
+      else if (state.activeTab === 'inventory') renderInventory(container);
+      else if (state.activeTab === 'expenses') renderExpenses(container);
+      else if (state.activeTab === 'treasury') renderTreasury(container, m);
+      else if (state.activeTab === 'settings') renderSettings(container);
+    }
+
+    function renderDashboard(el, m) {
+      const filters = state.reportFilters || structuredClone(defaultData.reportFilters);
+      const filteredSales = state.invoices.filter(i => inPeriod(i.date, filters.salesPreset, filters.salesStart, filters.salesEnd));
+      const filteredSalesTotal = filteredSales.reduce((s, i) => s + Number(i.total || 0), 0);
+      el.innerHTML = `
+        <div class="quick-actions" style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="openQuickInvoice()" style="flex:1;min-width:180px;min-height:48px;">
+            + إضافة فاتورة
+          </button>
+          <button class="btn btn-danger" onclick="openQuickExpense()" style="flex:1;min-width:180px;min-height:48px;">
+            + إضافة مصروف
+          </button>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <h3>فلتر إجمالي المبيعات</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>الفترة</label>
+              <select id="dashboardSalesPreset" onchange="updateDashboardSalesPeriod()">
+                <option value="all" ${filters.salesPreset === 'all' ? 'selected' : ''}>كل الفترات</option>
+                <option value="today" ${filters.salesPreset === 'today' ? 'selected' : ''}>اليوم</option>
+                <option value="week" ${filters.salesPreset === 'week' ? 'selected' : ''}>آخر 7 أيام</option>
+                <option value="month" ${filters.salesPreset === 'month' ? 'selected' : ''}>هذا الشهر</option>
+                <option value="year" ${filters.salesPreset === 'year' ? 'selected' : ''}>هذه السنة</option>
+                <option value="custom" ${filters.salesPreset === 'custom' ? 'selected' : ''}>فترة يدوية</option>
+              </select>
+            </div>
+            <div class="form-group" id="dashboardSalesCustomDates" style="${filters.salesPreset === 'custom' ? '' : 'display:none'}">
+              <div class="form-grid" style="gap:8px;">
+                <input type="date" id="dashboardSalesStart" value="${filters.salesStart || ''}" onchange="updateDashboardSalesPeriod()" />
+                <input type="date" id="dashboardSalesEnd" value="${filters.salesEnd || ''}" onchange="updateDashboardSalesPeriod()" />
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
+            <span class="kpi-label">إجمالي المبيعات للفترة المحددة</span>
+            <strong id="dashboardFilteredSales" style="font-size:20px;color:var(--success)">${formatMoney(filteredSalesTotal)}</strong>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card kpi-card">
+            <div class="kpi-label">إجمالي الفواتير المسجلة</div>
+            <div class="kpi-val">${formatMoney(m.salesTotal)}</div>
+            <div class="kpi-sub">عدد الفواتير: ${state.invoices.length}</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">إجمالي المصروفات</div>
+            <div class="kpi-val" style="color:var(--danger)">${formatMoney(m.expenses)}</div>
+            <div class="kpi-sub">عدد الحركات: ${(state.expenses || []).length}</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">تذاكر صيانة وتركيب نشطة</div>
+            <div class="kpi-val" style="color:var(--warning)">${m.openTickets}</div>
+            <div class="kpi-sub">إجمالي التذاكر: ${state.tickets.length}</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">صافي الأصول التقديري</div>
+            <div class="kpi-val" style="color:${m.netAssets < 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(m.netAssets)}</div>
+            <div class="kpi-sub">النقدية: ${formatMoney(m.cashOnHand)}</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>أحدث الفواتير</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>الدفع</th></tr></thead>
+                <tbody>
+                  ${state.invoices.slice().reverse().map(inv => `
+                    <tr>
+                      <td>#${inv.id}</td>
+                      <td>${getCustomerName(inv.customerId)}</td>
+                      <td>${inv.date}</td>
+                      <td><strong>${formatMoney(inv.total)}</strong></td>
+                      <td><span class="badge b-blue">${inv.method === 'cash' ? 'نقدي' : 'آجل'}</span></td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="5">لا توجد فواتير</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>تذاكر الصيانة والتركيب الحالية</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>الكود</th><th>العميل</th><th>الخدمة</th><th>الحالة</th></tr></thead>
+                <tbody>
+                  ${state.tickets.map(t => `
+                    <tr>
+                      <td><strong>${t.code}</strong></td>
+                      <td>${getCustomerName(t.customerId)}</td>
+                      <td>${t.serviceType}</td>
+                      <td><span class="badge b-teal">${ticketStatusLabel(t.status)}</span></td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="4">لا توجد تذاكر</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function posInvoiceRowsHtml(preset, start, end) {
+      const invoices = state.invoices
+        .filter(inv => inPeriod(inv.date, preset, start, end))
+        .slice()
+        .reverse();
+
+      return invoices.map(inv => `
+        <tr>
+          <td>#${inv.id}</td>
+          <td>${getCustomerName(inv.customerId)}</td>
+          <td>${inv.date}</td>
+          <td>${inv.format}</td>
+          <td>${inv.method === 'cash' ? 'نقدي' : 'آجل'}</td>
+          <td><strong>${formatMoney(inv.total)}</strong></td>
+          <td class="action-btns">
+            <button class="btn btn-outline btn-sm" onclick="editInvoiceModal(${inv.id})">تعديل</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteInvoice(${inv.id})">حذف</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="7">لا توجد فواتير في الفترة المحددة</td></tr>';
+    }
+
+    function updatePosSalesPeriod() {
+      state.reportFilters = state.reportFilters || structuredClone(defaultData.reportFilters);
+      state.reportFilters.salesPreset = document.getElementById('posSalesPreset')?.value || 'all';
+      state.reportFilters.salesStart = document.getElementById('posSalesStart')?.value || '';
+      state.reportFilters.salesEnd = document.getElementById('posSalesEnd')?.value || '';
+
+      const customDates = document.getElementById('posSalesCustomDates');
+      if (customDates) customDates.style.display = state.reportFilters.salesPreset === 'custom' ? '' : 'none';
+
+      const filtered = state.invoices.filter(i =>
+        inPeriod(i.date, state.reportFilters.salesPreset, state.reportFilters.salesStart, state.reportFilters.salesEnd)
+      );
+      const total = filtered.reduce((s, i) => s + Number(i.total || 0), 0);
+      const rows = document.getElementById('posInvoiceRows');
+      const totalEl = document.getElementById('posFilteredSales');
+      if (rows) rows.innerHTML = posInvoiceRowsHtml(
+        state.reportFilters.salesPreset,
+        state.reportFilters.salesStart,
+        state.reportFilters.salesEnd
+      );
+      if (totalEl) totalEl.textContent = `إجمالي الفترة: ${formatMoney(total)}`;
+      saveState();
+    }
+
+    function updateDashboardSalesPeriod() {
+      state.reportFilters = state.reportFilters || structuredClone(defaultData.reportFilters);
+      state.reportFilters.salesPreset = document.getElementById('dashboardSalesPreset')?.value || 'all';
+      state.reportFilters.salesStart = document.getElementById('dashboardSalesStart')?.value || '';
+      state.reportFilters.salesEnd = document.getElementById('dashboardSalesEnd')?.value || '';
+
+      const customDates = document.getElementById('dashboardSalesCustomDates');
+      if (customDates) customDates.style.display = state.reportFilters.salesPreset === 'custom' ? '' : 'none';
+
+      const total = state.invoices
+        .filter(i => inPeriod(i.date, state.reportFilters.salesPreset, state.reportFilters.salesStart, state.reportFilters.salesEnd))
+        .reduce((s, i) => s + Number(i.total || 0), 0);
+      const totalEl = document.getElementById('dashboardFilteredSales');
+      if (totalEl) totalEl.textContent = formatMoney(total);
+      saveState();
+    }
+
+    function openQuickInvoice() {
+      switchTab('pos');
+    }
+
+    function openQuickExpense() {
+      const categories = state.expenseCategories || structuredClone(defaultData.expenseCategories);
+      openModal('إضافة مصروف سريع', `
+        <form onsubmit="saveQuickExpense(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>التصنيف *</label>
+              <select id="quickExpenseCategory" required>
+                ${categories.map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>المبلغ (ج.م) *</label>
+              <input type="number" id="quickExpenseAmount" min="1" required />
+            </div>
+            <div class="form-group full">
+              <label>البيان *</label>
+              <input type="text" id="quickExpenseDesc" required placeholder="مثال: فاتورة الكهرباء" />
+            </div>
+            <div class="form-group full">
+              <label>التاريخ</label>
+              <input type="date" id="quickExpenseDate" value="${new Date().toISOString().slice(0, 10)}" />
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+            <button type="button" class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+            <button type="submit" class="btn btn-danger">حفظ المصروف</button>
+          </div>
+        </form>
+      `);
+      setTimeout(() => document.getElementById('quickExpenseAmount')?.focus(), 50);
+    }
+
+    function saveQuickExpense(e) {
+      e.preventDefault();
+      state.expenses = state.expenses || [];
+      const nextId = state.expenses.reduce((m, x) => Math.max(m, Number(x.id)), 500) + 1;
+      state.expenses.push({
+        id: nextId,
+        category: document.getElementById('quickExpenseCategory').value,
+        desc: document.getElementById('quickExpenseDesc').value.trim(),
+        amount: Number(document.getElementById('quickExpenseAmount').value || 0),
+        date: document.getElementById('quickExpenseDate').value || new Date().toISOString().slice(0, 10),
+        payment: 'cash'
+      });
+      saveState();
+      closeModal();
+      showToast('تمت إضافة المصروف');
+      if (state.activeTab === 'dashboard') render();
+    }
+
+    function renderSettings(el) {
+      const s = state.settings || structuredClone(defaultData.settings);
+      el.innerHTML = `
+        <div class="grid-2">
+          <div class="card">
+            <h3>بيانات المتجر</h3>
+            <form onsubmit="saveSettings(event)">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>اسم المتجر</label>
+                  <input id="stStoreName" value="${s.storeName || ''}" required />
+                </div>
+                <div class="form-group">
+                  <label>رقم الهاتف</label>
+                  <input id="stStorePhone" value="${s.storePhone || ''}" />
+                </div>
+                <div class="form-group full">
+                  <label>العنوان</label>
+                  <input id="stStoreAddress" value="${s.storeAddress || ''}" />
+                </div>
+                <div class="form-group full">
+                  <label>ملاحظة أسفل الفاتورة</label>
+                  <textarea id="stInvoiceNote" rows="3">${s.invoiceNote || ''}</textarea>
+                </div>
+                <div class="form-group full">
+                  <label>مظهر البرنامج</label>
+                  <select id="stTheme">
+                    <option value="light" ${s.theme !== 'dark' ? 'selected' : ''}>الوضع الفاتح</option>
+                    <option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>الوضع الداكن</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label style="display:flex;align-items:center;gap:8px;">
+                    <input type="checkbox" id="stLowStock" ${s.lowStockAlert ? 'checked' : ''} style="width:auto;" />
+                    تفعيل تنبيه المخزون المنخفض
+                  </label>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit" style="margin-top:14px;">حفظ الإعدادات</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>النسخ والبيانات</h3>
+            <p style="color:var(--muted);font-size:13px;">احفظ نسخة من بيانات النظام أو استعد نسخة سابقة عند الحاجة.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+              <button class="btn btn-primary" onclick="exportBackup()">تصدير نسخة احتياطية</button>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                استيراد نسخة
+                <input type="file" accept=".json" style="display:none" onchange="importBackup(event)" />
+              </label>
+              <button class="btn btn-danger" onclick="resetDemoData()">إعادة ضبط البيانات</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3>قاعدة البيانات والمزامنة السحابية</h3>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label style="display:flex;align-items:center;gap:8px;">
+                <input type="checkbox" id="stCloudEnabled" ${s.cloudEnabled ? 'checked' : ''} style="width:auto;" />
+                تفعيل المزامنة التلقائية عبر Firebase
+              </label>
+            </div>
+            <div class="form-group">
+              <label>Firebase Project ID</label>
+              <input type="text" id="stFirebaseProjectId" value="${s.firebaseProjectId || 'megaerp-62367'}" />
+            </div>
+            <div class="form-group">
+              <label>Realtime Database URL</label>
+              <input type="text" id="stFirebaseDatabaseUrl" value="${s.firebaseDatabaseUrl || 'https://megaerp-62367-default-rtdb.firebaseio.com'}" />
+            </div>
+            <div class="form-group full">
+              <label>Firebase Web API Key</label>
+              <input type="password" id="stFirebaseApiKey" value="${s.firebaseApiKey || ''}" autocomplete="off" />
+            </div>
+            <div class="form-group full" style="flex-direction:row;align-items:center;gap:10px;">
+              <span id="cloudSyncStatus" class="badge b-warn">لم يتم الفحص بعد</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="loadFirebaseState()">تحميل من السحابة</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="syncFirebaseNow()">حفظ ومزامنة الآن</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card import-box" style="margin-top:18px;">
+          <h3>استيراد العملاء من ملف Excel (.xlsx / .xls) أو CSV</h3>
+          <p style="margin:0 0 12px;font-size:13px;color:var(--muted)">
+            يدعم الملف الأعمدة التالية أو ما يشابهها: <strong>الاسم / الاسم الكامل</strong>، <strong>رقم الهاتف / الجوال</strong>، <strong>الحساب / IP</strong>، <strong>الباقة / التصنيف</strong>، <strong>الرصيد</strong>. إذا كان الاسم يحتوي على علامة <code>=</code> يتم فصل الحساب تلقائيًا.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" onchange="handleSpreadsheetFile(event)" />
+            <button class="btn btn-outline btn-sm" onclick="downloadSampleTemplate()">تحميل قالب Excel جاهز</button>
+          </div>
+          <div id="importPreviewArea" style="margin-top:14px;">${renderImportPreviewHtml()}</div>
+        </div>
+      `;
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      state.settings = {
+        storeName: document.getElementById('stStoreName').value.trim(),
+        storePhone: document.getElementById('stStorePhone').value.trim(),
+        storeAddress: document.getElementById('stStoreAddress').value.trim(),
+        invoiceNote: document.getElementById('stInvoiceNote').value.trim(),
+        lowStockAlert: document.getElementById('stLowStock').checked,
+        theme: document.getElementById('stTheme').value,
+        cloudEnabled: document.getElementById('stCloudEnabled')?.checked || false,
+        firebaseProjectId: document.getElementById('stFirebaseProjectId')?.value.trim() || '',
+        firebaseDatabaseUrl: document.getElementById('stFirebaseDatabaseUrl')?.value.trim() || '',
+        firebaseApiKey: document.getElementById('stFirebaseApiKey')?.value.trim() || ''
+      };
+      saveState();
+      applyTheme();
+      document.querySelector('.brand h1').textContent = state.settings.storeName;
+      showToast('تم حفظ الإعدادات');
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle('dark', state.settings?.theme === 'dark');
+    }
+
+    function renderPOS(el) {
+      const subtotal = state.cart.reduce((s, item) => s + item.price * item.qty, 0);
+      const filters = state.reportFilters || structuredClone(defaultData.reportFilters);
+      const filteredInvoices = state.invoices.filter(i => inPeriod(i.date, filters.salesPreset, filters.salesStart, filters.salesEnd));
+      const filteredSalesTotal = filteredInvoices.reduce((s, i) => s + Number(i.total || 0), 0);
+      el.innerHTML = `
+        <div class="grid-pos">
+          <div class="card">
+            <h3>الأصناف والخدمات المتاحة</h3>
+            <div class="form-group" style="margin-bottom:12px;">
+              <input type="text" id="posSearch" placeholder="ابحث باسم الصنف أو الكود..." oninput="filterPosProducts(this.value)" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>الصنف</th><th>النوع</th><th>المتاح</th><th>السعر</th><th>إضافة</th></tr></thead>
+                <tbody id="posProductRows">
+                  ${posProductRowsHtml('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>سلة الفاتورة</h3>
+            <div class="form-grid" style="margin-bottom:12px;">
+              <div class="form-group">
+                <label>العميل</label>
+                <input type="text" id="posCustomerSearch" list="posCustomerList" placeholder="ابحث بالاسم أو رقم الهاتف..." autocomplete="off" oninput="filterPosCustomers(this.value)" />
+                <datalist id="posCustomerList">
+                  ${state.customers.map(c => `<option value="${c.name} — ${c.phone || 'بدون رقم'}" data-id="${c.id}"></option>`).join('')}
+                </datalist>
+                <select id="posCustomer" style="display:none;">
+                  ${state.customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>نوع الدفع</label>
+                <select id="posMethod">
+                  <option value="cash">نقدي / كاش</option>
+                  <option value="credit">آجل (يضاف لرصيد العميل)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>مقاس الطباعة</label>
+                <select id="posFormat">
+                  <option value="80mm">إيصال حراري 80mm</option>
+                  <option value="A4">فاتورة تفصيلية A4</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>الخصم (ج.م)</label>
+                <input type="number" id="posDiscount" value="0" min="0" oninput="updatePosTotals()" />
+              </div>
+            </div>
+
+            <div class="table-wrap" style="max-height:220px;">
+              <table>
+                <thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th></th></tr></thead>
+                <tbody>
+                  ${state.cart.map((item, idx) => `
+                    <tr>
+                      <td>${item.name}</td>
+                      <td>
+                        <button class="btn btn-outline btn-sm" onclick="changeCartQty(${idx}, -1)">-</button>
+                        <strong> ${item.qty} </strong>
+                        <button class="btn btn-outline btn-sm" onclick="changeCartQty(${idx}, 1)">+</button>
+                      </td>
+                      <td>
+                        <input type="number" min="0" step="0.01" value="${item.price}"
+                          aria-label="سعر ${item.name}"
+                          style="width:105px;min-height:36px;padding:6px 8px;text-align:center;"
+                          oninput="changeCartPrice(${idx}, this.value)" />
+                      </td>
+                      <td>${formatMoney(item.price * item.qty)}</td>
+                      <td><button class="btn btn-danger btn-sm" onclick="removeCartItem(${idx})">حذف</button></td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="5">السلة فارغة</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="receipt-preview" id="posSummaryBox">
+              <div>الإجمالي الفرعي: <strong id="posSubVal">${formatMoney(subtotal)}</strong></div>
+              <div>الصافي النهائي: <strong id="posNetVal" style="font-size:15px;color:var(--primary)">${formatMoney(subtotal)}</strong></div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button class="btn btn-accent" style="flex:1" onclick="checkoutInvoice()">إصدار وحفظ الفاتورة</button>
+              <button class="btn btn-outline" onclick="clearCart()">تفريغ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3>سجل الفواتير (تعديل وحذف)</h3>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label>فلترة تاريخ الفواتير</label>
+              <select id="posSalesPreset" onchange="updatePosSalesPeriod()">
+                <option value="all" ${filters.salesPreset === 'all' ? 'selected' : ''}>كل الفترات</option>
+                <option value="today" ${filters.salesPreset === 'today' ? 'selected' : ''}>اليوم</option>
+                <option value="week" ${filters.salesPreset === 'week' ? 'selected' : ''}>آخر 7 أيام</option>
+                <option value="month" ${filters.salesPreset === 'month' ? 'selected' : ''}>هذا الشهر</option>
+                <option value="year" ${filters.salesPreset === 'year' ? 'selected' : ''}>هذه السنة</option>
+                <option value="custom" ${filters.salesPreset === 'custom' ? 'selected' : ''}>فترة يدوية</option>
+              </select>
+            </div>
+            <div class="form-group" id="posSalesCustomDates" style="${filters.salesPreset === 'custom' ? '' : 'display:none'}">
+              <div class="form-grid" style="gap:8px;">
+                <input type="date" id="posSalesStart" value="${filters.salesStart || ''}" onchange="updatePosSalesPeriod()" />
+                <input type="date" id="posSalesEnd" value="${filters.salesEnd || ''}" onchange="updatePosSalesPeriod()" />
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+            <strong id="posFilteredSales">إجمالي الفترة: ${formatMoney(filteredSalesTotal)}</strong>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>رقم الفاتورة</th><th>العميل</th><th>التاريخ</th><th>النمط</th><th>الدفع</th><th>الإجمالي</th><th>إجراءات</th></tr></thead>
+              <tbody id="posInvoiceRows">
+                ${filteredInvoices.slice().reverse().map(inv => `
+                  <tr>
+                    <td>#${inv.id}</td>
+                    <td>${getCustomerName(inv.customerId)}</td>
+                    <td>${inv.date}</td>
+                    <td>${inv.format}</td>
+                    <td>${inv.method === 'cash' ? 'نقدي' : 'آجل'}</td>
+                    <td><strong>${formatMoney(inv.total)}</strong></td>
+                    <td class="action-btns">
+                      <button class="btn btn-outline btn-sm" onclick="editInvoiceModal(${inv.id})">تعديل</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteInvoice(${inv.id})">حذف</button>
+                    </td>
+                  </tr>
+                `).join('') || '<tr><td colspan="7">لا توجد فواتير</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function posProductRowsHtml(q) {
+      const term = (q || '').trim().toLowerCase();
+      const list = state.products.filter(p => p.isService).filter(p => !term || p.name.toLowerCase().includes(term) || (p.code || '').toLowerCase().includes(term));
+      return list.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong><br><small style="color:var(--muted)">${p.code || ''}</small></td>
+          <td><span class="badge ${p.isService ? 'b-teal' : 'b-blue'}">${p.isService ? 'خدمة' : 'منتج'}</span></td>
+          <td>${p.isService ? '—' : p.stock}</td>
+          <td>${formatMoney(p.price)}</td>
+          <td><button class="btn btn-primary btn-sm" onclick="addToCart(${p.id})">+ إضافة</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function filterPosProducts(q) {
+      const el = document.getElementById('posProductRows');
+      if (el) el.innerHTML = posProductRowsHtml(q);
+    }
+
+    function filterPosCustomers(q) {
+      const term = (q || '').trim().toLowerCase();
+      const customer = state.customers.find(c =>
+        term && (`${c.name} — ${c.phone || 'بدون رقم'}`.toLowerCase() === term ||
+        c.name.toLowerCase().includes(term) ||
+        (c.phone || '').includes(term))
+      );
+      if (customer) document.getElementById('posCustomer').value = String(customer.id);
+
+      const datalist = document.getElementById('posCustomerList');
+      if (!datalist) return;
+      datalist.innerHTML = state.customers
+        .filter(c => !term || c.name.toLowerCase().includes(term) || (c.phone || '').includes(term))
+        .map(c => `<option value="${c.name} — ${c.phone || 'بدون رقم'}"></option>`)
+        .join('');
+    }
+
+    function addToCart(prodId) {
+      const p = state.products.find(x => x.id === prodId);
+      if (!p) return;
+      if (!p.isService && p.stock <= 0) {
+        showToast('الكمية غير متوفرة في المخزون');
+        return;
+      }
+      const existing = state.cart.find(c => c.id === prodId);
+      if (existing) {
+        if (!p.isService && existing.qty + 1 > p.stock) {
+          showToast('تجاوزت الكمية المتاحة بالمخزون');
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: p.id, name: p.name, price: Number(p.price), cost: Number(p.cost || 0), qty: 1, isService: p.isService });
+      }
+      saveState();
+      renderPOS(document.getElementById('viewContainer'));
+    }
+
+    function changeCartQty(idx, delta) {
+      const item = state.cart[idx];
+      if (!item) return;
+      const prod = state.products.find(p => p.id === item.id);
+      const nextQty = item.qty + delta;
+      if (nextQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else if (prod && !prod.isService && nextQty > prod.stock) {
+        showToast('لا توجد كمية كافية في المخزون');
+        return;
+      } else {
+        item.qty = nextQty;
+      }
+      saveState();
+      renderPOS(document.getElementById('viewContainer'));
+    }
+
+    function removeCartItem(idx) {
+      state.cart.splice(idx, 1);
+      saveState();
+      renderPOS(document.getElementById('viewContainer'));
+    }
+
+    function changeCartPrice(idx, value) {
+      const item = state.cart[idx];
+      if (!item) return;
+
+      const price = Number(value);
+      if (!Number.isFinite(price) || price < 0) return;
+
+      item.price = price;
+      saveState();
+
+      const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const disc = Number(document.getElementById('posDiscount')?.value || 0);
+      const net = Math.max(0, sub - disc);
+
+      const subEl = document.getElementById('posSubVal');
+      const netEl = document.getElementById('posNetVal');
+      if (subEl) subEl.textContent = formatMoney(sub);
+      if (netEl) netEl.textContent = formatMoney(net);
+
+      const row = document.querySelectorAll('#posProductRows').length ? null : null;
+      const cartRows = document.querySelectorAll('.grid-pos .card:nth-child(2) tbody tr');
+      if (cartRows[idx]) {
+        const totalCell = cartRows[idx].querySelectorAll('td')[3];
+        if (totalCell) totalCell.textContent = formatMoney(price * item.qty);
+      }
+    }
+
+    function clearCart() {
+      state.cart = [];
+      saveState();
+      renderPOS(document.getElementById('viewContainer'));
+    }
+
+    function updatePosTotals() {
+      const sub = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const disc = Number(document.getElementById('posDiscount')?.value || 0);
+      const net = Math.max(0, sub - disc);
+      const netEl = document.getElementById('posNetVal');
+      if (netEl) netEl.textContent = formatMoney(net);
+    }
+
+    function checkoutInvoice() {
+      if (!state.cart.length) {
+        showToast('أضف صنفًا واحدًا على الأقل أولًا');
+        return;
+      }
+      const customerId = Number(document.getElementById('posCustomer').value);
+      const method = document.getElementById('posMethod').value;
+      const format = document.getElementById('posFormat').value;
+      const discount = Math.max(0, Number(document.getElementById('posDiscount').value || 0));
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const total = Math.max(0, subtotal - discount);
+      const paid = method === 'cash' ? total : 0;
+
+      // خصم المخزون
+      state.cart.forEach(item => {
+        const prod = state.products.find(p => p.id === item.id);
+        if (prod && !prod.isService) {
+          prod.stock = Math.max(0, Number(prod.stock) - Number(item.qty));
+        }
+      });
+
+      // تحديث رصيد العميل إذا كان آجل
+      if (method === 'credit') {
+        const cust = state.customers.find(c => c.id === customerId);
+        if (cust) cust.balance = Number(cust.balance || 0) + total;
+      }
+
+      const newId = (state.invoices.reduce((m, x) => Math.max(m, x.id), 100)) + 1;
+      const today = new Date().toISOString().slice(0, 10);
+
+      state.invoices.push({
+        id: newId,
+        customerId,
+        format,
+        method,
+        discount,
+        paid,
+        total,
+        date: today,
+        items: structuredClone(state.cart)
+      });
+
+      if (paid > 0) {
+        const tId = (state.treasury.reduce((m, x) => Math.max(m, x.id), 400)) + 1;
+        state.treasury.push({ id: tId, type: 'receipt', desc: `مبيعات فاتورة #${newId} — ${getCustomerName(customerId)}`, amount: paid, date: today });
+      }
+
+      state.cart = [];
+      saveState();
+      showToast(`تم إصدار الفاتورة #${newId}`);
+      render();
+    }
+
+    function editInvoiceModal(id) {
+      const inv = state.invoices.find(x => x.id === id);
+      if (!inv) return;
+      openModal(`تعديل الفاتورة #${inv.id}`, `
+        <div class="form-grid">
+          <div class="form-group">
+            <label>العميل</label>
+            <select id="editInvCust">
+              ${state.customers.map(c => `<option value="${c.id}" ${c.id === inv.customerId ? 'selected' : ''}>${c.name}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>طريقة الدفع</label>
+            <select id="editInvMethod">
+              <option value="cash" ${inv.method === 'cash' ? 'selected' : ''}>نقدي</option>
+              <option value="credit" ${inv.method === 'credit' ? 'selected' : ''}>آجل</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>الإجمالي النهائي (ج.م)</label>
+            <input type="number" id="editInvTotal" value="${inv.total}" />
+          </div>
+          <div class="form-group">
+            <label>التاريخ</label>
+            <input type="date" id="editInvDate" value="${inv.date}" />
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="saveInvoiceEdit(${inv.id})">حفظ التعديلات</button>
+        </div>
+      `);
+    }
+
+    function saveInvoiceEdit(id) {
+      const inv = state.invoices.find(x => x.id === id);
+      if (!inv) return;
+      const oldCust = state.customers.find(c => c.id === inv.customerId);
+      if (inv.method === 'credit' && oldCust) {
+        oldCust.balance = Math.max(0, Number(oldCust.balance || 0) - Number(inv.total || 0));
+      }
+
+      inv.customerId = Number(document.getElementById('editInvCust').value);
+      inv.method = document.getElementById('editInvMethod').value;
+      inv.total = Math.max(0, Number(document.getElementById('editInvTotal').value || 0));
+      inv.paid = inv.method === 'cash' ? inv.total : 0;
+      inv.date = document.getElementById('editInvDate').value;
+
+      const newCust = state.customers.find(c => c.id === inv.customerId);
+      if (inv.method === 'credit' && newCust) {
+        newCust.balance = Number(newCust.balance || 0) + inv.total;
+      }
+
+      saveState();
+      closeModal();
+      showToast('تم تعديل الفاتورة');
+      render();
+    }
+
+    function deleteInvoice(id) {
+      const idx = state.invoices.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      if (!confirm(`هل أنت متأكد من حذف الفاتورة #${id}؟`)) return;
+      const inv = state.invoices[idx];
+      if (inv.method === 'credit') {
+        const cust = state.customers.find(c => c.id === inv.customerId);
+        if (cust) cust.balance = Math.max(0, Number(cust.balance || 0) - Number(inv.total || 0));
+      }
+      state.invoices.splice(idx, 1);
+      saveState();
+      showToast('تم حذف الفاتورة');
+      render();
+    }
+
+    /* Customers + Excel/CSV Import */
+    function renderCustomers(el) {
+      el.innerHTML = `
+        <div class="grid-2">
+          <div class="card">
+            <h3>إضافة عميل جديد</h3>
+            <form onsubmit="addCustomer(event)" class="form-grid">
+              <div class="form-group">
+                <label>اسم العميل *</label>
+                <input type="text" id="cName" required placeholder="مثال: محمد إبراهيم" />
+              </div>
+              <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input type="text" id="cPhone" placeholder="010xxxxxxxx" />
+              </div>
+              <div class="form-group">
+                <label>التصنيف</label>
+                <select id="cType">
+                  <option value="network">مشترك شبكة / إنترنت</option>
+                  <option value="cameras">كاميرات وتركيبات</option>
+                  <option value="pos">تجزئة وأجهزة</option>
+                  <option value="dealer">تاجر / موزع</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>عنوان IP أو اسم الحساب</label>
+                <input type="text" id="cIp" placeholder="192.168.10.50 أو user@domain" />
+              </div>
+              <div class="form-group">
+                <label>الباقة / نوع الاشتراك</label>
+                <input type="text" id="cPlan" placeholder="مثال: باقة 30 ميجا / 4 كاميرات" />
+              </div>
+              <div class="form-group">
+                <label>الرصيد الافتتاحي (ج.م)</label>
+                <input type="number" id="cBalance" value="0" step="any" />
+              </div>
+              <div class="form-group full">
+                <label>ملاحظات</label>
+                <input type="text" id="cNotes" placeholder="ملاحظات إضافية" />
+              </div>
+              <div class="form-group full">
+                <button class="btn btn-primary" type="submit">حفظ العميل</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>بحث سريع في العملاء</h3>
+            <div class="customer-search-box" style="margin-bottom:12px;">
+              <span class="customer-search-icon">⌕</span>
+              <input type="search" id="custSearch" placeholder="ابحث بالاسم، الهاتف، IP، أو الباقة..." oninput="updateCustomerSearch(this.value)" />
+              <button type="button" class="customer-clear-search" id="custSearchClear" style="visibility:hidden" onclick="clearCustomerSearch()">مسح</button>
+            </div>
+            <p id="customerSearchSummary" style="font-size:12px;color:var(--muted);margin:0;">
+              إجمالي العملاء الحاليين: <strong>${state.customers.length}</strong> | إجمالي المستحقات: <strong>${formatMoney(state.customers.reduce((s, c) => s + Number(c.balance || 0), 0))}</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>قائمة العملاء (تعديل وحذف)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الاسم</th>
+                  <th>الهاتف</th>
+                  <th>التصنيف</th>
+                  <th>IP / الحساب</th>
+                  <th>الباقة</th>
+                  <th>الرصيد</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody">
+                ${customersRowsHtml('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function parseNameAndAccount(rawName, rawAccount, rawIp) {
+      let cleanName = String(rawName || '').trim();
+      let acc = String(rawAccount || '').trim();
+      let ip = String(rawIp || '').trim();
+
+      if (cleanName.includes('=')) {
+        const parts = cleanName.split('=');
+        cleanName = parts[0].trim();
+        const rightPart = parts.slice(1).join('=').trim();
+        if (!acc && rightPart) acc = rightPart;
+      }
+
+      if (!ip && /^(\d{1,3}\.){3}\d{1,3}$/.test(acc)) {
+        ip = acc;
+      }
+
+      return { name: cleanName || 'عميل بدون اسم', account: acc, ip };
+    }
+
+    function handleSpreadsheetFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+          if (!rows.length) {
+            showToast('الملف فارغ أو لا يحتوي على صفوف');
+            return;
+          }
+
+          state.pendingImportRows = rows.map((row) => {
+            const keys = Object.keys(row);
+            const findVal = (candidates) => {
+              for (const k of keys) {
+                const nk = k.trim().toLowerCase();
+                if (candidates.some(c => nk.includes(c))) return row[k];
+              }
+              return '';
+            };
+
+            const rawName = findVal(['اسم العميل', 'الاسم الكامل', 'الاسم', 'name', 'customer']);
+            const rawPhone = findVal(['هاتف', 'جوال', 'موبايل', 'phone', 'mobile']);
+            const rawAcc = findVal(['حساب', 'مستخدم', 'account', 'user', 'بريد', 'email']);
+            const rawIp = findVal(['ip', 'آي بي']);
+            const rawPlan = findVal(['باقة', 'اشتراك', 'plan']);
+            const rawType = String(findVal(['تصنيف', 'نوع', 'type']) || '').toLowerCase();
+            const rawBal = Number(findVal(['رصيد', 'balance']) || 0);
+            const rawNotes = findVal(['ملاحظات', 'notes']);
+
+            const parsed = parseNameAndAccount(rawName, rawAcc, rawIp);
+            let type = 'network';
+            if (rawType.includes('كاميرا') || rawType.includes('camera')) type = 'cameras';
+            else if (rawType.includes('تجزئة') || rawType.includes('pos') || rawType.includes('لابتوب')) type = 'pos';
+            else if (rawType.includes('تاجر') || rawType.includes('dealer')) type = 'dealer';
+
+            return {
+              name: parsed.name,
+              phone: String(rawPhone || '').trim(),
+              type,
+              account: parsed.account,
+              ip: parsed.ip,
+              plan: String(rawPlan || '').trim(),
+              balance: isNaN(rawBal) ? 0 : rawBal,
+              notes: String(rawNotes || '').trim()
+            };
+          });
+
+          saveState();
+          document.getElementById('importPreviewArea').innerHTML = renderImportPreviewHtml();
+          showToast(`تمت قراءة ${state.pendingImportRows.length} سجل للمعاينة`);
+        } catch (err) {
+          console.error(err);
+          showToast('تعذر قراءة الملف، تأكد من صيغة Excel أو CSV');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function renderImportPreviewHtml() {
+      const rows = state.pendingImportRows || [];
+      if (!rows.length) return '';
+      return `
+        <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+            <strong>معاينة السجلات الجاهزة للاستيراد (${rows.length} عميل)</strong>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-accent btn-sm" onclick="confirmImportCustomers()">اعتماد وإضافة الكل</button>
+              <button class="btn btn-outline btn-sm" onclick="cancelImportPreview()">إلغاء المعاينة</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-height:220px;">
+            <table>
+              <thead><tr><th>الاسم</th><th>الهاتف</th><th>IP / الحساب</th><th>الباقة</th><th>الرصيد</th></tr></thead>
+              <tbody>
+                ${rows.slice(0, 25).map(r => `
+                  <tr>
+                    <td>${r.name}</td>
+                    <td>${r.phone || '—'}</td>
+                    <td>${r.ip || r.account || '—'}</td>
+                    <td>${r.plan || '—'}</td>
+                    <td>${formatMoney(r.balance)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmImportCustomers() {
+      if (!state.pendingImportRows?.length) return;
+      let nextId = state.customers.reduce((m, c) => Math.max(m, c.id), 0) + 1;
+      state.pendingImportRows.forEach(r => {
+        state.customers.push({ id: nextId++, ...r });
+      });
+      const count = state.pendingImportRows.length;
+      state.pendingImportRows = [];
+      saveState();
+      showToast(`تم استيراد ${count} عميل بنجاح`);
+      render();
+    }
+
+    function cancelImportPreview() {
+      state.pendingImportRows = [];
+      saveState();
+      render();
+    }
+
+    function downloadSampleTemplate() {
+      const sample = [
+        { 'الاسم الكامل': 'عميل تجريبي 1 = user01', 'رقم الهاتف': '01000000001', 'التصنيف': 'مشترك شبكة', 'عنوان IP': '192.168.10.55', 'الباقة': 'باقة 30 ميجا', 'الرصيد': 0, 'ملاحظات': 'قالب استيراد' },
+        { 'الاسم الكامل': 'مركز الأمل الطبي', 'رقم الهاتف': '01000000002', 'التصنيف': 'كاميرات وتركيبات', 'عنوان IP': '192.168.100.20', 'الباقة': '4 كاميرات', 'الرصيد': 500, 'ملاحظات': '' }
+      ];
+      const ws = XLSX.utils.json_to_sheet(sample);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'العملاء');
+      XLSX.writeFile(wb, 'قالب_استيراد_العملاء_ميجابايت.xlsx');
+    }
+
+    function addCustomer(e) {
+      e.preventDefault();
+      const nextId = state.customers.reduce((m, c) => Math.max(m, c.id), 0) + 1;
+      const rawName = document.getElementById('cName').value;
+      const rawIp = document.getElementById('cIp').value;
+      const parsed = parseNameAndAccount(rawName, rawIp, rawIp);
+
+      state.customers.push({
+        id: nextId,
+        name: parsed.name,
+        phone: document.getElementById('cPhone').value.trim(),
+        type: document.getElementById('cType').value,
+        account: parsed.account,
+        ip: parsed.ip,
+        plan: document.getElementById('cPlan').value.trim(),
+        balance: Number(document.getElementById('cBalance').value || 0),
+        notes: document.getElementById('cNotes').value.trim()
+      });
+
+      saveState();
+      showToast('تمت إضافة العميل');
+      render();
+    }
+
+    function customersRowsHtml(q) {
+      const term = (q || '').trim().toLowerCase();
+      const list = state.customers.filter(c =>
+        !term ||
+        c.name.toLowerCase().includes(term) ||
+        (c.phone || '').toLowerCase().includes(term) ||
+        (c.ip || '').toLowerCase().includes(term) ||
+        (c.account || '').toLowerCase().includes(term) ||
+        (c.plan || '').toLowerCase().includes(term)
+      );
+
+      return list.map(c => `
+        <tr>
+          <td>${c.id}</td>
+          <td><strong>${c.name}</strong>${c.notes ? `<br><small style="color:var(--muted)">${c.notes}</small>` : ''}</td>
+          <td>${c.phone || '—'}</td>
+          <td><span class="badge b-blue">${customerTypeLabel(c.type)}</span></td>
+          <td>${c.ip || c.account || '—'}</td>
+          <td>${c.plan || '—'}</td>
+          <td><strong>${formatMoney(c.balance)}</strong></td>
+          <td class="action-btns">
+            <button class="btn btn-outline btn-sm" onclick="editCustomerModal(${c.id})">تعديل</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteCustomer(${c.id})">حذف</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="8">لا توجد بيانات مطابقة</td></tr>';
+    }
+
+    function filterCustomersTable(q) {
+      const body = document.getElementById('customersTableBody');
+      if (body) body.innerHTML = customersRowsHtml(q);
+    }
+
+    function updateCustomerSearch(q) {
+      filterCustomersTable(q);
+      const term = (q || '').trim();
+      const matches = term
+        ? state.customers.filter(c =>
+            c.name.toLowerCase().includes(term.toLowerCase()) ||
+            (c.phone || '').toLowerCase().includes(term.toLowerCase()) ||
+            (c.ip || '').toLowerCase().includes(term.toLowerCase()) ||
+            (c.account || '').toLowerCase().includes(term.toLowerCase()) ||
+            (c.plan || '').toLowerCase().includes(term.toLowerCase())
+          ).length
+        : state.customers.length;
+      const summary = document.getElementById('customerSearchSummary');
+      if (summary) {
+        summary.textContent = term
+          ? `نتائج البحث: ${matches} عميل`
+          : `إجمالي العملاء: ${state.customers.length} | إجمالي المستحقات: ${formatMoney(state.customers.reduce((s, c) => s + Number(c.balance || 0), 0))}`;
+      }
+      const clearButton = document.getElementById('custSearchClear');
+      if (clearButton) clearButton.style.visibility = term ? 'visible' : 'hidden';
+    }
+
+    function clearCustomerSearch() {
+      const input = document.getElementById('custSearch');
+      if (input) input.value = '';
+      updateCustomerSearch('');
+      input?.focus();
+    }
+
+    function editCustomerModal(id) {
+      const c = state.customers.find(x => x.id === id);
+      if (!c) return;
+      openModal(`تعديل بيانات العميل: ${c.name}`, `
+        <div class="form-grid">
+          <div class="form-group">
+            <label>الاسم</label>
+            <input type="text" id="ecName" value="${c.name}" />
+          </div>
+          <div class="form-group">
+            <label>الهاتف</label>
+            <input type="text" id="ecPhone" value="${c.phone || ''}" />
+          </div>
+          <div class="form-group">
+            <label>التصنيف</label>
+            <select id="ecType">
+              <option value="network" ${c.type === 'network' ? 'selected' : ''}>مشترك شبكة</option>
+              <option value="cameras" ${c.type === 'cameras' ? 'selected' : ''}>كاميرات وتركيبات</option>
+              <option value="pos" ${c.type === 'pos' ? 'selected' : ''}>تجزئة وأجهزة</option>
+              <option value="dealer" ${c.type === 'dealer' ? 'selected' : ''}>تاجر / موزع</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>عنوان IP / الحساب</label>
+            <input type="text" id="ecIp" value="${c.ip || c.account || ''}" />
+          </div>
+          <div class="form-group">
+            <label>الباقة</label>
+            <input type="text" id="ecPlan" value="${c.plan || ''}" />
+          </div>
+          <div class="form-group">
+            <label>الرصيد (ج.م)</label>
+            <input type="number" id="ecBalance" value="${c.balance || 0}" step="any" />
+          </div>
+          <div class="form-group full">
+            <label>ملاحظات</label>
+            <input type="text" id="ecNotes" value="${c.notes || ''}" />
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn btn-primary" onclick="saveCustomerEdit(${c.id})">حفظ التعديل</button>
+        </div>
+      `);
+    }
+
+    function saveCustomerEdit(id) {
+      const c = state.customers.find(x => x.id === id);
+      if (!c) return;
+      c.name = document.getElementById('ecName').value.trim();
+      c.phone = document.getElementById('ecPhone').value.trim();
+      c.type = document.getElementById('ecType').value;
+      c.ip = document.getElementById('ecIp').value.trim();
+      c.account = c.ip;
+      c.plan = document.getElementById('ecPlan').value.trim();
+      c.balance = Number(document.getElementById('ecBalance').value || 0);
+      c.notes = document.getElementById('ecNotes').value.trim();
+      saveState();
+      closeModal();
+      showToast('تم تحديث بيانات العميل');
+      render();
+    }
+
+    function deleteCustomer(id) {
+      const idx = state.customers.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      if (!confirm(`هل أنت متأكد من حذف العميل "${state.customers[idx].name}"؟`)) return;
+      state.customers.splice(idx, 1);
+      saveState();
+      showToast('تم حذف العميل');
+      render();
+    }
+
+    /* Tickets */
+    function renderTickets(el) {
+      el.innerHTML = `
+        <div class="grid-2">
+          <div class="card">
+            <h3>فتح تذكرة صيانة أو أمر تركيب</h3>
+            <form onsubmit="addTicket(event)" class="form-grid">
+              <div class="form-group">
+                <label>العميل</label>
+                <select id="tCust">
+                  ${state.customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>نوع الخدمة</label>
+                <select id="tService">
+                  <option value="صيانة لابتوب">صيانة لابتوب</option>
+                  <option value="تركيب كاميرات">تركيب كاميرات</option>
+                  <option value="تأسيس وربط شبكة">تأسيس وربط شبكة</option>
+                  <option value="تركيب حامل شاشة">تركيب حامل شاشة</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>وصف العطل أو نطاق التركيب</label>
+                <input type="text" id="tScope" required placeholder="مثال: تركيب 4 كاميرات + كابلات" />
+              </div>
+              <div class="form-group">
+                <label>التكلفة التقديرية (ج.م)</label>
+                <input type="number" id="tCost" value="0" />
+              </div>
+              <div class="form-group">
+                <label>الحالة</label>
+                <select id="tStatus">
+                  <option value="new">جديد</option>
+                  <option value="in_progress">قيد التنفيذ</option>
+                  <option value="waiting_part">بانتظار قطعة</option>
+                  <option value="ready">جاهز للتسليم</option>
+                  <option value="delivered">تم التسليم</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <button class="btn btn-primary" type="submit">إضافة التذكرة</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>ملخص حالات العمل</h3>
+            <p style="font-size:13px;color:var(--muted)">يمكنك تغيير حالة أي تذكرة مباشرة من الجدول أو تعديل تفاصيلها وحذفها.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+              <span class="badge b-blue">جديد: ${state.tickets.filter(t => t.status === 'new').length}</span>
+              <span class="badge b-warn">قيد التنفيذ: ${state.tickets.filter(t => t.status === 'in_progress').length}</span>
+              <span class="badge b-green">جاهز / مسلم: ${state.tickets.filter(t => t.status === 'ready' || t.status === 'delivered').length}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>سجل الصيانة والتركيبات</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الكود</th><th>العميل</th><th>الخدمة</th><th>الوصف</th><th>التكلفة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+              <tbody>
+                ${state.tickets.map(t => `
+                  <tr>
+                    <td><strong>${t.code}</strong></td>
+                    <td>${getCustomerName(t.customerId)}</td>
+                    <td>${t.serviceType}</td>
+                    <td>${t.scope}</td>
+                    <td>${formatMoney(t.estCost)}</td>
+                    <td>
+                      <select onchange="quickTicketStatus(${t.id}, this.value)" style="padding:4px 8px;font-size:12px;">
+                        <option value="new" ${t.status === 'new' ? 'selected' : ''}>جديد</option>
+                        <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>قيد التنفيذ</option>
+                        <option value="waiting_part" ${t.status === 'waiting_part' ? 'selected' : ''}>بانتظار قطعة</option>
+                        <option value="ready" ${t.status === 'ready' ? 'selected' : ''}>جاهز للتسليم</option>
+                        <option value="delivered" ${t.status === 'delivered' ? 'selected' : ''}>تم التسليم</option>
+                      </select>
+                    </td>
+                    <td class="action-btns">
+                      <button class="btn btn-outline btn-sm" onclick="editTicketModal(${t.id})">تعديل</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteTicket(${t.id})">حذف</button>
+                    </td>
+                  </tr>
+                `).join('') || '<tr><td colspan="7">لا توجد تذاكر</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addTicket(e) {
+      e.preventDefault();
+      const nextId = state.tickets.reduce((m, t) => Math.max(m, t.id), 200) + 1;
+      state.tickets.push({
+        id: nextId,
+        code: `TKT-${nextId}`,
+        customerId: Number(document.getElementById('tCust').value),
+        serviceType: document.getElementById('tService').value,
+        scope: document.getElementById('tScope').value.trim(),
+        estCost: Number(document.getElementById('tCost').value || 0),
+        status: document.getElementById('tStatus').value,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      showToast('تمت إضافة التذكرة');
+      render();
+    }
+
+    function quickTicketStatus(id, status) {
+      const t = state.tickets.find(x => x.id === id);
+      if (!t) return;
+      t.status = status;
+      saveState();
+      showToast('تم تحديث حالة التذكرة');
+    }
+
+    function editTicketModal(id) {
+      const t = state.tickets.find(x => x.id === id);
+      if (!t) return;
+      openModal(`تعديل التذكرة ${t.code}`, `
+        <div class="form-grid">
+          <div class="form-group">
+            <label>العميل</label>
+            <select id="etCust">
+              ${state.customers.map(c => `<option value="${c.id}" ${c.id === t.customerId ? 'selected' : ''}>${c.name}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>نوع الخدمة</label>
+            <input type="text" id="etService" value="${t.serviceType}" />
+          </div>
+          <div class="form-group full">
+            <label>الوصف</label>
+            <input type="text" id="etScope" value="${t.scope}" />
+          </div>
+          <div class="form-group">
+            <label>التكلفة التقديرية</label>
+            <input type="number" id="etCost" value="${t.estCost}" />
+          </div>
+          <div class="form-group">
+            <label>الحالة</label>
+            <select id="etStatus">
+              <option value="new" ${t.status === 'new' ? 'selected' : ''}>جديد</option>
+              <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>قيد التنفيذ</option>
+              <option value="waiting_part" ${t.status === 'waiting_part' ? 'selected' : ''}>بانتظار قطعة</option>
+              <option value="ready" ${t.status === 'ready' ? 'selected' : ''}>جاهز للتسليم</option>
+              <option value="delivered" ${t.status === 'delivered' ? 'selected' : ''}>تم التسليم</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="saveTicketEdit(${t.id})">حفظ التعديل</button>
+        </div>
+      `);
+    }
+
+    function saveTicketEdit(id) {
+      const t = state.tickets.find(x => x.id === id);
+      if (!t) return;
+      t.customerId = Number(document.getElementById('etCust').value);
+      t.serviceType = document.getElementById('etService').value.trim();
+      t.scope = document.getElementById('etScope').value.trim();
+      t.estCost = Number(document.getElementById('etCost').value || 0);
+      t.status = document.getElementById('etStatus').value;
+      saveState();
+      closeModal();
+      showToast('تم تعديل التذكرة');
+      render();
+    }
+
+    function deleteTicket(id) {
+      const idx = state.tickets.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      if (!confirm('هل أنت متأكد من حذف هذه التذكرة؟')) return;
+      state.tickets.splice(idx, 1);
+      saveState();
+      showToast('تم حذف التذكرة');
+      render();
+    }
+
+    /* Inventory */
+    function renderInventory(el) {
+      el.innerHTML = `
+        <div class="card" style="margin-bottom:18px;">
+          <h3>إضافة خدمة للبيـع</h3>
+          <form onsubmit="addProduct(event)" class="form-grid">
+            <div class="form-group">
+              <label>اسم الخدمة *</label>
+              <input type="text" id="pName" required placeholder="مثال: صيانة لابتوب أو تركيب كاميرات" />
+            </div>
+            <div class="form-group">
+              <label>كود الخدمة</label>
+              <input type="text" id="pCode" placeholder="SRV-001" />
+            </div>
+            <div class="form-group">
+              <label>سعر البيع (ج.م)</label>
+              <input type="number" id="pPrice" value="0" required />
+            </div>
+            <div class="form-group full">
+              <button class="btn btn-primary" type="submit">إضافة الخدمة</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>قائمة الخدمات والأسعار</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الكود</th><th>الخدمة</th><th>سعر البيع</th><th>إجراءات</th></tr></thead>
+              <tbody>
+                ${state.products.filter(p => p.isService).map(p => `
+                  <tr>
+                    <td>${p.code || '—'}</td>
+                    <td><strong>${p.name}</strong></td>
+                    <td><strong>${formatMoney(p.price)}</strong></td>
+                    <td class="action-btns">
+                      <button class="btn btn-outline btn-sm" onclick="editProductModal(${p.id})">تعديل</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">حذف</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addProduct(e) {
+      e.preventDefault();
+      const nextId = state.products.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+      state.products.push({
+        id: nextId,
+        name: document.getElementById('pName').value.trim(),
+        code: document.getElementById('pCode').value.trim(),
+        category: 'خدمات',
+        isService: true,
+        cost: 0,
+        price: Number(document.getElementById('pPrice').value || 0),
+        stock: 999,
+        minStock: 2
+      });
+      saveState();
+      showToast('تمت إضافة الصنف');
+      render();
+    }
+
+    function editProductModal(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      openModal(`تعديل الصنف: ${p.name}`, `
+        <div class="form-grid">
+          <div class="form-group">
+            <label>الاسم</label>
+            <input type="text" id="epName" value="${p.name}" />
+          </div>
+          <div class="form-group">
+            <label>الكود</label>
+            <input type="text" id="epCode" value="${p.code || ''}" />
+          </div>
+          <div class="form-group">
+            <label>سعر البيع</label>
+            <input type="number" id="epPrice" value="${p.price}" />
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="saveProductEdit(${p.id})">حفظ التعديل</button>
+        </div>
+      `);
+    }
+
+    function saveProductEdit(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.name = document.getElementById('epName').value.trim();
+      p.code = document.getElementById('epCode').value.trim();
+      p.cost = 0;
+      p.price = Number(document.getElementById('epPrice').value || 0);
+      saveState();
+      closeModal();
+      showToast('تم تعديل الصنف');
+      render();
+    }
+
+    function deleteProduct(id) {
+      const idx = state.products.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      if (!confirm('هل أنت متأكد من حذف هذا الصنف؟')) return;
+      state.products.splice(idx, 1);
+      saveState();
+      showToast('تم حذف الصنف');
+      render();
+    }
+
+    /* Expenses */
+    function renderExpenses(el) {
+      const categories = state.expenseCategories || structuredClone(defaultData.expenseCategories);
+      const expenses = state.expenses || [];
+      const filters = state.reportFilters || structuredClone(defaultData.reportFilters);
+      const filteredExpenses = expenses.filter(e =>
+        inPeriod(e.date, filters.expensePreset, filters.expenseStart, filters.expenseEnd) &&
+        (filters.expenseCategory === 'all' || e.category === filters.expenseCategory)
+      );
+      const periodExpenses = expenses.filter(e =>
+        inPeriod(e.date, filters.expensePreset, filters.expenseStart, filters.expenseEnd)
+      );
+      const total = filteredExpenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+      el.innerHTML = `
+        <div class="grid-4">
+          <div class="card kpi-card">
+            <div class="kpi-label">إجمالي المصروفات</div>
+            <div class="kpi-val" id="expenseFilteredTotal" style="color:var(--danger)">${formatMoney(total)}</div>
+            <div class="kpi-sub">${expenses.length} حركة مسجلة</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <h3>فلتر المصروفات</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>الفترة</label>
+              <select id="expensePreset" onchange="updateExpenseFilters()">
+                <option value="all" ${filters?.expensePreset === 'all' ? 'selected' : ''}>كل الفترات</option>
+                <option value="today" ${filters?.expensePreset === 'today' ? 'selected' : ''}>اليوم</option>
+                <option value="week" ${filters?.expensePreset === 'week' ? 'selected' : ''}>آخر 7 أيام</option>
+                <option value="month" ${filters?.expensePreset === 'month' ? 'selected' : ''}>هذا الشهر</option>
+                <option value="year" ${filters?.expensePreset === 'year' ? 'selected' : ''}>هذه السنة</option>
+                <option value="custom" ${filters?.expensePreset === 'custom' ? 'selected' : ''}>فترة يدوية</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>تصنيف المصروف</label>
+              <select id="expenseCategoryFilter" onchange="updateExpenseFilters()">
+                <option value="all" ${filters?.expenseCategory === 'all' ? 'selected' : ''}>كل التصنيفات</option>
+                ${categories.map(c => `<option value="${c}" ${filters?.expenseCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group full" id="expenseCustomDates" style="${filters?.expensePreset === 'custom' ? '' : 'display:none'}">
+              <div class="form-grid" style="gap:8px;">
+                <input type="date" id="expenseStart" value="${filters?.expenseStart || ''}" onchange="updateExpenseFilters()" />
+                <input type="date" id="expenseEnd" value="${filters?.expenseEnd || ''}" onchange="updateExpenseFilters()" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>إضافة مصروف</h3>
+            <form onsubmit="addExpense(event)" class="form-grid">
+              <div class="form-group">
+                <label>التصنيف *</label>
+                <select id="exCategory" required>
+                  ${categories.map(c => `<option value="${c}">${c}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>المبلغ (ج.م) *</label>
+                <input type="number" id="exAmount" min="1" required />
+              </div>
+              <div class="form-group full">
+                <label>البيان *</label>
+                <input type="text" id="exDesc" required placeholder="مثال: فاتورة الكهرباء أو راتب الموظف" />
+              </div>
+              <div class="form-group full">
+                <button class="btn btn-primary" type="submit">حفظ المصروف</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>إجمالي حسب التصنيف</h3>
+            <div class="table-wrap" style="max-height:260px;">
+              <table>
+                <thead><tr><th>التصنيف</th><th>الإجمالي</th></tr></thead>
+                <tbody>
+                  ${categories.map(category => {
+                    const categoryTotal = periodExpenses.filter(e => e.category === category)
+                      .reduce((s, e) => s + Number(e.amount || 0), 0);
+                    return `<tr><td>${category}</td><td><strong>${formatMoney(categoryTotal)}</strong></td></tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <h3>إدارة تصنيفات المصروفات</h3>
+          <form onsubmit="addExpenseCategory(event)" class="form-grid" style="margin-bottom:12px;">
+            <div class="form-group">
+              <label>اسم التصنيف الجديد</label>
+              <input type="text" id="newExpenseCategory" required placeholder="مثال: تأمينات" />
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <button class="btn btn-primary" type="submit">إضافة تصنيف</button>
+            </div>
+          </form>
+          <div class="table-wrap" style="max-height:260px;">
+            <table>
+              <thead><tr><th>التصنيف</th><th>المصروفات</th><th>الإجراءات</th></tr></thead>
+              <tbody>
+                ${categories.map(category => {
+                  const usageCount = expenses.filter(e => e.category === category).length;
+                  return `
+                    <tr>
+                      <td><strong>${category}</strong></td>
+                      <td>${usageCount} حركة</td>
+                      <td class="action-btns">
+                        <button class="btn btn-outline btn-sm" onclick="editExpenseCategory('${category.replace(/'/g, "\\'")}')">تعديل</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteExpenseCategory('${category.replace(/'/g, "\\'")}')">حذف</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <h3>سجل المصروفات</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>التصنيف</th><th>البيان</th><th>التاريخ</th><th>المبلغ</th><th>إجراءات</th></tr></thead>
+              <tbody>
+                ${filteredExpenses.slice().reverse().map(e => `
+                  <tr>
+                    <td>#${e.id}</td>
+                    <td><span class="badge b-warn">${e.category || 'أخرى'}</span></td>
+                    <td>${e.desc}</td>
+                    <td>${e.date}</td>
+                    <td><strong style="color:var(--danger)">${formatMoney(e.amount)}</strong></td>
+                    <td class="action-btns">
+                      <button class="btn btn-outline btn-sm" onclick="editExpenseModal(${e.id})">تعديل</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteExpense(${e.id})">حذف</button>
+                    </td>
+                  </tr>
+                `).join('') || '<tr><td colspan="6">لا توجد مصروفات</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addExpense(e) {
+      e.preventDefault();
+      state.expenses = state.expenses || [];
+      const nextId = state.expenses.reduce((m, x) => Math.max(m, Number(x.id)), 500) + 1;
+      state.expenses.push({
+        id: nextId,
+        category: document.getElementById('exCategory').value,
+        desc: document.getElementById('exDesc').value.trim(),
+        amount: Number(document.getElementById('exAmount').value || 0),
+        date: new Date().toISOString().slice(0, 10),
+        payment: 'cash'
+      });
+      saveState();
+      showToast('تمت إضافة المصروف');
+      render();
+    }
+
+    function editExpenseModal(id) {
+      const expense = (state.expenses || []).find(e => e.id === id);
+      if (!expense) return;
+      const categories = state.expenseCategories || structuredClone(defaultData.expenseCategories);
+      openModal(`تعديل المصروف #${expense.id}`, `
+        <div class="form-grid">
+          <div class="form-group">
+            <label>التصنيف</label>
+            <select id="eeCategory">
+              ${categories.map(c => `<option value="${c}" ${c === expense.category ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>المبلغ</label>
+            <input type="number" id="eeAmount" value="${expense.amount}" min="1" />
+          </div>
+          <div class="form-group full">
+            <label>البيان</label>
+            <input type="text" id="eeDesc" value="${expense.desc}" />
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="saveExpenseEdit(${expense.id})">حفظ التعديل</button>
+        </div>
+      `);
+    }
+
+    function saveExpenseEdit(id) {
+      const expense = (state.expenses || []).find(e => e.id === id);
+      if (!expense) return;
+      expense.category = document.getElementById('eeCategory').value;
+      expense.amount = Number(document.getElementById('eeAmount').value || 0);
+      expense.desc = document.getElementById('eeDesc').value.trim();
+      saveState();
+      closeModal();
+      showToast('تم تعديل المصروف');
+      render();
+    }
+
+    function deleteExpense(id) {
+      const idx = (state.expenses || []).findIndex(e => e.id === id);
+      if (idx === -1) return;
+      if (!confirm('هل أنت متأكد من حذف هذا المصروف؟')) return;
+      state.expenses.splice(idx, 1);
+      saveState();
+      showToast('تم حذف المصروف');
+      render();
+    }
+
+    function updateExpenseFilters() {
+      state.reportFilters = state.reportFilters || structuredClone(defaultData.reportFilters);
+      state.reportFilters.expensePreset = document.getElementById('expensePreset')?.value || 'all';
+      state.reportFilters.expenseCategory = document.getElementById('expenseCategoryFilter')?.value || 'all';
+      state.reportFilters.expenseStart = document.getElementById('expenseStart')?.value || '';
+      state.reportFilters.expenseEnd = document.getElementById('expenseEnd')?.value || '';
+
+      const customDates = document.getElementById('expenseCustomDates');
+      if (customDates) customDates.style.display = state.reportFilters.expensePreset === 'custom' ? '' : 'none';
+
+      saveState();
+      render();
+    }
+
+    function addExpenseCategory(e) {
+      e.preventDefault();
+      const name = document.getElementById('newExpenseCategory').value.trim();
+      if (!name) return;
+
+      state.expenseCategories = state.expenseCategories || structuredClone(defaultData.expenseCategories);
+      if (state.expenseCategories.some(c => c.toLowerCase() === name.toLowerCase())) {
+        showToast('هذا التصنيف موجود بالفعل');
+        return;
+      }
+
+      state.expenseCategories.push(name);
+      saveState();
+      showToast('تمت إضافة التصنيف');
+      render();
+    }
+
+    function editExpenseCategory(oldName) {
+      openModal(`تعديل تصنيف المصروفات: ${oldName}`, `
+        <div class="form-group">
+          <label>اسم التصنيف</label>
+          <input type="text" id="editExpenseCategoryName" value="${oldName}" />
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="saveExpenseCategoryEdit('${oldName.replace(/'/g, "\\'")}')">حفظ التعديل</button>
+        </div>
+      `);
+    }
+
+    function saveExpenseCategoryEdit(oldName) {
+      const name = document.getElementById('editExpenseCategoryName').value.trim();
+      if (!name) {
+        showToast('اسم التصنيف مطلوب');
+        return;
+      }
+
+      state.expenseCategories = state.expenseCategories || structuredClone(defaultData.expenseCategories);
+      if (state.expenseCategories.some(c => c !== oldName && c.toLowerCase() === name.toLowerCase())) {
+        showToast('يوجد تصنيف بهذا الاسم بالفعل');
+        return;
+      }
+
+      const categoryIndex = state.expenseCategories.indexOf(oldName);
+      if (categoryIndex === -1) return;
+      state.expenseCategories[categoryIndex] = name;
+
+      (state.expenses || []).forEach(expense => {
+        if (expense.category === oldName) expense.category = name;
+      });
+
+      saveState();
+      closeModal();
+      showToast('تم تعديل التصنيف');
+      render();
+    }
+
+    function deleteExpenseCategory(category) {
+      state.expenseCategories = state.expenseCategories || structuredClone(defaultData.expenseCategories);
+      if (state.expenseCategories.length <= 1) {
+        showToast('يجب أن يبقى تصنيف واحد على الأقل');
+        return;
+      }
+
+      const usedCount = (state.expenses || []).filter(e => e.category === category).length;
+      const message = usedCount
+        ? `سيتم حذف التصنيف "${category}" ونقل ${usedCount} مصروف إلى تصنيف "أخرى". هل تريد المتابعة؟`
+        : `هل أنت متأكد من حذف تصنيف "${category}"؟`;
+      if (!confirm(message)) return;
+
+      if (usedCount) {
+        if (!state.expenseCategories.includes('أخرى')) state.expenseCategories.push('أخرى');
+        (state.expenses || []).forEach(expense => {
+          if (expense.category === category) expense.category = 'أخرى';
+        });
+      }
+
+      state.expenseCategories = state.expenseCategories.filter(c => c !== category);
+      saveState();
+      showToast('تم حذف التصنيف');
+      render();
+    }
+
+    /* Treasury & Reports */
+    function renderTreasury(el, m) {
+      el.innerHTML = `
+        <div class="grid-4">
+          <div class="card"><div class="kpi-label">النقدية بالخزينة</div><div class="kpi-val">${formatMoney(m.cashOnHand)}</div></div>
+          <div class="card"><div class="kpi-label">المصروفات</div><div class="kpi-val" style="color:var(--danger)">${formatMoney(m.expenses)}</div></div>
+          <div class="card"><div class="kpi-label">العُهد المفتوحة</div><div class="kpi-val" style="color:var(--warning)">${formatMoney(m.custody)}</div></div>
+          <div class="card"><div class="kpi-label">صافي الأصول</div><div class="kpi-val" style="color:${m.netAssets < 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(m.netAssets)}</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <h3>تسجيل حركة خزينة / مصروف / عُهدة</h3>
+          <form onsubmit="addTreasury(event)" class="form-grid">
+            <div class="form-group">
+              <label>نوع الحركة</label>
+              <select id="trType">
+                <option value="receipt">سند قبض / إيراد</option>
+                <option value="custody">عُهدة فني / تركيبات</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>المبلغ (ج.م)</label>
+              <input type="number" id="trAmount" required min="1" />
+            </div>
+            <div class="form-group full">
+              <label>البيان / الوصف *</label>
+              <input type="text" id="trDesc" required placeholder="مثال: سداد إيجار أو عُهدة تركيب" />
+            </div>
+            <div class="form-group full">
+              <button class="btn btn-primary" type="submit">إضافة الحركة</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>سجل حركات الخزينة (تعديل وحذف)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>النوع</th><th>البيان</th><th>التاريخ</th><th>المبلغ</th><th>إجراءات</th></tr></thead>
+              <tbody>
+                ${state.treasury.slice().reverse().map(t => `
+                  <tr>
+                    <td>#${t.id}</td>
+                    <td><span class="badge ${t.type === 'receipt' ? 'b-green' : t.type === 'expense' ? 'b-red' : 'b-warn'}">${t.type === 'receipt' ? 'قبض' : t.type === 'expense' ? 'مصروف' : 'عُهدة'}</span></td>
+                    <td>${t.desc}</td>
+                    <td>${t.date}</td>
+                    <td><strong>${formatMoney(t.amount)}</strong></td>
+                    <td class="action-btns">
+                      <button class="btn btn-outline btn-sm" onclick="editTreasuryModal(${t.id})">تعديل</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteTreasury(${t.id})">حذف</button>
+                    </td>
+                  </tr>
+                `).join('') || '<tr><td colspan="6">لا توجد حركات</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addTreasury(e) {
+      e.preventDefault();
+      const nextId = state.treasury.reduce((m, t) => Math.max(m, t.id), 400) + 1;
+      state.treasury.push({
+        id: nextId,
+        type: document.getElementById('trType').value,
+        amount: Number(document.getElementById('trAmount').value || 0),
+        desc: document.getElementById('trDesc').value.trim(),
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState();
+      showToast('تمت إضافة الحركة');
+      render();
+    }
+
+    function editTreasuryModal(id) {
+      const t = state.treasury.find(x => x.id === id);
+      if (!t) return;
+      openModal(`تعديل الحركة #${t.id}`, `
+        <div class="form-grid">
+          <div class="form-group">
+            <label>النوع</label>
+            <select id="etrType">
+              <option value="receipt" ${t.type === 'receipt' ? 'selected' : ''}>قبض</option>
+              <option value="custody" ${t.type === 'custody' ? 'selected' : ''}>عُهدة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>المبلغ</label>
+            <input type="number" id="etrAmount" value="${t.amount}" />
+          </div>
+          <div class="form-group full">
+            <label>البيان</label>
+            <input type="text" id="etrDesc" value="${t.desc}" />
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" onclick="saveTreasuryEdit(${t.id})">حفظ التعديل</button>
+        </div>
+      `);
+    }
+
+    function saveTreasuryEdit(id) {
+      const t = state.treasury.find(x => x.id === id);
+      if (!t) return;
+      t.type = document.getElementById('etrType').value;
+      t.amount = Number(document.getElementById('etrAmount').value || 0);
+      t.desc = document.getElementById('etrDesc').value.trim();
+      saveState();
+      closeModal();
+      showToast('تم تعديل الحركة');
+      render();
+    }
+
+    function deleteTreasury(id) {
+      const idx = state.treasury.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      if (!confirm('هل أنت متأكد من حذف هذه الحركة؟')) return;
+      state.treasury.splice(idx, 1);
+      saveState();
+      showToast('تم حذف الحركة');
+      render();
+    }
+
+    /* Modal & Backup Helpers */
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `megabyte-store-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          state = { ...structuredClone(defaultData), ...JSON.parse(e.target.result) };
+          saveState();
+          showToast('تمت استعادة النسخة الاحتياطية');
+          render();
+        } catch {
+          showToast('ملف JSON غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      if (!confirm('هل تريد إعادة ضبط جميع البيانات إلى القيم الافتراضية؟')) return;
+      state = structuredClone(defaultData);
+      saveState();
+      showToast('تمت إعادة الضبط');
+      render();
+    }
+
+    render();
+    if (state.settings?.cloudEnabled) {
+      setTimeout(loadFirebaseState, 500);
+    }
+  </script>
+</body>
+</html>
