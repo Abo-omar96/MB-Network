@@ -858,6 +858,50 @@
         filter: none;
       }
     }
+
+    /* واجهة تقنية موحّدة: طبقة ألوان وحواف محسّنة فوق البنية الحالية. */
+    :root {
+      --bg: #07111f;
+      --surface: rgba(13, 28, 48, .92);
+      --surface-alt: #10243c;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --primary-soft: rgba(56, 189, 248, .14);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, .14);
+      --text: #e8f1ff;
+      --muted: #9db0c9;
+      --border: rgba(148, 189, 231, .18);
+      --shadow: 0 18px 48px rgba(0, 0, 0, .25);
+    }
+    body, body.dark {
+      background:
+        radial-gradient(circle at 10% -5%, rgba(45, 212, 191, .16), transparent 27rem),
+        radial-gradient(circle at 94% 3%, rgba(56, 189, 248, .16), transparent 26rem),
+        linear-gradient(135deg, #07111f, #0b1930 52%, #07111f);
+    }
+    .sidebar, body.dark .sidebar {
+      background: linear-gradient(165deg, rgba(56, 189, 248, .16), transparent 30%), linear-gradient(180deg, #07101e, #0b1a31);
+      border-left: 1px solid rgba(125, 211, 252, .14);
+    }
+    .brand { background: rgba(255,255,255,.055); border-color: rgba(125,211,252,.18); }
+    .brand-badge { background: linear-gradient(135deg, #2dd4bf, #0ea5e9); box-shadow: 0 0 28px rgba(45,212,191,.22); }
+    .main { position: relative; }
+    .main::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .17; background-image: linear-gradient(rgba(125,211,252,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(125,211,252,.08) 1px, transparent 1px); background-size: 34px 34px; mask-image: linear-gradient(to bottom, black, transparent 65%); }
+    .main > * { position: relative; }
+    .card, .modal, .receipt-preview { background: linear-gradient(145deg, rgba(18, 38, 63, .96), rgba(10, 25, 44, .96)); border-color: var(--border); backdrop-filter: blur(12px); }
+    .card { box-shadow: var(--shadow); }
+    .card h3::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    input, select, textarea, .role-box select, body.dark input, body.dark select, body.dark textarea, body.dark .role-box select, .btn-outline, body.dark .btn-outline { background: rgba(4, 17, 32, .78); color: var(--text); border-color: var(--border); }
+    th, body.dark th { background: rgba(56, 189, 248, .09); color: #d9efff; }
+    tbody tr:hover, body.dark tbody tr:hover { background: rgba(56, 189, 248, .07); }
+    .nav-btn.active, body.dark .nav-btn.active { background: linear-gradient(90deg, #0ea5e9, #14b8a6); color: #02111f; box-shadow: 0 10px 24px rgba(14,165,233,.25); }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); box-shadow: 0 8px 18px rgba(14,165,233,.18); }
+    .btn-accent { background: linear-gradient(135deg, #14b8a6, #06b6d4); }
+    .kpi-card::before { background: linear-gradient(90deg, #2dd4bf, #38bdf8); }
+    .global-sync-button, body.dark .global-sync-button { background: rgba(7, 23, 42, .82); border-color: rgba(125,211,252,.25); }
+    .modal-backdrop { backdrop-filter: blur(7px); }
+    @media (max-width: 640px) { .nav-btn { min-height: 44px; } .table-wrap { border-radius: 10px; border: 1px solid var(--border); } }
   </style>
 </head>
 <body>
@@ -902,8 +946,8 @@
   </div>
 
   <!-- Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
-    <div class="modal" id="modalBox">
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)" aria-hidden="true">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
       <div class="modal-header">
         <h3 id="modalTitle">نافذة التعديل</h3>
         <button class="btn btn-outline btn-sm" onclick="closeModal()">إغلاق</button>
@@ -916,6 +960,25 @@
 
   <script>
     const STORAGE_KEY = 'megabyte_store_v3_data';
+
+    // يمنع حقن HTML من البيانات المحلية أو المستوردة مع الإبقاء على النص المقروء.
+    function safeText(value) {
+      return String(value ?? '').replace(/[<>"'`]/g, '');
+    }
+
+    function sanitizeState(value) {
+      if (Array.isArray(value)) return value.map(sanitizeState);
+      if (value && typeof value === 'object') {
+        return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, sanitizeState(item)]));
+      }
+      return typeof value === 'string' ? safeText(value) : value;
+    }
+
+    function localDateISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - offset).toISOString().slice(0, 10);
+    }
 
     const defaultData = {
       role: 'admin',
@@ -981,7 +1044,7 @@
         if (!raw) {
           loaded = structuredClone(defaultData);
         } else {
-          const saved = JSON.parse(raw);
+          const saved = sanitizeState(JSON.parse(raw));
           loaded = { ...structuredClone(defaultData), ...saved };
           loaded.reportFilters = {
             ...structuredClone(defaultData.reportFilters),
@@ -1011,7 +1074,7 @@
           : structuredClone(defaultData.expenseCategories);
         loaded.expenses = Array.isArray(loaded.expenses) ? loaded.expenses : [];
         loaded.products = Array.isArray(loaded.products)
-          ? loaded.products.filter(p => p.isService).map(p => ({ ...p, stock: 999 }))
+          ? loaded.products.map(p => ({ ...p, stock: p.isService ? 999 : Number(p.stock || 0) }))
           : structuredClone(defaultData.products);
         delete loaded.purchases;
 
@@ -1034,6 +1097,7 @@
     }
 
     function saveState() {
+      state = sanitizeState(state);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(Date.now()));
       queueFirebaseSync();
@@ -1135,7 +1199,7 @@
           const localUpdated = Number(localStorage.getItem(`${STORAGE_KEY}_updatedAt`) || 0);
           const cloudUpdated = Number(cloud.updatedAt || 0);
           if (!localUpdated || cloudUpdated >= localUpdated) {
-            state = { ...structuredClone(defaultData), ...cloud.state };
+            state = sanitizeState({ ...structuredClone(defaultData), ...cloud.state });
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(cloudUpdated));
             updateCloudStatus('تم تحميل البيانات السحابية', 'success');
@@ -1546,7 +1610,7 @@
             </div>
             <div class="form-group full">
               <label>التاريخ</label>
-              <input type="date" id="quickExpenseDate" value="${new Date().toISOString().slice(0, 10)}" />
+                <input type="date" id="quickExpenseDate" value="${localDateISO()}" />
             </div>
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
@@ -1567,7 +1631,7 @@
         category: document.getElementById('quickExpenseCategory').value,
         desc: document.getElementById('quickExpenseDesc').value.trim(),
         amount: Number(document.getElementById('quickExpenseAmount').value || 0),
-        date: document.getElementById('quickExpenseDate').value || new Date().toISOString().slice(0, 10),
+        date: document.getElementById('quickExpenseDate').value || localDateISO(),
         payment: 'cash'
       });
       saveState();
@@ -1961,6 +2025,30 @@
       if (netEl) netEl.textContent = formatMoney(net);
     }
 
+    function getInvoiceReceipt(invoiceId) {
+      return state.treasury.find(t => t.type === 'receipt' && (
+        Number(t.sourceInvoiceId) === Number(invoiceId) ||
+        (!t.sourceInvoiceId && String(t.desc || '').includes(`فاتورة #${invoiceId}`))
+      ));
+    }
+
+    function upsertInvoiceReceipt(invoice) {
+      let receipt = getInvoiceReceipt(invoice.id);
+      if (!receipt) {
+        const nextId = state.treasury.reduce((m, x) => Math.max(m, Number(x.id) || 0), 400) + 1;
+        receipt = { id: nextId, type: 'receipt' };
+        state.treasury.push(receipt);
+      }
+      receipt.sourceInvoiceId = invoice.id;
+      receipt.desc = `مبيعات فاتورة #${invoice.id} — ${getCustomerName(invoice.customerId)}`;
+      receipt.amount = Number(invoice.total || 0);
+      receipt.date = invoice.date;
+    }
+
+    function removeInvoiceReceipt(invoiceId) {
+      state.treasury = state.treasury.filter(t => t !== getInvoiceReceipt(invoiceId));
+    }
+
     function checkoutInvoice() {
       if (!state.cart.length) {
         showToast('أضف صنفًا واحدًا على الأقل أولًا');
@@ -1989,7 +2077,7 @@
       }
 
       const newId = (state.invoices.reduce((m, x) => Math.max(m, x.id), 100)) + 1;
-      const today = new Date().toISOString().slice(0, 10);
+      const today = localDateISO();
 
       state.invoices.push({
         id: newId,
@@ -2003,10 +2091,7 @@
         items: structuredClone(state.cart)
       });
 
-      if (paid > 0) {
-        const tId = (state.treasury.reduce((m, x) => Math.max(m, x.id), 400)) + 1;
-        state.treasury.push({ id: tId, type: 'receipt', desc: `مبيعات فاتورة #${newId} — ${getCustomerName(customerId)}`, amount: paid, date: today });
-      }
+      if (paid > 0) upsertInvoiceReceipt(state.invoices[state.invoices.length - 1]);
 
       state.cart = [];
       saveState();
@@ -2033,8 +2118,8 @@
             </select>
           </div>
           <div class="form-group">
-            <label>الإجمالي النهائي (ج.م)</label>
-            <input type="number" id="editInvTotal" value="${inv.total}" />
+            <label>الإجمالي النهائي (محسوب من البنود)</label>
+            <input type="number" id="editInvTotal" value="${inv.total}" readonly aria-readonly="true" />
           </div>
           <div class="form-group">
             <label>التاريخ</label>
@@ -2057,7 +2142,6 @@
 
       inv.customerId = Number(document.getElementById('editInvCust').value);
       inv.method = document.getElementById('editInvMethod').value;
-      inv.total = Math.max(0, Number(document.getElementById('editInvTotal').value || 0));
       inv.paid = inv.method === 'cash' ? inv.total : 0;
       inv.date = document.getElementById('editInvDate').value;
 
@@ -2065,6 +2149,9 @@
       if (inv.method === 'credit' && newCust) {
         newCust.balance = Number(newCust.balance || 0) + inv.total;
       }
+
+      if (inv.method === 'cash') upsertInvoiceReceipt(inv);
+      else removeInvoiceReceipt(inv.id);
 
       saveState();
       closeModal();
@@ -2081,6 +2168,7 @@
         const cust = state.customers.find(c => c.id === inv.customerId);
         if (cust) cust.balance = Math.max(0, Number(cust.balance || 0) - Number(inv.total || 0));
       }
+      if (inv.method === 'cash') removeInvoiceReceipt(inv.id);
       state.invoices.splice(idx, 1);
       saveState();
       showToast('تم حذف الفاتورة');
@@ -2577,7 +2665,7 @@
         scope: document.getElementById('tScope').value.trim(),
         estCost: Number(document.getElementById('tCost').value || 0),
         status: document.getElementById('tStatus').value,
-        date: new Date().toISOString().slice(0, 10)
+        date: localDateISO()
       });
       saveState();
       showToast('تمت إضافة التذكرة');
@@ -2931,7 +3019,7 @@
         category: document.getElementById('exCategory').value,
         desc: document.getElementById('exDesc').value.trim(),
         amount: Number(document.getElementById('exAmount').value || 0),
-        date: new Date().toISOString().slice(0, 10),
+        date: localDateISO(),
         payment: 'cash'
       });
       saveState();
@@ -3152,7 +3240,7 @@
         type: document.getElementById('trType').value,
         amount: Number(document.getElementById('trAmount').value || 0),
         desc: document.getElementById('trDesc').value.trim(),
-        date: new Date().toISOString().slice(0, 10)
+        date: localDateISO()
       });
       saveState();
       showToast('تمت إضافة الحركة');
@@ -3209,26 +3297,38 @@
     }
 
     /* Modal & Backup Helpers */
+    let lastFocusedElement = null;
     function openModal(title, html) {
+      lastFocusedElement = document.activeElement;
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').innerHTML = html;
-      document.getElementById('modalBackdrop').classList.add('open');
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      setTimeout(() => document.getElementById('modalBox')?.focus(), 0);
     }
 
     function closeModal() {
-      document.getElementById('modalBackdrop').classList.remove('open');
+      const backdrop = document.getElementById('modalBackdrop');
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      lastFocusedElement?.focus?.();
     }
 
     function closeModalOnBackdrop(e) {
       if (e.target.id === 'modalBackdrop') closeModal();
     }
 
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.getElementById('modalBackdrop')?.classList.contains('open')) closeModal();
+    });
+
     function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `megabyte-store-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `megabyte-store-backup-${localDateISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -3239,7 +3339,7 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          state = { ...structuredClone(defaultData), ...JSON.parse(e.target.result) };
+          state = sanitizeState({ ...structuredClone(defaultData), ...JSON.parse(e.target.result) });
           saveState();
           showToast('تمت استعادة النسخة الاحتياطية');
           render();
