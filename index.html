@@ -327,6 +327,37 @@
       box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.16);
     }
 
+    .pos-customer-picker { position:relative; width:100%; }
+    .pos-customer-picker .customer-search-box { min-height:54px; }
+    .pos-customer-picker .customer-search-box input {
+      width:100%; min-width:0; min-height:52px; font-size:15px;
+      padding:10px 44px 10px 12px; text-align:right; touch-action:manipulation;
+    }
+    .pos-customer-results {
+      display:none; position:absolute; z-index:80; top:calc(100% + 6px); right:0; left:0;
+      max-height:min(48vh,320px); overflow-y:auto; overscroll-behavior:contain;
+      background:var(--surface); border:1px solid var(--border); border-radius:13px;
+      box-shadow:0 12px 30px rgba(0,0,0,.18); padding:5px; -webkit-overflow-scrolling:touch;
+    }
+    .pos-customer-result {
+      display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;
+      min-height:54px; padding:9px 11px; border:0; border-bottom:1px solid var(--border);
+      background:transparent; color:var(--text); text-align:right; font:inherit; cursor:pointer; border-radius:9px;
+    }
+    .pos-customer-result:last-child { border-bottom:0; }
+    .pos-customer-result:active,.pos-customer-result:hover { background:var(--surface-alt); }
+    .pos-customer-result strong { display:block; font-size:14px; }
+    .pos-customer-result small { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+    .pos-customer-empty { padding:15px 10px; color:var(--muted); text-align:center; font-size:13px; }
+    .pos-customer-selected {
+      display:none; margin-top:7px; padding:7px 10px; border-radius:9px;
+      background:var(--primary-soft); color:var(--primary); font-size:12px; font-weight:700;
+    }
+    @media (max-width:600px) {
+      .pos-customer-picker .customer-search-box,.pos-customer-picker .customer-search-box input { min-height:54px; }
+      .pos-customer-results { max-height:42vh; }
+      .pos-customer-result { min-height:58px; }
+    }
     .customer-search-box {
       position: relative;
       display: flex;
@@ -1608,6 +1639,9 @@
           <button class="btn btn-danger" onclick="openQuickExpense()" style="flex:1;min-width:180px;min-height:48px;">
             + إضافة مصروف
           </button>
+          <button class="btn btn-outline" onclick="switchTab('treasury')" style="flex:1;min-width:180px;min-height:48px;">
+            فتح الخزينة
+          </button>
         </div>
 
         <div class="card report-filter-card" style="margin-bottom:18px;">
@@ -1637,7 +1671,7 @@
           </div>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-4">
           <div class="card kpi-card sales-card">
             <div class="kpi-label">إجمالي الفواتير المسجلة</div>
             <div class="kpi-val">${formatMoney(m.salesTotal)}</div>
@@ -1651,7 +1685,12 @@
           <div class="card kpi-card ${m.netAssets < 0 ? 'negative-card' : 'assets-card'}">
             <div class="kpi-label">صافي الأصول التقديري</div>
             <div class="kpi-val" style="color:${m.netAssets < 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(m.netAssets)}</div>
-            <div class="kpi-sub">النقدية: ${formatMoney(m.cashOnHand)}</div>
+            <div class="kpi-sub">المستحقات + النقدية</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-label">الخزينة الحالية</div>
+            <div class="kpi-val" style="color:var(--success)">${formatMoney(m.cashOnHand)}</div>
+            <div class="kpi-sub"><button class="btn btn-outline btn-sm" onclick="switchTab('treasury')">فتح الخزينة ←</button></div>
           </div>
         </div>
 
@@ -1916,40 +1955,42 @@
       document.body.classList.toggle('dark', state.settings?.theme === 'dark');
     }
 
+    function ensureDefaultGigaCart() {
+      const savedGiga = (Array.isArray(state.cart) ? state.cart : []).find(item => Number(item.id) === 1 || String(item.name || '').trim() === 'جيجا');
+      const configured = (state.products || []).find(item => Number(item.id) === 1) || { price: 150 };
+      const price = savedGiga && Number.isFinite(Number(savedGiga.price))
+        ? Number(savedGiga.price)
+        : (Number.isFinite(Number(configured.price)) ? Number(configured.price) : 150);
+      state.cart = [{ id: 1, name: 'جيجا', price, cost: 0, qty: 1, isService: true }];
+    }
+
     function renderPOS(el) {
+      ensureDefaultGigaCart();
       const subtotal = state.cart.reduce((s, item) => s + item.price * item.qty, 0);
       const filters = state.reportFilters || structuredClone(defaultData.reportFilters);
       const filteredInvoices = state.invoices.filter(i => inPeriod(i.date, filters.salesPreset, filters.salesStart, filters.salesEnd));
       const filteredSalesTotal = filteredInvoices.reduce((s, i) => s + Number(i.total || 0), 0);
       el.innerHTML = `
-        <div class="grid-pos">
+        <div class="grid-1">
           <div class="card">
-            <h3>الخدمة المتاحة</h3>
-            <div class="form-group" style="margin-bottom:12px;">
-              <input type="text" id="posSearch" placeholder="ابحث عن خدمة جيجا..." oninput="filterPosProducts(this.value)" />
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>الخدمة</th><th>النوع</th><th>السعر الافتراضي</th><th>إضافة</th></tr></thead>
-                <tbody id="posProductRows">
-                  ${posProductRowsHtml('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card">
-            <h3>سلة الفاتورة</h3>
+            <h3>فاتورة جديدة</h3>
             <div class="form-grid" style="margin-bottom:12px;">
               <div class="form-group">
-                <label>العميل</label>
-                <input type="text" id="posCustomerSearch" list="posCustomerList" placeholder="ابحث بالاسم أو رقم الهاتف..." autocomplete="off" oninput="filterPosCustomers(this.value)" />
-                <datalist id="posCustomerList">
-                  ${state.customers.map(c => `<option value="${c.name} — ${c.phone || 'بدون رقم'}" data-id="${c.id}"></option>`).join('')}
-                </datalist>
-                <select id="posCustomer" style="display:none;">
-                  ${state.customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
-                </select>
+                <label for="posCustomerSearch">العميل <small style="color:var(--muted);font-weight:500">— اختياري للنقدي</small></label>
+                <div class="pos-customer-picker">
+                  <div class="customer-search-box">
+                    <span class="customer-search-icon">⌕</span>
+                    <input type="search" id="posCustomerSearch" placeholder="اكتب اسم العميل أو رقم الموبايل..."
+                      autocomplete="off" autocapitalize="off" spellcheck="false"
+                      oninput="filterPosCustomers(this.value)" onfocus="filterPosCustomers(this.value)" />
+                  </div>
+                  <div id="posCustomerResults" class="pos-customer-results" role="listbox" aria-label="نتائج بحث العملاء"></div>
+                  <div id="posCustomerSelected" class="pos-customer-selected"></div>
+                  <select id="posCustomer" style="display:none;">
+                    <option value="0">عميل نقدي / غير محدد</option>
+                    ${state.customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
+                  </select>
+                </div>
               </div>
               <div class="form-group">
                 <label>نوع الدفع</label>
@@ -1973,16 +2014,12 @@
 
             <div class="table-wrap" style="max-height:220px;">
               <table>
-                <thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th><th></th></tr></thead>
+                <thead><tr><th>الخدمة</th><th>العدد</th><th>السعر (قابل للتعديل)</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
                 <tbody>
                   ${state.cart.map((item, idx) => `
                     <tr>
                       <td>${item.name}</td>
-                      <td>
-                        <button class="btn btn-outline btn-sm" onclick="changeCartQty(${idx}, -1)">-</button>
-                        <strong> ${item.qty} </strong>
-                        <button class="btn btn-outline btn-sm" onclick="changeCartQty(${idx}, 1)">+</button>
-                      </td>
+                      <td><strong>1</strong></td>
                       <td>
                         <input type="number" min="0" step="0.01" value="${item.price}"
                           aria-label="سعر ${item.name}"
@@ -1990,7 +2027,7 @@
                           oninput="changeCartPrice(${idx}, this.value)" />
                       </td>
                       <td>${formatMoney(item.price * item.qty)}</td>
-                      <td><button class="btn btn-danger btn-sm" onclick="removeCartItem(${idx})">حذف</button></td>
+                      <td><span class="badge b-teal">خدمة تلقائية</span></td>
                     </tr>
                   `).join('') || '<tr><td colspan="5">السلة فارغة</td></tr>'}
                 </tbody>
@@ -2003,8 +2040,7 @@
             </div>
 
             <div style="display:flex;gap:8px;margin-top:12px;">
-              <button class="btn btn-accent" style="flex:1" onclick="checkoutInvoice()">إصدار وحفظ الفاتورة</button>
-              <button class="btn btn-outline" onclick="clearCart()">تفريغ</button>
+              <button class="btn btn-accent" style="flex:1;min-height:46px" onclick="checkoutInvoice()">إصدار وحفظ الفاتورة</button>
             </div>
           </div>
         </div>
@@ -2069,22 +2105,70 @@
       if (el) el.innerHTML = posProductRowsHtml(q);
     }
 
-    function filterPosCustomers(q) {
-      const term = (q || '').trim().toLowerCase();
-      const customer = state.customers.find(c =>
-        term && (`${c.name} — ${c.phone || 'بدون رقم'}`.toLowerCase() === term ||
-        c.name.toLowerCase().includes(term) ||
-        (c.phone || '').includes(term))
-      );
-      if (customer) document.getElementById('posCustomer').value = String(customer.id);
-
-      const datalist = document.getElementById('posCustomerList');
-      if (!datalist) return;
-      datalist.innerHTML = state.customers
-        .filter(c => !term || c.name.toLowerCase().includes(term) || (c.phone || '').includes(term))
-        .map(c => `<option value="${c.name} — ${c.phone || 'بدون رقم'}"></option>`)
-        .join('');
+    function normalizeCustomerSearch(value) {
+      return String(value || '').toLocaleLowerCase('ar')
+        .replace(/[\s\-()]/g, '')
+        .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
     }
+
+    function escapeCustomerText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+      }[ch]));
+    }
+
+    function filterPosCustomers(q) {
+      const input = document.getElementById('posCustomerSearch');
+      const results = document.getElementById('posCustomerResults');
+      const selected = document.getElementById('posCustomerSelected');
+      const select = document.getElementById('posCustomer');
+      if (!input || !results || !select) return;
+      const term = normalizeCustomerSearch(q);
+      if (Number(select.value) !== 0) {
+        select.value = '0';
+        if (selected) { selected.style.display = 'none'; selected.textContent = ''; }
+      }
+      const matches = state.customers.filter(c =>
+        !term || normalizeCustomerSearch(c.name).includes(term) || normalizeCustomerSearch(c.phone || '').includes(term)
+      ).slice(0,30);
+      results.innerHTML = matches.length ? matches.map(c => `
+        <button type="button" class="pos-customer-result" role="option" onclick="selectPosCustomer(${Number(c.id)})">
+          <span><strong>${escapeCustomerText(c.name)}</strong><small>${escapeCustomerText(c.phone || 'لا يوجد رقم هاتف')}</small></span>
+          <span style="color:var(--primary);font-size:12px;font-weight:800">اختيار</span>
+        </button>`).join('') : `<div class="pos-customer-empty">${term ? 'لا توجد نتيجة مطابقة لهذا الاسم أو الرقم' : 'لا يوجد عملاء مسجلون'}</div>`;
+      results.style.display = 'block';
+    }
+
+    function selectPosCustomer(id) {
+      const customer = state.customers.find(c => Number(c.id) === Number(id));
+      const input = document.getElementById('posCustomerSearch');
+      const select = document.getElementById('posCustomer');
+      const results = document.getElementById('posCustomerResults');
+      const selected = document.getElementById('posCustomerSelected');
+      if (!customer || !input || !select) return;
+      select.value = String(customer.id);
+      input.value = `${customer.name}${customer.phone ? ' — ' + customer.phone : ''}`;
+      if (results) results.style.display = 'none';
+      if (selected) { selected.textContent = `✓ تم اختيار العميل: ${customer.name}`; selected.style.display = 'block'; }
+    }
+
+    function clearPosCustomer() {
+      const input = document.getElementById('posCustomerSearch');
+      const select = document.getElementById('posCustomer');
+      const selected = document.getElementById('posCustomerSelected');
+      const results = document.getElementById('posCustomerResults');
+      if (input) input.value = '';
+      if (select) select.value = '0';
+      if (selected) { selected.textContent = ''; selected.style.display = 'none'; }
+      if (results) results.style.display = 'none';
+      input?.focus();
+    }
+
+    document.addEventListener('click', function(event) {
+      const picker = document.querySelector('.pos-customer-picker');
+      const results = document.getElementById('posCustomerResults');
+      if (picker && results && !picker.contains(event.target)) results.style.display = 'none';
+    });
 
     function addToCart(prodId) {
       const p = prodId === 1 ? { id: 1, name: 'جيجا', price: 150, cost: 0, isService: true } : null;
@@ -2148,7 +2232,8 @@
     }
 
     function clearCart() {
-      state.cart = [];
+      const defaultGiga = (state.products || []).find(p => Number(p.id) === 1);
+      state.cart = [{ id: 1, name: 'جيجا', price: Number(defaultGiga?.price || 150), cost: 0, qty: 1, isService: true }];
       saveState();
       renderPOS(document.getElementById('viewContainer'));
     }
@@ -2166,8 +2251,19 @@
         showToast('أضف صنفًا واحدًا على الأقل أولًا');
         return;
       }
-      const customerId = Number(document.getElementById('posCustomer').value);
+      const customerId = Number(document.getElementById('posCustomer').value || 0);
+      const customerSearch = document.getElementById('posCustomerSearch')?.value.trim() || '';
       const method = document.getElementById('posMethod').value;
+      if (customerSearch && !customerId) {
+        showToast('اختار العميل من نتائج البحث قبل حفظ الفاتورة');
+        document.getElementById('posCustomerSearch')?.focus();
+        return;
+      }
+      if (method === 'credit' && !customerId) {
+        showToast('لازم تختار عميل مسجل علشان تسجل الفاتورة آجل');
+        document.getElementById('posCustomerSearch')?.focus();
+        return;
+      }
       const format = document.getElementById('posFormat').value;
       const discount = Math.max(0, Number(document.getElementById('posDiscount').value || 0));
       const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
@@ -2200,7 +2296,8 @@
         state.treasury.push({ id: tId, type: 'receipt', desc: `مبيعات فاتورة #${newId} — ${getCustomerName(customerId)}`, amount: paid, date: today });
       }
 
-      state.cart = [];
+      const defaultGiga = (state.products || []).find(p => Number(p.id) === 1);
+      state.cart = [{ id: 1, name: 'جيجا', price: Number(defaultGiga?.price || 150), cost: 0, qty: 1, isService: true }];
       saveState();
       showToast(`تم إصدار الفاتورة #${newId}`);
       render();
