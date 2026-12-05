@@ -1075,13 +1075,53 @@
       return `${base}/megabyte_store/state.json`;
     }
 
-    async function getFirebaseAuthToken() {
+    async function getFirebaseAuthToken(forceRefresh = false) {
       const s = getFirebaseSettings();
-      if (!s?.firebaseApiKey) return null;
+      if (!s?.firebaseApiKey) throw new Error('مفتاح Firebase API غير موجود في الإعدادات');
 
-      const cached = sessionStorage.getItem('megabyte_firebase_id_token');
-      if (cached) return cached;
+      const cacheKey = 'megabyte_firebase_auth_session';
+      let cached = null;
+      try { cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null'); } catch (_) {}
+      // Backward compatibility with the old implementation that cached only idToken.
+      if (typeof cached === 'string') cached = { idToken: cached };
 
+      const now = Date.now();
+      if (!forceRefresh && cached?.idToken && Number(cached.expiresAt || 0) > now + 60000) {
+        return cached.idToken;
+      }
+
+      if (cached?.refreshToken) {
+        try {
+          const refreshResponse = await fetch(
+            `https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(s.firebaseApiKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: cached.refreshToken })
+            }
+          );
+          if (refreshResponse.ok) {
+            const refreshed = await refreshResponse.json();
+            const session = {
+              idToken: refreshed.id_token,
+              refreshToken: refreshed.refresh_token || cached.refreshToken,
+              expiresAt: now + (Number(refreshed.expires_in || 3600) * 1000)
+            };
+            if (session.idToken) {
+              sessionStorage.setItem(cacheKey, JSON.stringify(session));
+              sessionStorage.setItem('megabyte_firebase_id_token', session.idToken);
+              return session.idToken;
+            }
+          } else {
+            const detail = await refreshResponse.text().catch(() => '');
+            console.warn('Firebase token refresh failed:', refreshResponse.status, detail);
+          }
+        } catch (refreshError) {
+          console.warn('Firebase token refresh request failed:', refreshError);
+        }
+      }
+
+      // Start an anonymous Firebase session when this browser has no valid session.
       const response = await fetch(
         `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(s.firebaseApiKey)}`,
         {
@@ -1090,12 +1130,20 @@
           body: JSON.stringify({ returnSecureToken: true })
         }
       );
-
-      if (!response.ok) throw new Error(`Firebase Auth HTTP ${response.status}`);
+      if (!response.ok) {
+        const detail = await response.text().catch(() => '');
+        throw new Error(`Firebase Auth HTTP ${response.status}: ${detail.slice(0, 300)}`);
+      }
       const auth = await response.json();
       if (!auth.idToken) throw new Error('Firebase authentication did not return an ID token');
-      sessionStorage.setItem('megabyte_firebase_id_token', auth.idToken);
-      return auth.idToken;
+      const session = {
+        idToken: auth.idToken,
+        refreshToken: auth.refreshToken || '',
+        expiresAt: now + (Number(auth.expiresIn || 3600) * 1000)
+      };
+      sessionStorage.setItem(cacheKey, JSON.stringify(session));
+      sessionStorage.setItem('megabyte_firebase_id_token', session.idToken);
+      return session.idToken;
     }
 
     function addFirebaseAuth(endpoint, token) {
@@ -1103,16 +1151,30 @@
       return `${endpoint}?auth=${encodeURIComponent(token)}`;
     }
 
+    async function firebaseAuthenticatedFetch(endpoint, options = {}) {
+      let token = await getFirebaseAuthToken();
+      let response = await fetch(addFirebaseAuth(endpoint, token), options);
+      // ID tokens expire. Refresh once on HTTP 401 instead of leaving sync broken
+      // until the browser session is restarted.
+      if (response.status === 401) {
+        token = await getFirebaseAuthToken(true);
+        response = await fetch(addFirebaseAuth(endpoint, token), options);
+      }
+      return response;
+    }
+
     async function firebaseGet() {
       const endpoint = getFirebaseEndpoint();
       if (!endpoint) throw new Error('Firebase URL is not configured');
-      const token = await getFirebaseAuthToken();
-      const response = await fetch(addFirebaseAuth(endpoint, token), {
+      const response = await firebaseAuthenticatedFetch(endpoint, {
         method: 'GET',
         headers: { 'X-Firebase-ETag': 'true' },
         cache: 'no-store'
       });
-      if (!response.ok) throw new Error(`Firebase GET HTTP ${response.status}`);
+      if (!response.ok) {
+        const detail = await response.text().catch(() => '');
+        throw new Error(`Firebase GET HTTP ${response.status}: ${detail.slice(0, 300)}`);
+      }
       return {
         data: await response.json(),
         etag: response.headers.get('ETag') || response.headers.get('etag')
@@ -1148,12 +1210,11 @@
           }
         }
 
-        const token = await getFirebaseAuthToken();
         const headers = { 'Content-Type': 'application/json' };
         // null_etag makes first-time creation conditional on the path still being empty.
         headers['If-Match'] = firebaseETag || 'null_etag';
         const payload = { state: state, updatedAt: Date.now(), schemaVersion: 2 };
-        const response = await fetch(addFirebaseAuth(endpoint, token), {
+        const response = await firebaseAuthenticatedFetch(endpoint, {
           method: 'PUT', headers, body: JSON.stringify(payload)
         });
 
@@ -1163,7 +1224,10 @@
           showToast('لم يتم رفع بيانات هذا الجهاز حتى لا نمسح تغييرات جهاز آخر. حمّل السحابة وراجع التعارض.');
           return;
         }
-        if (!response.ok) throw new Error(`Firebase PUT HTTP ${response.status}`);
+        if (!response.ok) {
+          const detail = await response.text().catch(() => '');
+          throw new Error(`Firebase PUT HTTP ${response.status}: ${detail.slice(0, 300)}`);
+        }
 
         const newTag = response.headers.get('ETag') || response.headers.get('etag');
         if (newTag) firebaseETag = newTag;
@@ -1178,8 +1242,9 @@
         showToast('تم حفظ البيانات على Firebase');
       } catch (error) {
         console.error('Firebase sync error:', error);
-        updateCloudStatus('تعذر الاتصال بـ Firebase', 'danger');
-        showToast('تعذرت المزامنة؛ بيانات هذا الجهاز محفوظة محلياً');
+        const reason = String(error?.message || 'خطأ غير معروف');
+        updateCloudStatus(`فشلت المزامنة: ${reason.slice(0, 90)}`, 'danger');
+        showToast(`فشلت المزامنة (${reason.slice(0, 110)})؛ البيانات محفوظة محلياً`);
       } finally {
         firebaseSyncInFlight = false;
       }
