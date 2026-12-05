@@ -858,172 +858,6 @@
         filter: none;
       }
     }
-
-    /* واجهة تقنية موحّدة: طبقة ألوان وحواف محسّنة فوق البنية الحالية. */
-    :root {
-      --bg: #07111f;
-      --surface: rgba(13, 28, 48, .92);
-      --surface-alt: #10243c;
-      --primary: #38bdf8;
-      --primary-dark: #0284c7;
-      --primary-soft: rgba(56, 189, 248, .14);
-      --accent: #2dd4bf;
-      --accent-soft: rgba(45, 212, 191, .14);
-      --text: #e8f1ff;
-      --muted: #9db0c9;
-      --border: rgba(148, 189, 231, .18);
-      --shadow: 0 18px 48px rgba(0, 0, 0, .25);
-    }
-    body, body.dark {
-      background:
-        radial-gradient(circle at 10% -5%, rgba(45, 212, 191, .16), transparent 27rem),
-        radial-gradient(circle at 94% 3%, rgba(56, 189, 248, .16), transparent 26rem),
-        linear-gradient(135deg, #07111f, #0b1930 52%, #07111f);
-    }
-    .sidebar, body.dark .sidebar {
-      background: linear-gradient(165deg, rgba(56, 189, 248, .16), transparent 30%), linear-gradient(180deg, #07101e, #0b1a31);
-      border-left: 1px solid rgba(125, 211, 252, .14);
-    }
-    .brand { background: rgba(255,255,255,.055); border-color: rgba(125,211,252,.18); }
-    .brand-badge { background: linear-gradient(135deg, #2dd4bf, #0ea5e9); box-shadow: 0 0 28px rgba(45,212,191,.22); }
-    .main { position: relative; }
-    .main::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .17; background-image: linear-gradient(rgba(125,211,252,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(125,211,252,.08) 1px, transparent 1px); background-size: 34px 34px; mask-image: linear-gradient(to bottom, black, transparent 65%); }
-    .main > * { position: relative; }
-    .card, .modal, .receipt-preview { background: linear-gradient(145deg, rgba(18, 38, 63, .96), rgba(10, 25, 44, .96)); border-color: var(--border); backdrop-filter: blur(12px); }
-    .card { box-shadow: var(--shadow); }
-    .card h3::after { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-    input, select, textarea, .role-box select, body.dark input, body.dark select, body.dark textarea, body.dark .role-box select, .btn-outline, body.dark .btn-outline { background: rgba(4, 17, 32, .78); color: var(--text); border-color: var(--border); }
-    th, body.dark th { background: rgba(56, 189, 248, .09); color: #d9efff; }
-    tbody tr:hover, body.dark tbody tr:hover { background: rgba(56, 189, 248, .07); }
-    .nav-btn.active, body.dark .nav-btn.active { background: linear-gradient(90deg, #0ea5e9, #14b8a6); color: #02111f; box-shadow: 0 10px 24px rgba(14,165,233,.25); }
-    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); box-shadow: 0 8px 18px rgba(14,165,233,.18); }
-    .btn-accent { background: linear-gradient(135deg, #14b8a6, #06b6d4); }
-    .kpi-card::before { background: linear-gradient(90deg, #2dd4bf, #38bdf8); }
-    .global-sync-button, body.dark .global-sync-button { background: rgba(7, 23, 42, .82); border-color: rgba(125,211,252,.25); }
-    .modal-backdrop { backdrop-filter: blur(7px); }
-    @media (max-width: 680px) {
-      .app { display: block; }
-      .sidebar {
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 7px 9px;
-        padding: 8px 10px 7px;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
-      }
-      .brand { padding: 6px 8px; }
-      .brand p, .role-box label { display: none; }
-      .brand-badge { width: 34px; height: 34px; font-size: 14px; }
-      .brand h1 { font-size: 12px; white-space: nowrap; }
-      .role-box { padding: 0; background: transparent; align-self: center; }
-      .role-box select { min-height: 36px; padding: 5px 8px; font-size: 11px; }
-      .nav { grid-column: 1 / -1; display: flex; gap: 6px; padding: 4px 0 0; overflow-x: auto; scroll-snap-type: x proximity; }
-      .nav-btn { min-height: 40px; padding: 8px 11px; font-size: 11px; scroll-snap-align: start; }
-      .nav-btn .pill { display: none; }
-      .main { padding: 14px 10px 24px; }
-      .topbar { gap: 8px; margin-bottom: 12px; }
-      .page-title h2 { font-size: 18px; line-height: 1.35; }
-      .page-title p { display: none; }
-      .topbar-actions { display: block; width: auto; }
-      .global-sync-button { width: auto; min-height: 36px; padding: 7px 9px; font-size: 11px; }
-      .global-sync-button #globalSyncText { max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .kpi-card { min-height: 96px; padding: 12px; }
-      .kpi-label { font-size: 10px; }
-      .kpi-val { font-size: 16px; overflow-wrap: anywhere; }
-      .card { padding: 13px; border-radius: 13px; }
-      .card h3 { font-size: 14px; }
-      .quick-actions { grid-template-columns: 1fr !important; }
-      .quick-actions .btn { min-height: 46px !important; }
-      .table-wrap { max-height: none; overflow: visible; border: 0; }
-      .mobile-stack-table, .mobile-stack-table tbody, .mobile-stack-table tr { display: block; width: 100%; min-width: 0; }
-      .mobile-stack-table thead { display: none; }
-      .mobile-stack-table tr { padding: 7px 0; border-bottom: 1px solid var(--border); }
-      .mobile-stack-table tr:last-child { border-bottom: 0; }
-      .mobile-stack-table td { display: grid; grid-template-columns: minmax(90px, 38%) minmax(0, 1fr); gap: 8px; min-height: 34px; padding: 6px 0; border: 0; text-align: right; overflow-wrap: anywhere; }
-      .mobile-stack-table td::before { content: attr(data-label); color: var(--muted); font-size: 11px; font-weight: 800; }
-      .mobile-stack-table td:empty { display: none; }
-      .mobile-stack-table .action-btns { min-width: 0; justify-content: flex-start; }
-      .mobile-stack-table .action-btns .btn { flex: 1; }
-      .form-grid { gap: 10px; }
-      .modal-backdrop { padding: 0; align-items: flex-end; }
-      .modal { width: 100%; max-height: 88vh; border-radius: 18px 18px 0 0; }
-    }
-    @media (max-width: 360px) {
-      .sidebar { grid-template-columns: 1fr; }
-      .role-box { width: 100%; }
-      .grid-4 { grid-template-columns: 1fr; }
-      .topbar { align-items: flex-start; }
-      .global-sync-button #globalSyncText { display: none; }
-    }
-    .dashboard-hero { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:22px; margin-bottom:18px; border:1px solid rgba(125,211,252,.25); border-radius:20px; background:linear-gradient(120deg, rgba(14,165,233,.22), rgba(20,184,166,.12) 52%, rgba(7,17,31,.1)); overflow:hidden; position:relative; }
-    .dashboard-hero::after { content:'◌'; position:absolute; left:18px; top:-43px; color:rgba(45,212,191,.17); font-size:155px; line-height:1; }
-    .dashboard-hero > * { position:relative; z-index:1; }
-    .dashboard-eyebrow { color:#67e8f9; font-size:11px; font-weight:800; letter-spacing:.08em; }
-    .dashboard-hero h3 { margin:4px 0; font-size:21px; }
-    .dashboard-hero p { margin:0; color:var(--muted); font-size:13px; }
-    .dashboard-date { padding:8px 11px; border:1px solid rgba(125,211,252,.2); border-radius:12px; background:rgba(2,15,31,.36); color:#dff8ff; font-size:12px; font-weight:700; white-space:nowrap; }
-    .report-kpis { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
-    .report-kpi { padding:15px; min-height:116px; border-radius:16px; background:linear-gradient(145deg, rgba(20,46,75,.88), rgba(7,22,40,.94)); border:1px solid var(--border); box-shadow:var(--shadow); }
-    .report-kpi .label { display:flex; justify-content:space-between; gap:6px; color:var(--muted); font-size:11px; font-weight:700; }
-    .report-kpi .value { margin-top:8px; font-size:19px; font-weight:800; overflow-wrap:anywhere; }
-    .report-kpi .meta { margin-top:3px; color:#91aac7; font-size:10px; }
-    .report-kpi .signal { width:7px; height:7px; border-radius:50%; background:#2dd4bf; box-shadow:0 0 11px #2dd4bf; flex:0 0 auto; }
-    .report-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:18px; margin-bottom:18px; }
-    .report-card { padding:18px; min-width:0; }
-    .report-card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:16px; }
-    .report-card-header h3 { margin:0; font-size:14px; }
-    .report-card-header span { color:var(--muted); font-size:11px; }
-    .trend-chart { height:190px; display:flex; align-items:flex-end; justify-content:space-between; gap:9px; padding-top:16px; border-bottom:1px solid var(--border); background:repeating-linear-gradient(to top, transparent 0, transparent 45px, rgba(148,189,231,.08) 46px); }
-    .trend-column { flex:1; height:100%; display:flex; align-items:flex-end; justify-content:center; gap:3px; min-width:0; position:relative; }
-    .trend-bar { min-width:8px; max-width:22px; width:40%; border-radius:7px 7px 2px 2px; background:linear-gradient(to top,#0284c7,#38bdf8); }
-    .trend-bar.expense { background:linear-gradient(to top,#be123c,#fb7185); }
-    .trend-label { position:absolute; bottom:-23px; color:var(--muted); font-size:10px; white-space:nowrap; }
-    .chart-legend { display:flex; gap:14px; margin-top:30px; font-size:11px; color:var(--muted); }
-    .legend-dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-left:5px; background:#38bdf8; } .legend-dot.expense { background:#fb7185; }
-    .breakdown { display:grid; gap:12px; }
-    .breakdown-row { display:grid; grid-template-columns:minmax(76px,1fr) 2fr auto; align-items:center; gap:10px; font-size:11px; }
-    .breakdown-row strong { font-size:12px; }
-    .progress-track { height:8px; overflow:hidden; border-radius:999px; background:rgba(148,189,231,.12); }
-    .progress-fill { height:100%; border-radius:inherit; background:linear-gradient(90deg,#2dd4bf,#38bdf8); }
-    .progress-fill.warning { background:linear-gradient(90deg,#fbbf24,#fb7185); }
-    .insight-list { display:grid; gap:9px; }
-    .insight-item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 11px; border:1px solid rgba(148,189,231,.12); border-radius:12px; background:rgba(2,15,31,.21); }
-    .insight-item small { display:block; color:var(--muted); margin-top:1px; } .insight-item strong { font-size:12px; }
-    @media (max-width: 1200px) { .report-kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media (max-width: 680px) { .dashboard-hero { padding:15px; align-items:flex-start; } .dashboard-hero h3 { font-size:16px; } .dashboard-hero p { font-size:11px; } .dashboard-date { padding:6px 8px; font-size:10px; } .report-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .report-kpi { min-height:99px; padding:11px; } .report-kpi .value { font-size:15px; } .report-grid { grid-template-columns:1fr; gap:12px; } .report-card { padding:14px; } .trend-chart { height:155px; gap:5px; } .breakdown-row { grid-template-columns:74px 1fr auto; gap:6px; } }
-    /* نظام تصميم موحّد لجميع الشاشات التشغيلية. */
-    #viewContainer.view { display:grid; gap:18px; }
-    #viewContainer.view > .card, #viewContainer.view .grid-2 > .card, #viewContainer.view .grid-pos > .card { position:relative; overflow:hidden; }
-    #viewContainer.view > .card::before, #viewContainer.view .grid-2 > .card::before, #viewContainer.view .grid-pos > .card::before { content:''; position:absolute; inset:0 auto 0 0; width:3px; background:linear-gradient(to bottom,#38bdf8,#2dd4bf); opacity:.85; }
-    #viewContainer.view .card > h3 { padding-bottom:11px; border-bottom:1px solid rgba(148,189,231,.14); margin-bottom:15px; }
-    #viewContainer.view .card > h3::before { content:'//'; color:#2dd4bf; font-weight:800; margin-left:7px; letter-spacing:-2px; }
-    #viewContainer.view .form-group label { color:#bad0e8; font-size:11px; letter-spacing:.01em; }
-    #viewContainer.view input, #viewContainer.view select, #viewContainer.view textarea { background:rgba(2,14,29,.62); border-color:rgba(125,211,252,.2); min-height:42px; }
-    #viewContainer.view input::placeholder, #viewContainer.view textarea::placeholder { color:#62809e; }
-    #viewContainer.view .form-group:focus-within label { color:#67e8f9; }
-    #viewContainer.view .table-wrap { border:1px solid rgba(125,211,252,.15); border-radius:13px; background:rgba(1,13,27,.22); }
-    #viewContainer.view table { min-width:600px; }
-    #viewContainer.view th { height:43px; background:linear-gradient(90deg,rgba(14,165,233,.14),rgba(20,184,166,.08)); color:#d6f4ff; }
-    #viewContainer.view td { color:#dceafa; }
-    #viewContainer.view tbody tr:last-child td { border-bottom:0; }
-    #viewContainer.view .badge { border:1px solid rgba(255,255,255,.08); }
-    #viewContainer.view .action-btns { gap:7px; }
-    #viewContainer.view .action-btns .btn { box-shadow:none; }
-    #viewContainer.view .btn-outline { background:rgba(56,189,248,.08); border-color:rgba(56,189,248,.28); color:#bcecff; }
-    #viewContainer.view .btn-danger { background:rgba(251,113,133,.13); color:#fecdd3; }
-    #viewContainer.view .import-box { border-color:rgba(45,212,191,.45); background:linear-gradient(135deg,rgba(45,212,191,.08),rgba(14,165,233,.05)); }
-    #viewContainer.view-pos .grid-pos > .card:first-child::before { background:linear-gradient(to bottom,#38bdf8,#2563eb); }
-    #viewContainer.view-customers .customer-search-box { border-color:rgba(45,212,191,.35); background:rgba(2,14,29,.48); }
-    #viewContainer.view-tickets .grid-2 > .card:last-child::before { background:linear-gradient(to bottom,#fbbf24,#fb7185); }
-    #viewContainer.view-inventory .card:first-child::before { background:linear-gradient(to bottom,#a78bfa,#38bdf8); }
-    #viewContainer.view-expenses .report-filter-card { background:linear-gradient(135deg,rgba(251,113,133,.1),rgba(14,165,233,.05)); border-color:rgba(251,113,133,.22); }
-    #viewContainer.view-treasury .kpi-card { background:linear-gradient(145deg,rgba(18,48,70,.94),rgba(7,22,40,.96)); }
-    #viewContainer.view-settings .card { background:linear-gradient(145deg,rgba(18,38,63,.95),rgba(6,20,37,.96)); }
-    #viewContainer.view-settings .import-box { box-shadow:inset 0 0 34px rgba(45,212,191,.035); }
-    @media (max-width:680px) { #viewContainer.view { gap:12px; } #viewContainer.view table { min-width:0; } #viewContainer.view .table-wrap { border:0; background:transparent; } #viewContainer.view .card > h3 { font-size:13px; } }
   </style>
 </head>
 <body>
@@ -1068,8 +902,8 @@
   </div>
 
   <!-- Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)" aria-hidden="true">
-    <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal" id="modalBox">
       <div class="modal-header">
         <h3 id="modalTitle">نافذة التعديل</h3>
         <button class="btn btn-outline btn-sm" onclick="closeModal()">إغلاق</button>
@@ -1082,25 +916,6 @@
 
   <script>
     const STORAGE_KEY = 'megabyte_store_v3_data';
-
-    // يمنع حقن HTML من البيانات المحلية أو المستوردة مع الإبقاء على النص المقروء.
-    function safeText(value) {
-      return String(value ?? '').replace(/[<>"'`]/g, '');
-    }
-
-    function sanitizeState(value) {
-      if (Array.isArray(value)) return value.map(sanitizeState);
-      if (value && typeof value === 'object') {
-        return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, sanitizeState(item)]));
-      }
-      return typeof value === 'string' ? safeText(value) : value;
-    }
-
-    function localDateISO() {
-      const now = new Date();
-      const offset = now.getTimezoneOffset() * 60000;
-      return new Date(now.getTime() - offset).toISOString().slice(0, 10);
-    }
 
     const defaultData = {
       role: 'admin',
@@ -1166,7 +981,7 @@
         if (!raw) {
           loaded = structuredClone(defaultData);
         } else {
-          const saved = sanitizeState(JSON.parse(raw));
+          const saved = JSON.parse(raw);
           loaded = { ...structuredClone(defaultData), ...saved };
           loaded.reportFilters = {
             ...structuredClone(defaultData.reportFilters),
@@ -1195,8 +1010,9 @@
           ? loaded.expenseCategories
           : structuredClone(defaultData.expenseCategories);
         loaded.expenses = Array.isArray(loaded.expenses) ? loaded.expenses : [];
+        // Preserve all products. Services and stock items are both valid records.
         loaded.products = Array.isArray(loaded.products)
-          ? loaded.products.map(p => ({ ...p, stock: p.isService ? 999 : Number(p.stock || 0) }))
+          ? loaded.products
           : structuredClone(defaultData.products);
         delete loaded.purchases;
 
@@ -1218,17 +1034,21 @@
       }
     }
 
+    // Firebase synchronization uses ETag compare-and-set. A stale device can no
+    // longer overwrite a newer cloud snapshot: Firebase returns HTTP 412 instead.
+    let firebaseSyncTimer = null;
+    let firebasePollTimer = null;
+    let firebaseETag = null;
+    let firebaseSyncInFlight = false;
+    let firebaseDirty = false;
+    let firebaseLastCloudJSON = '';
+
     function saveState() {
-      state = sanitizeState(state);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(Date.now()));
+      firebaseDirty = true;
       queueFirebaseSync();
     }
-
-    let firebaseSyncTimer = null;
-    let firebaseRealtimeSource = null;
-    let firebaseWriteInFlight = false;
-    let firebaseWriteQueued = false;
 
     function getFirebaseSettings() {
       return state.settings?.cloudEnabled
@@ -1271,131 +1091,179 @@
       return `${endpoint}?auth=${encodeURIComponent(token)}`;
     }
 
+    async function firebaseGet() {
+      const endpoint = getFirebaseEndpoint();
+      if (!endpoint) throw new Error('Firebase URL is not configured');
+      const token = await getFirebaseAuthToken();
+      const response = await fetch(addFirebaseAuth(endpoint, token), {
+        method: 'GET',
+        headers: { 'X-Firebase-ETag': 'true' },
+        cache: 'no-store'
+      });
+      if (!response.ok) throw new Error(`Firebase GET HTTP ${response.status}`);
+      return {
+        data: await response.json(),
+        etag: response.headers.get('ETag') || response.headers.get('etag')
+      };
+    }
+
     function queueFirebaseSync() {
       if (!state.settings?.cloudEnabled) return;
       clearTimeout(firebaseSyncTimer);
-      // الحفظ يتم فور اعتماد أي تغيير، لا عند إغلاق الصفحة فقط.
-      firebaseSyncTimer = setTimeout(() => syncFirebaseNow(false), 0);
+      firebaseSyncTimer = setTimeout(syncFirebaseNow, 900);
     }
 
-    async function syncFirebaseNow(announce = true) {
+    async function syncFirebaseNow() {
+      if (!state.settings?.cloudEnabled || firebaseSyncInFlight) return;
       const endpoint = getFirebaseEndpoint();
       if (!endpoint) {
-        updateCloudStatus('غير مفعل', 'warn');
+        updateCloudStatus('إعدادات Firebase غير مكتملة', 'danger');
         return;
       }
 
-      if (firebaseWriteInFlight) {
-        firebaseWriteQueued = true;
-        return;
-      }
-
-      updateCloudStatus('جارٍ المزامنة...', 'warn');
-      firebaseWriteInFlight = true;
-      let authenticatedEndpoint = endpoint;
-      const updatedAt = Math.max(Date.now(), Number(localStorage.getItem(`${STORAGE_KEY}_updatedAt`) || 0));
-      localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(updatedAt));
-      const payload = {
-        state: state,
-        updatedAt
-      };
-
+      firebaseSyncInFlight = true;
+      updateCloudStatus('جارٍ المزامنة الآمنة...', 'warn');
       try {
-        const token = await getFirebaseAuthToken();
-        authenticatedEndpoint = addFirebaseAuth(endpoint, token);
-        const response = await fetch(authenticatedEndpoint, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        updateCloudStatus('متصل ومزامن', 'success');
-        if (announce) showToast('تمت المزامنة السحابية');
-      } catch (error) {
-        updateCloudStatus('فشل الاتصال - راجع قواعد Firebase', 'danger');
-        if (announce) showToast('تعذر الاتصال بقاعدة Firebase');
-      } finally {
-        firebaseWriteInFlight = false;
-        if (firebaseWriteQueued) {
-          firebaseWriteQueued = false;
-          syncFirebaseNow(false);
-        }
-      }
-    }
-
-    function applyCloudState(cloud, announce = false) {
-      if (!cloud?.state) return false;
-      const localUpdated = Number(localStorage.getItem(`${STORAGE_KEY}_updatedAt`) || 0);
-      const cloudUpdated = Number(cloud.updatedAt || 0);
-      // نتجاهل إشعار النسخة التي أرسلها هذا الجهاز أو أي نسخة أقدم محلياً.
-      if (cloudUpdated && cloudUpdated <= localUpdated) return false;
-      state = sanitizeState({ ...structuredClone(defaultData), ...cloud.state });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(cloudUpdated || Date.now()));
-      updateCloudStatus('محدّث لحظياً', 'success');
-      render();
-      if (announce) showToast('تم استلام تحديث من السحابة');
-      return true;
-    }
-
-    function stopFirebaseRealtimeListener() {
-      if (firebaseRealtimeSource) firebaseRealtimeSource.close();
-      firebaseRealtimeSource = null;
-    }
-
-    async function startFirebaseRealtimeListener() {
-      stopFirebaseRealtimeListener();
-      const endpoint = getFirebaseEndpoint();
-      if (!endpoint || !state.settings?.cloudEnabled || !window.EventSource) return;
-      try {
-        const token = await getFirebaseAuthToken();
-        const source = new EventSource(addFirebaseAuth(endpoint, token));
-        firebaseRealtimeSource = source;
-        const handleChange = (event) => {
-          try {
-            const change = JSON.parse(event.data);
-            if (change.path === '/' && change.data?.state) applyCloudState(change.data, true);
-            else if (change.path === '/state' || change.path === '/updatedAt' || change.path?.startsWith('/state/')) loadFirebaseState(false);
-          } catch { /* يبقى الاتصال قائماً عند وصول حدث غير متوقع */ }
-        };
-        source.addEventListener('put', handleChange);
-        source.addEventListener('patch', handleChange);
-        source.onerror = () => updateCloudStatus('إعادة اتصال بالمزامنة...', 'warn');
-      } catch {
-        updateCloudStatus('تعذر تشغيل المتابعة اللحظية', 'danger');
-      }
-    }
-
-    async function loadFirebaseState(announce = true) {
-      const endpoint = getFirebaseEndpoint();
-      if (!endpoint || !state.settings?.cloudEnabled) return;
-
-      updateCloudStatus('جارٍ تحميل البيانات...', 'warn');
-      try {
-        const token = await getFirebaseAuthToken();
-        const authenticatedEndpoint = addFirebaseAuth(endpoint, token);
-        const response = await fetch(authenticatedEndpoint);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const cloud = await response.json();
-
-        if (cloud?.state) {
-          const localUpdated = Number(localStorage.getItem(`${STORAGE_KEY}_updatedAt`) || 0);
-          const cloudUpdated = Number(cloud.updatedAt || 0);
-          if (localUpdated > cloudUpdated) {
-            // النسخة المحلية أحدث: تُرفع فوراً عند فتح البرنامج ولا ننتظر تعديلاً جديداً.
-            updateCloudStatus('رفع أحدث نسخة محلية...', 'warn');
-            syncFirebaseNow(false);
-          } else {
-            const updated = applyCloudState(cloud, announce);
-            if (!updated) updateCloudStatus('متصل ومزامن', 'success');
+        // Establish a cloud version first if this browser has not loaded one yet.
+        if (!firebaseETag) {
+          const current = await firebaseGet();
+          firebaseETag = current.etag;
+          firebaseLastCloudJSON = JSON.stringify(current.data ?? null);
+          if (current.data && current.data.state) {
+            updateCloudStatus('يوجد إصدار سحابي؛ حمّله قبل رفع تعديلات هذا الجهاز', 'warn');
+            showToast('تم إيقاف الرفع لحماية بيانات السحابة. حمّل أحدث نسخة أولاً.');
+            return;
           }
+        }
+
+        const token = await getFirebaseAuthToken();
+        const headers = { 'Content-Type': 'application/json' };
+        // null_etag makes first-time creation conditional on the path still being empty.
+        headers['If-Match'] = firebaseETag || 'null_etag';
+        const payload = { state: state, updatedAt: Date.now(), schemaVersion: 2 };
+        const response = await fetch(addFirebaseAuth(endpoint, token), {
+          method: 'PUT', headers, body: JSON.stringify(payload)
+        });
+
+        if (response.status === 412) {
+          firebaseETag = null;
+          updateCloudStatus('تعارض: توجد تغييرات أحدث على السحابة', 'danger');
+          showToast('لم يتم رفع بيانات هذا الجهاز حتى لا نمسح تغييرات جهاز آخر. حمّل السحابة وراجع التعارض.');
+          return;
+        }
+        if (!response.ok) throw new Error(`Firebase PUT HTTP ${response.status}`);
+
+        const newTag = response.headers.get('ETag') || response.headers.get('etag');
+        if (newTag) firebaseETag = newTag;
+        else {
+          const check = await firebaseGet();
+          firebaseETag = check.etag;
+        }
+        firebaseLastCloudJSON = JSON.stringify(payload);
+        firebaseDirty = false;
+        localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(payload.updatedAt));
+        updateCloudStatus('تمت المزامنة الآمنة', 'success');
+        showToast('تم حفظ البيانات على Firebase');
+      } catch (error) {
+        console.error('Firebase sync error:', error);
+        updateCloudStatus('تعذر الاتصال بـ Firebase', 'danger');
+        showToast('تعذرت المزامنة؛ بيانات هذا الجهاز محفوظة محلياً');
+      } finally {
+        firebaseSyncInFlight = false;
+      }
+    }
+
+    async function loadFirebaseState() {
+      if (!state.settings?.cloudEnabled) return;
+      if (firebaseDirty && !confirm('توجد تعديلات محلية لم يتم رفعها. تحميل السحابة سيستبدل العرض المحلي الحالي. هل تريد المتابعة؟')) return;
+      updateCloudStatus('جارٍ تحميل أحدث نسخة...', 'warn');
+      try {
+        const remote = await firebaseGet();
+        firebaseETag = remote.etag;
+        firebaseLastCloudJSON = JSON.stringify(remote.data ?? null);
+
+        if (remote.data?.state) {
+          // Keep a recoverable local snapshot before applying the canonical cloud state.
+          try {
+            localStorage.setItem(`${STORAGE_KEY}_preCloudImport_${Date.now()}`, JSON.stringify(state));
+          } catch (backupError) {
+            console.warn('Could not create pre-cloud local snapshot:', backupError);
+          }
+          // Cloud is the canonical source when explicitly loading it.
+          const cloudState = remote.data.state;
+          state = {
+            ...structuredClone(defaultData),
+            ...cloudState,
+            settings: { ...structuredClone(defaultData.settings), ...(cloudState.settings || {}) },
+            reportFilters: { ...structuredClone(defaultData.reportFilters), ...(cloudState.reportFilters || {}) },
+            customers: Array.isArray(cloudState.customers) ? cloudState.customers : [],
+            products: Array.isArray(cloudState.products) ? cloudState.products : [],
+            invoices: Array.isArray(cloudState.invoices) ? cloudState.invoices : [],
+            tickets: Array.isArray(cloudState.tickets) ? cloudState.tickets : [],
+            treasury: Array.isArray(cloudState.treasury) ? cloudState.treasury.filter(t => t.type !== 'expense') : [],
+            expenses: Array.isArray(cloudState.expenses) ? cloudState.expenses : [],
+            cart: Array.isArray(cloudState.cart) ? cloudState.cart : [],
+            pendingImportRows: Array.isArray(cloudState.pendingImportRows) ? cloudState.pendingImportRows : []
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(Number(remote.data.updatedAt || Date.now())));
+          firebaseDirty = false;
+          applyTheme();
+          render();
+          updateCloudStatus('تم تحميل أحدث بيانات السحابة', 'success');
+          showToast('تم تحديث بيانات هذا الجهاز من Firebase');
         } else {
-          updateCloudStatus('إعداد النسخة السحابية...', 'warn');
-          // أول تشغيل أو قاعدة فارغة: نحفظ النسخة المحلية الحالية مباشرة.
-          syncFirebaseNow(false);
+          updateCloudStatus('قاعدة السحابة فارغة؛ لم يتم رفع بيانات تلقائياً', 'warn');
+          showToast('لا توجد بيانات على Firebase. لم يتم استبدال أي بيانات.');
         }
       } catch (error) {
-        updateCloudStatus('فشل الاتصال - راجع قواعد Firebase', 'danger');
+        console.error('Firebase load error:', error);
+        updateCloudStatus('فشل تحميل السحابة', 'danger');
+        showToast('تعذر تحميل البيانات من Firebase');
+      }
+    }
+
+    async function checkFirebaseForUpdates() {
+      if (!state.settings?.cloudEnabled || firebaseDirty || firebaseSyncInFlight) return;
+      try {
+        const remote = await firebaseGet();
+        const remoteJSON = JSON.stringify(remote.data ?? null);
+        const etagChanged = !!remote.etag && remote.etag !== firebaseETag;
+        const dataChanged = remoteJSON !== firebaseLastCloudJSON;
+        if (etagChanged) firebaseETag = remote.etag;
+        if (etagChanged && dataChanged) {
+          firebaseLastCloudJSON = remoteJSON;
+          if (remote.data?.state) {
+            const cloudState = remote.data.state;
+            state = {
+              ...structuredClone(defaultData), ...cloudState,
+              settings: { ...structuredClone(defaultData.settings), ...(cloudState.settings || {}) },
+              reportFilters: { ...structuredClone(defaultData.reportFilters), ...(cloudState.reportFilters || {}) },
+              customers: Array.isArray(cloudState.customers) ? cloudState.customers : [],
+              products: Array.isArray(cloudState.products) ? cloudState.products : [],
+              invoices: Array.isArray(cloudState.invoices) ? cloudState.invoices : [],
+              tickets: Array.isArray(cloudState.tickets) ? cloudState.tickets : [],
+              treasury: Array.isArray(cloudState.treasury) ? cloudState.treasury.filter(t => t.type !== 'expense') : [],
+              expenses: Array.isArray(cloudState.expenses) ? cloudState.expenses : [],
+              cart: Array.isArray(cloudState.cart) ? cloudState.cart : [],
+              pendingImportRows: Array.isArray(cloudState.pendingImportRows) ? cloudState.pendingImportRows : []
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(Number(remote.data.updatedAt || Date.now())));
+            applyTheme();
+            render();
+            updateCloudStatus('تم استقبال تحديث من جهاز آخر', 'success');
+          }
+        }
+      } catch (error) {
+        console.warn('Firebase update check failed:', error);
+      }
+    }
+
+    function startFirebaseRealtimePolling() {
+      clearInterval(firebasePollTimer);
+      if (state.settings?.cloudEnabled) {
+        firebasePollTimer = setInterval(checkFirebaseForUpdates, 5000);
       }
     }
 
@@ -1560,17 +1428,6 @@
       return { salesTotal, receivables, stockValue, cashOnHand, expenses, custody, netAssets, openTickets };
     }
 
-    function enhanceMobileTables() {
-      document.querySelectorAll('.table-wrap table').forEach(table => {
-        const headers = [...table.querySelectorAll('thead th')].map(header => header.textContent.trim());
-        if (!headers.length) return;
-        table.classList.add('mobile-stack-table');
-        table.querySelectorAll('tbody tr').forEach(row => {
-          [...row.children].forEach((cell, index) => cell.setAttribute('data-label', headers[index] || 'بيانات'));
-        });
-      });
-    }
-
     function render() {
       document.getElementById('roleSelect').value = state.role;
       if (state.settings?.storeName) {
@@ -1582,7 +1439,6 @@
 
       const m = getMetrics();
       const container = document.getElementById('viewContainer');
-      container.className = `view view-${state.activeTab}`;
       const titleEl = document.getElementById('pageTitle');
       const subEl = document.getElementById('pageSub');
 
@@ -1608,71 +1464,112 @@
       else if (state.activeTab === 'expenses') renderExpenses(container);
       else if (state.activeTab === 'treasury') renderTreasury(container, m);
       else if (state.activeTab === 'settings') renderSettings(container);
-      enhanceMobileTables();
-    }
-
-    function getDashboardReports() {
-      const now = new Date();
-      const months = Array.from({ length: 6 }, (_, index) => {
-        const date = new Date(now.getFullYear(), now.getMonth() - (5 - index), 1);
-        const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-        return { key, label: date.toLocaleDateString('ar-EG', { month: 'short' }), sales: 0, expenses: 0 };
-      });
-      const monthMap = new Map(months.map(month => [month.key, month]));
-      state.invoices.forEach(invoice => { const month = monthMap.get(String(invoice.date || '').slice(0, 7)); if (month) month.sales += Number(invoice.total || 0); });
-      (state.expenses || []).forEach(expense => { const month = monthMap.get(String(expense.date || '').slice(0, 7)); if (month) month.expenses += Number(expense.amount || 0); });
-      const categories = {};
-      (state.expenses || []).forEach(expense => { const key = expense.category || 'أخرى'; categories[key] = (categories[key] || 0) + Number(expense.amount || 0); });
-      const expenseCategories = Object.entries(categories).sort((a, b) => b[1] - a[1]).slice(0, 4);
-      const cashSales = state.invoices.filter(invoice => invoice.method === 'cash').reduce((sum, invoice) => sum + Number(invoice.total || 0), 0);
-      const creditSales = state.invoices.filter(invoice => invoice.method === 'credit').reduce((sum, invoice) => sum + Number(invoice.total || 0), 0);
-      const ticketGroups = { new: 0, in_progress: 0, waiting_part: 0, ready: 0, delivered: 0 };
-      state.tickets.forEach(ticket => { if (ticketGroups[ticket.status] !== undefined) ticketGroups[ticket.status]++; });
-      return { months, expenseCategories, cashSales, creditSales, ticketGroups };
     }
 
     function renderDashboard(el, m) {
       const filters = state.reportFilters || structuredClone(defaultData.reportFilters);
-      const filteredSales = state.invoices.filter(invoice => inPeriod(invoice.date, filters.salesPreset, filters.salesStart, filters.salesEnd));
-      const filteredSalesTotal = filteredSales.reduce((sum, invoice) => sum + Number(invoice.total || 0), 0);
-      const reports = getDashboardReports();
-      const chartMax = Math.max(1, ...reports.months.flatMap(month => [month.sales, month.expenses]));
-      const totalSales = Math.max(1, m.salesTotal);
-      const avgInvoice = state.invoices.length ? m.salesTotal / state.invoices.length : 0;
-      const collectionRate = Math.round((reports.cashSales / totalSales) * 100);
-      const largestExpense = reports.expenseCategories[0] || ['لا توجد مصروفات', 0];
-      const dueCustomers = state.customers.filter(customer => Number(customer.balance || 0) > 0).sort((a, b) => Number(b.balance) - Number(a.balance)).slice(0, 4);
-      const todayLabel = new Date().toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      const filteredSales = state.invoices.filter(i => inPeriod(i.date, filters.salesPreset, filters.salesStart, filters.salesEnd));
+      const filteredSalesTotal = filteredSales.reduce((s, i) => s + Number(i.total || 0), 0);
       el.innerHTML = `
-        <section class="dashboard-hero">
-          <div><div class="dashboard-eyebrow">MEGABYTE COMMAND CENTER</div><h3>صباح الخير — نظرة تشغيلية شاملة</h3><p>اتخذ القرار من ملخص المبيعات والسيولة والتشغيل في مكان واحد.</p></div>
-          <div class="dashboard-date">${todayLabel}</div>
-        </section>
         <div class="quick-actions" style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="openQuickInvoice()" style="flex:1;min-width:180px;min-height:48px;">+ إصدار فاتورة جديدة</button>
-          <button class="btn btn-danger" onclick="openQuickExpense()" style="flex:1;min-width:180px;min-height:48px;">+ تسجيل مصروف</button>
-          <button class="btn btn-outline" onclick="switchTab('treasury')" style="flex:1;min-width:180px;min-height:48px;">عرض تقرير الخزينة</button>
+          <button class="btn btn-primary" onclick="openQuickInvoice()" style="flex:1;min-width:180px;min-height:48px;">
+            + إضافة فاتورة
+          </button>
+          <button class="btn btn-danger" onclick="openQuickExpense()" style="flex:1;min-width:180px;min-height:48px;">
+            + إضافة مصروف
+          </button>
         </div>
+
         <div class="card report-filter-card" style="margin-bottom:18px;">
-          <div class="report-card-header"><div><h3>مبيعات الفترة المحددة</h3><span>استخدم الفلتر لتحديث المؤشر فوراً</span></div><strong id="dashboardFilteredSales" style="font-size:20px;color:var(--accent)">${formatMoney(filteredSalesTotal)}</strong></div>
-          <div class="form-grid"><div class="form-group"><label>الفترة</label><select id="dashboardSalesPreset" onchange="updateDashboardSalesPeriod()"><option value="all" ${filters.salesPreset === 'all' ? 'selected' : ''}>كل الفترات</option><option value="today" ${filters.salesPreset === 'today' ? 'selected' : ''}>اليوم</option><option value="week" ${filters.salesPreset === 'week' ? 'selected' : ''}>آخر 7 أيام</option><option value="month" ${filters.salesPreset === 'month' ? 'selected' : ''}>هذا الشهر</option><option value="year" ${filters.salesPreset === 'year' ? 'selected' : ''}>هذه السنة</option><option value="custom" ${filters.salesPreset === 'custom' ? 'selected' : ''}>فترة يدوية</option></select></div><div class="form-group" id="dashboardSalesCustomDates" style="${filters.salesPreset === 'custom' ? '' : 'display:none'}"><div class="form-grid" style="gap:8px;"><input type="date" id="dashboardSalesStart" value="${filters.salesStart || ''}" onchange="updateDashboardSalesPeriod()" /><input type="date" id="dashboardSalesEnd" value="${filters.salesEnd || ''}" onchange="updateDashboardSalesPeriod()" /></div></div></div>
+          <h3>فلتر إجمالي المبيعات</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>الفترة</label>
+              <select id="dashboardSalesPreset" onchange="updateDashboardSalesPeriod()">
+                <option value="all" ${filters.salesPreset === 'all' ? 'selected' : ''}>كل الفترات</option>
+                <option value="today" ${filters.salesPreset === 'today' ? 'selected' : ''}>اليوم</option>
+                <option value="week" ${filters.salesPreset === 'week' ? 'selected' : ''}>آخر 7 أيام</option>
+                <option value="month" ${filters.salesPreset === 'month' ? 'selected' : ''}>هذا الشهر</option>
+                <option value="year" ${filters.salesPreset === 'year' ? 'selected' : ''}>هذه السنة</option>
+                <option value="custom" ${filters.salesPreset === 'custom' ? 'selected' : ''}>فترة يدوية</option>
+              </select>
+            </div>
+            <div class="form-group" id="dashboardSalesCustomDates" style="${filters.salesPreset === 'custom' ? '' : 'display:none'}">
+              <div class="form-grid" style="gap:8px;">
+                <input type="date" id="dashboardSalesStart" value="${filters.salesStart || ''}" onchange="updateDashboardSalesPeriod()" />
+                <input type="date" id="dashboardSalesEnd" value="${filters.salesEnd || ''}" onchange="updateDashboardSalesPeriod()" />
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;">
+            <span class="kpi-label">إجمالي المبيعات للفترة المحددة</span>
+            <strong id="dashboardFilteredSales" style="font-size:20px;color:var(--success)">${formatMoney(filteredSalesTotal)}</strong>
+          </div>
         </div>
-        <section class="report-kpis">
-          <div class="report-kpi"><div class="label">إجمالي المبيعات <i class="signal"></i></div><div class="value">${formatMoney(m.salesTotal)}</div><div class="meta">${state.invoices.length} فاتورة مسجلة</div></div>
-          <div class="report-kpi"><div class="label">متوسط الفاتورة <i class="signal"></i></div><div class="value">${formatMoney(avgInvoice)}</div><div class="meta">لكل عملية بيع</div></div>
-          <div class="report-kpi"><div class="label">النقدية بالخزينة <i class="signal"></i></div><div class="value">${formatMoney(m.cashOnHand)}</div><div class="meta">بعد المصروفات والعُهد</div></div>
-          <div class="report-kpi"><div class="label">المستحقات <i class="signal"></i></div><div class="value">${formatMoney(m.receivables)}</div><div class="meta">لدى ${dueCustomers.length || 0} من أعلى العملاء</div></div>
-          <div class="report-kpi"><div class="label">المصروفات <i class="signal"></i></div><div class="value">${formatMoney(m.expenses)}</div><div class="meta">الأكبر: ${largestExpense[0]}</div></div>
-          <div class="report-kpi"><div class="label">تذاكر نشطة <i class="signal"></i></div><div class="value">${m.openTickets}</div><div class="meta">جاهزة للتسليم: ${reports.ticketGroups.ready}</div></div>
-        </section>
-        <section class="report-grid">
-          <div class="card report-card"><div class="report-card-header"><div><h3>اتجاه المبيعات والمصروفات</h3><span>آخر 6 أشهر</span></div><span>مقارنة شهرية</span></div><div class="trend-chart">${reports.months.map(month => `<div class="trend-column" title="مبيعات: ${formatMoney(month.sales)} | مصروفات: ${formatMoney(month.expenses)}"><div class="trend-bar" style="height:${Math.max(month.sales ? 8 : 0, (month.sales / chartMax) * 100)}%"></div><div class="trend-bar expense" style="height:${Math.max(month.expenses ? 8 : 0, (month.expenses / chartMax) * 100)}%"></div><span class="trend-label">${month.label}</span></div>`).join('')}</div><div class="chart-legend"><span><i class="legend-dot"></i>المبيعات</span><span><i class="legend-dot expense"></i>المصروفات</span></div></div>
-          <div class="card report-card"><div class="report-card-header"><div><h3>قنوات التحصيل</h3><span>توزيع قيمة الفواتير</span></div><span>${collectionRate}% نقدي</span></div><div class="breakdown"><div class="breakdown-row"><strong>نقدي</strong><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, (reports.cashSales / totalSales) * 100)}%"></div></div><span>${formatMoney(reports.cashSales)}</span></div><div class="breakdown-row"><strong>آجل</strong><div class="progress-track"><div class="progress-fill warning" style="width:${Math.min(100, (reports.creditSales / totalSales) * 100)}%"></div></div><span>${formatMoney(reports.creditSales)}</span></div></div><div class="report-card-header" style="margin-top:22px;"><div><h3>أعلى بنود المصروفات</h3><span>حسب التصنيف</span></div></div><div class="breakdown">${reports.expenseCategories.map(([name, amount]) => `<div class="breakdown-row"><strong>${name}</strong><div class="progress-track"><div class="progress-fill warning" style="width:${Math.min(100, (amount / Math.max(1, m.expenses)) * 100)}%"></div></div><span>${formatMoney(amount)}</span></div>`).join('') || '<span class="kpi-sub">لا توجد مصروفات مسجلة.</span>'}</div></div>
-        </section>
-        <section class="report-grid">
-          <div class="card report-card"><div class="report-card-header"><div><h3>تنبيهات وإجراءات متابعة</h3><span>الأولوية المالية والتشغيلية</span></div><button class="btn btn-outline btn-sm" onclick="switchTab('customers')">إدارة العملاء</button></div><div class="insight-list">${dueCustomers.map(customer => `<div class="insight-item"><div><strong>${customer.name}</strong><small>${customer.phone || 'عميل بدون هاتف'}</small></div><span class="badge b-warn">${formatMoney(customer.balance)}</span></div>`).join('') || '<div class="insight-item"><div><strong>لا توجد مستحقات معلقة</strong><small>حالة التحصيل ممتازة</small></div><span class="badge b-green">مستقر</span></div>'}</div></div>
-          <div class="card report-card"><div class="report-card-header"><div><h3>حالة الصيانة والتركيبات</h3><span>توزيع العمل الحالي</span></div><button class="btn btn-outline btn-sm" onclick="switchTab('tickets')">فتح السجل</button></div><div class="breakdown"><div class="breakdown-row"><strong>جديد</strong><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, reports.ticketGroups.new * 20)}%"></div></div><span>${reports.ticketGroups.new}</span></div><div class="breakdown-row"><strong>قيد التنفيذ</strong><div class="progress-track"><div class="progress-fill warning" style="width:${Math.min(100, reports.ticketGroups.in_progress * 20)}%"></div></div><span>${reports.ticketGroups.in_progress}</span></div><div class="breakdown-row"><strong>بانتظار قطعة</strong><div class="progress-track"><div class="progress-fill warning" style="width:${Math.min(100, reports.ticketGroups.waiting_part * 20)}%"></div></div><span>${reports.ticketGroups.waiting_part}</span></div><div class="breakdown-row"><strong>جاهز للتسليم</strong><div class="progress-track"><div class="progress-fill" style="width:${Math.min(100, reports.ticketGroups.ready * 20)}%"></div></div><span>${reports.ticketGroups.ready}</span></div></div></div>
-        </section>
+
+        <div class="grid-4">
+          <div class="card kpi-card sales-card">
+            <div class="kpi-label">إجمالي الفواتير المسجلة</div>
+            <div class="kpi-val">${formatMoney(m.salesTotal)}</div>
+            <div class="kpi-sub">عدد الفواتير: ${state.invoices.length}</div>
+          </div>
+          <div class="card kpi-card expense-card">
+            <div class="kpi-label">إجمالي المصروفات</div>
+            <div class="kpi-val" style="color:var(--danger)">${formatMoney(m.expenses)}</div>
+            <div class="kpi-sub">عدد الحركات: ${(state.expenses || []).length}</div>
+          </div>
+          <div class="card kpi-card warning-card">
+            <div class="kpi-label">تذاكر صيانة وتركيب نشطة</div>
+            <div class="kpi-val" style="color:var(--warning)">${m.openTickets}</div>
+            <div class="kpi-sub">إجمالي التذاكر: ${state.tickets.length}</div>
+          </div>
+          <div class="card kpi-card ${m.netAssets < 0 ? 'negative-card' : 'assets-card'}">
+            <div class="kpi-label">صافي الأصول التقديري</div>
+            <div class="kpi-val" style="color:${m.netAssets < 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(m.netAssets)}</div>
+            <div class="kpi-sub">النقدية: ${formatMoney(m.cashOnHand)}</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>أحدث الفواتير</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>الدفع</th></tr></thead>
+                <tbody>
+                  ${state.invoices.slice().reverse().map(inv => `
+                    <tr>
+                      <td>#${inv.id}</td>
+                      <td>${getCustomerName(inv.customerId)}</td>
+                      <td>${inv.date}</td>
+                      <td><strong>${formatMoney(inv.total)}</strong></td>
+                      <td><span class="badge b-blue">${inv.method === 'cash' ? 'نقدي' : 'آجل'}</span></td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="5">لا توجد فواتير</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>تذاكر الصيانة والتركيب الحالية</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>الكود</th><th>العميل</th><th>الخدمة</th><th>الحالة</th></tr></thead>
+                <tbody>
+                  ${state.tickets.map(t => `
+                    <tr>
+                      <td><strong>${t.code}</strong></td>
+                      <td>${getCustomerName(t.customerId)}</td>
+                      <td>${t.serviceType}</td>
+                      <td><span class="badge b-teal">${ticketStatusLabel(t.status)}</span></td>
+                    </tr>
+                  `).join('') || '<tr><td colspan="4">لا توجد تذاكر</td></tr>'}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       `;
     }
 
@@ -1764,7 +1661,7 @@
             </div>
             <div class="form-group full">
               <label>التاريخ</label>
-                <input type="date" id="quickExpenseDate" value="${localDateISO()}" />
+              <input type="date" id="quickExpenseDate" value="${new Date().toISOString().slice(0, 10)}" />
             </div>
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
@@ -1785,7 +1682,7 @@
         category: document.getElementById('quickExpenseCategory').value,
         desc: document.getElementById('quickExpenseDesc').value.trim(),
         amount: Number(document.getElementById('quickExpenseAmount').value || 0),
-        date: document.getElementById('quickExpenseDate').value || localDateISO(),
+        date: document.getElementById('quickExpenseDate').value || new Date().toISOString().slice(0, 10),
         payment: 'cash'
       });
       saveState();
@@ -1908,14 +1805,8 @@
       };
       saveState();
       applyTheme();
+      startFirebaseRealtimePolling();
       document.querySelector('.brand h1').textContent = state.settings.storeName;
-      if (state.settings.cloudEnabled) {
-        sessionStorage.removeItem('megabyte_firebase_id_token');
-        startFirebaseRealtimeListener();
-      } else {
-        stopFirebaseRealtimeListener();
-        updateCloudStatus('المزامنة متوقفة', 'warn');
-      }
       showToast('تم حفظ الإعدادات');
     }
 
@@ -2186,30 +2077,6 @@
       if (netEl) netEl.textContent = formatMoney(net);
     }
 
-    function getInvoiceReceipt(invoiceId) {
-      return state.treasury.find(t => t.type === 'receipt' && (
-        Number(t.sourceInvoiceId) === Number(invoiceId) ||
-        (!t.sourceInvoiceId && String(t.desc || '').includes(`فاتورة #${invoiceId}`))
-      ));
-    }
-
-    function upsertInvoiceReceipt(invoice) {
-      let receipt = getInvoiceReceipt(invoice.id);
-      if (!receipt) {
-        const nextId = state.treasury.reduce((m, x) => Math.max(m, Number(x.id) || 0), 400) + 1;
-        receipt = { id: nextId, type: 'receipt' };
-        state.treasury.push(receipt);
-      }
-      receipt.sourceInvoiceId = invoice.id;
-      receipt.desc = `مبيعات فاتورة #${invoice.id} — ${getCustomerName(invoice.customerId)}`;
-      receipt.amount = Number(invoice.total || 0);
-      receipt.date = invoice.date;
-    }
-
-    function removeInvoiceReceipt(invoiceId) {
-      state.treasury = state.treasury.filter(t => t !== getInvoiceReceipt(invoiceId));
-    }
-
     function checkoutInvoice() {
       if (!state.cart.length) {
         showToast('أضف صنفًا واحدًا على الأقل أولًا');
@@ -2238,7 +2105,7 @@
       }
 
       const newId = (state.invoices.reduce((m, x) => Math.max(m, x.id), 100)) + 1;
-      const today = localDateISO();
+      const today = new Date().toISOString().slice(0, 10);
 
       state.invoices.push({
         id: newId,
@@ -2252,7 +2119,10 @@
         items: structuredClone(state.cart)
       });
 
-      if (paid > 0) upsertInvoiceReceipt(state.invoices[state.invoices.length - 1]);
+      if (paid > 0) {
+        const tId = (state.treasury.reduce((m, x) => Math.max(m, x.id), 400)) + 1;
+        state.treasury.push({ id: tId, type: 'receipt', desc: `مبيعات فاتورة #${newId} — ${getCustomerName(customerId)}`, amount: paid, date: today });
+      }
 
       state.cart = [];
       saveState();
@@ -2279,8 +2149,8 @@
             </select>
           </div>
           <div class="form-group">
-            <label>الإجمالي النهائي (محسوب من البنود)</label>
-            <input type="number" id="editInvTotal" value="${inv.total}" readonly aria-readonly="true" />
+            <label>الإجمالي النهائي (ج.م)</label>
+            <input type="number" id="editInvTotal" value="${inv.total}" />
           </div>
           <div class="form-group">
             <label>التاريخ</label>
@@ -2303,6 +2173,7 @@
 
       inv.customerId = Number(document.getElementById('editInvCust').value);
       inv.method = document.getElementById('editInvMethod').value;
+      inv.total = Math.max(0, Number(document.getElementById('editInvTotal').value || 0));
       inv.paid = inv.method === 'cash' ? inv.total : 0;
       inv.date = document.getElementById('editInvDate').value;
 
@@ -2310,9 +2181,6 @@
       if (inv.method === 'credit' && newCust) {
         newCust.balance = Number(newCust.balance || 0) + inv.total;
       }
-
-      if (inv.method === 'cash') upsertInvoiceReceipt(inv);
-      else removeInvoiceReceipt(inv.id);
 
       saveState();
       closeModal();
@@ -2329,7 +2197,6 @@
         const cust = state.customers.find(c => c.id === inv.customerId);
         if (cust) cust.balance = Math.max(0, Number(cust.balance || 0) - Number(inv.total || 0));
       }
-      if (inv.method === 'cash') removeInvoiceReceipt(inv.id);
       state.invoices.splice(idx, 1);
       saveState();
       showToast('تم حذف الفاتورة');
@@ -2826,7 +2693,7 @@
         scope: document.getElementById('tScope').value.trim(),
         estCost: Number(document.getElementById('tCost').value || 0),
         status: document.getElementById('tStatus').value,
-        date: localDateISO()
+        date: new Date().toISOString().slice(0, 10)
       });
       saveState();
       showToast('تمت إضافة التذكرة');
@@ -3180,7 +3047,7 @@
         category: document.getElementById('exCategory').value,
         desc: document.getElementById('exDesc').value.trim(),
         amount: Number(document.getElementById('exAmount').value || 0),
-        date: localDateISO(),
+        date: new Date().toISOString().slice(0, 10),
         payment: 'cash'
       });
       saveState();
@@ -3401,7 +3268,7 @@
         type: document.getElementById('trType').value,
         amount: Number(document.getElementById('trAmount').value || 0),
         desc: document.getElementById('trDesc').value.trim(),
-        date: localDateISO()
+        date: new Date().toISOString().slice(0, 10)
       });
       saveState();
       showToast('تمت إضافة الحركة');
@@ -3458,38 +3325,26 @@
     }
 
     /* Modal & Backup Helpers */
-    let lastFocusedElement = null;
     function openModal(title, html) {
-      lastFocusedElement = document.activeElement;
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').innerHTML = html;
-      const backdrop = document.getElementById('modalBackdrop');
-      backdrop.classList.add('open');
-      backdrop.setAttribute('aria-hidden', 'false');
-      setTimeout(() => document.getElementById('modalBox')?.focus(), 0);
+      document.getElementById('modalBackdrop').classList.add('open');
     }
 
     function closeModal() {
-      const backdrop = document.getElementById('modalBackdrop');
-      backdrop.classList.remove('open');
-      backdrop.setAttribute('aria-hidden', 'true');
-      lastFocusedElement?.focus?.();
+      document.getElementById('modalBackdrop').classList.remove('open');
     }
 
     function closeModalOnBackdrop(e) {
       if (e.target.id === 'modalBackdrop') closeModal();
     }
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && document.getElementById('modalBackdrop')?.classList.contains('open')) closeModal();
-    });
-
     function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `megabyte-store-backup-${localDateISO()}.json`;
+      a.download = `megabyte-store-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -3500,7 +3355,7 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          state = sanitizeState({ ...structuredClone(defaultData), ...JSON.parse(e.target.result) });
+          state = { ...structuredClone(defaultData), ...JSON.parse(e.target.result) };
           saveState();
           showToast('تمت استعادة النسخة الاحتياطية');
           render();
@@ -3521,8 +3376,11 @@
 
     render();
     if (state.settings?.cloudEnabled) {
-      // عند فتح البرنامج: نقرأ أحدث نسخة ثم نبقي اتصالاً لحظياً مع Firebase.
-      loadFirebaseState(false).finally(startFirebaseRealtimeListener);
+      // Never upload this browser's local snapshot at startup. Read the cloud first.
+      setTimeout(async () => {
+        await loadFirebaseState();
+        startFirebaseRealtimePolling();
+      }, 500);
     }
   </script>
 </body>
