@@ -282,12 +282,21 @@
       margin-bottom: 20px;
     }
 
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
       margin-bottom: 20px;
     }
+
+    .grid-1 { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 20px; }
 
     .grid-pos {
       display: grid;
@@ -670,7 +679,7 @@
     @media (max-width: 1200px) {
       .app { grid-template-columns: 240px 1fr; }
       .main { padding-inline: 20px; }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-pos { grid-template-columns: 1fr 1fr; }
       .sidebar { padding-inline: 10px; }
     }
@@ -703,7 +712,7 @@
       }
       .nav-btn:hover { transform: none; }
       .main { padding: 18px 18px 36px; max-width: none; }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2, .grid-pos { grid-template-columns: 1fr; }
       .table-wrap {
         width: 100%;
@@ -821,7 +830,7 @@
     }
 
     @media (max-width: 420px) {
-      .grid-4 { grid-template-columns: 1fr; }
+      .grid-4, .grid-3 { grid-template-columns: 1fr; }
       .topbar-actions { grid-template-columns: 1fr; }
       .topbar-actions .btn:last-child { grid-column: auto; }
       .quick-actions {
@@ -867,7 +876,7 @@
         <div class="brand-badge">MB</div>
         <div>
           <h1>ميجابايت ستور</h1>
-          <p>إدارة الحسابات والشبكات والصيانة v3</p>
+          <p>إدارة خدمات الجيجا والعملاء والحسابات</p>
         </div>
       </div>
 
@@ -876,7 +885,6 @@
         <select id="roleSelect" onchange="changeRole(this.value)">
           <option value="admin">المدير / صاحب العمل (كامل)</option>
           <option value="cashier">الكاشير / المبيعات</option>
-          <option value="tech">فني الصيانة والتركيبات</option>
         </select>
       </div>
 
@@ -887,7 +895,7 @@
       <div class="topbar">
         <div class="page-title">
           <h2 id="pageTitle">لوحة التحكم الرئيسية</h2>
-          <p id="pageSub">متابعة فورية للمبيعات والعملاء والصيانة والسيولة</p>
+          <p id="pageSub">متابعة إيرادات الخدمات والعملاء والسيولة</p>
         </div>
         <div class="topbar-actions">
           <button type="button" class="global-sync-button" id="globalSyncButton" onclick="handleGlobalSyncClick()">
@@ -951,19 +959,13 @@
         { id: 3, name: 'محمود سعيد علي', phone: '01298765432', type: 'pos', account: '', ip: '', plan: 'مبيعات أجهزة', balance: 0, notes: 'عميل لابتوب وحوامل شاشات' }
       ],
       products: [
-        { id: 1, name: 'حامل شاشة حائط MJK متحرك', category: 'حوامل وإكسسوارات', code: 'MJK-ARM-01', isService: false, cost: 320, price: 480, stock: 18, minStock: 5 },
-        { id: 2, name: 'كاميرا مراقبة خارجية 5MP', category: 'كاميرات وأنظمة أمنية', code: 'CAM-5MP-OUT', isService: false, cost: 850, price: 1200, stock: 12, minStock: 4 },
-        { id: 3, name: 'لابتوب Dell Latitude E7470', category: 'لابتوبات', code: 'DL-E7470-09', isService: false, cost: 6800, price: 8200, stock: 5, minStock: 2 },
-        { id: 4, name: 'تركيب وتمديد كابلات شبكة / كاميرات', category: 'خدمات فنية', code: 'SRV-INST-01', isService: true, cost: 0, price: 350, stock: 999, minStock: 0 }
+        { id: 1, name: 'جيجا', category: 'خدمات', code: 'GIGA', isService: true, cost: 0, price: 150 }
       ],
       invoices: [
         { id: 101, customerId: 1, format: '80mm', method: 'cash', discount: 0, paid: 250, total: 250, date: '2026-12-01', items: [{ name: 'تجديد باقة / خدمة شبكة', qty: 1, price: 250, cost: 0 }] },
         { id: 102, customerId: 2, format: 'A4', method: 'credit', discount: 100, paid: 1000, total: 2450, date: '2026-12-02', items: [{ name: 'كاميرا مراقبة خارجية 5MP', qty: 2, price: 1200, cost: 850 }, { name: 'تركيب وتمديد كابلات شبكة / كاميرات', qty: 1, price: 150, cost: 0 }] }
       ],
-      tickets: [
-        { id: 201, code: 'TKT-201', customerId: 2, serviceType: 'تركيب كاميرات', scope: 'إضافة كاميرا رقم 9 وضبط الرؤية الليلية', estCost: 600, status: 'in_progress', date: '2026-12-03' },
-        { id: 202, code: 'TKT-202', customerId: 3, serviceType: 'صيانة لابتوب', scope: 'تنظيف مروحة + تغيير معجون حراري + ويندوز', estCost: 300, status: 'ready', date: '2026-12-04' }
-      ],
+      tickets: [],
       treasury: [
         { id: 401, type: 'receipt', desc: 'تحصيل دفعة من شركة النور التجارية', amount: 1000, date: '2026-12-02' },
         { id: 403, type: 'custody', desc: 'عُهدة فني تركيبات (كابلات ومشابك)', amount: 400, date: '2026-12-04' }
@@ -973,6 +975,18 @@
     };
 
     let state = loadState();
+    normalizeServiceCatalog(state);
+    if (state.activeTab === 'tickets') state.activeTab = 'dashboard';
+    if (state.role === 'tech') state.role = 'admin';
+
+    function normalizeServiceCatalog(target) {
+      if (!target || typeof target !== 'object') return;
+      // هذا النظام يقدم خدمة واحدة فقط ولا يدير مخزونًا أو أصنافًا مادية.
+      target.products = [{ id: 1, name: 'جيجا', category: 'خدمات', code: 'GIGA', isService: true, cost: 0, price: 150 }];
+      target.cart = (Array.isArray(target.cart) ? target.cart : []).filter(item =>
+        String(item.name || '').trim() === 'جيجا'
+      ).map(item => ({ ...item, id: 1, name: 'جيجا', isService: true, cost: 0, price: Number.isFinite(Number(item.price)) ? Number(item.price) : 150 }));
+    }
 
     function loadState() {
       try {
@@ -1010,10 +1024,8 @@
           ? loaded.expenseCategories
           : structuredClone(defaultData.expenseCategories);
         loaded.expenses = Array.isArray(loaded.expenses) ? loaded.expenses : [];
-        // Preserve all products. Services and stock items are both valid records.
-        loaded.products = Array.isArray(loaded.products)
-          ? loaded.products
-          : structuredClone(defaultData.products);
+        // Keep the single service catalog; old product records remain in historical invoices only.
+        normalizeServiceCatalog(loaded);
         delete loaded.purchases;
 
         if (!loaded.expenses.length) {
@@ -1205,6 +1217,7 @@
             cart: Array.isArray(cloudState.cart) ? cloudState.cart : [],
             pendingImportRows: Array.isArray(cloudState.pendingImportRows) ? cloudState.pendingImportRows : []
           };
+          normalizeServiceCatalog(state);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(Number(remote.data.updatedAt || Date.now())));
           firebaseDirty = false;
@@ -1248,6 +1261,7 @@
               cart: Array.isArray(cloudState.cart) ? cloudState.cart : [],
               pendingImportRows: Array.isArray(cloudState.pendingImportRows) ? cloudState.pendingImportRows : []
             };
+            normalizeServiceCatalog(state);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             localStorage.setItem(`${STORAGE_KEY}_updatedAt`, String(Number(remote.data.updatedAt || Date.now())));
             applyTheme();
@@ -1367,16 +1381,11 @@
       return ({ network: 'مشترك شبكة', cameras: 'كاميرات وتركيبات', pos: 'تجزئة وأجهزة', dealer: 'تاجر / موزع' })[t] || 'عام';
     }
 
-    function ticketStatusLabel(s) {
-      return ({ new: 'جديد', in_progress: 'قيد التنفيذ', waiting_part: 'بانتظار قطعة', ready: 'جاهز للتسليم', delivered: 'تم التسليم' })[s] || s;
-    }
-
     const tabs = [
-      { id: 'dashboard', label: 'لوحة التحكم', roles: ['admin', 'cashier', 'tech'] },
+      { id: 'dashboard', label: 'لوحة التحكم', roles: ['admin', 'cashier'] },
       { id: 'pos', label: 'بيع الخدمات والفواتير', roles: ['admin', 'cashier'] },
       { id: 'customers', label: 'العملاء واستيراد Excel', roles: ['admin', 'cashier'] },
-      { id: 'tickets', label: 'الصيانة والتركيبات', roles: ['admin', 'cashier', 'tech'] },
-      { id: 'inventory', label: 'الخدمات والأسعار', roles: ['admin', 'tech'] },
+      { id: 'inventory', label: 'الخدمة والسعر الافتراضي', roles: ['admin'] },
       { id: 'expenses', label: 'المصروفات والتصنيفات', roles: ['admin'] },
       { id: 'treasury', label: 'الخزينة والعُهد والتقارير', roles: ['admin'] },
       { id: 'settings', label: 'الإعدادات', roles: ['admin'] }
@@ -1405,7 +1414,6 @@
       nav.innerHTML = visibleTabs.map(t => {
         let count = '';
         if (t.id === 'customers') count = `<span class="pill">${state.customers.length}</span>`;
-        if (t.id === 'tickets') count = `<span class="pill">${state.tickets.length}</span>`;
         return `<button class="nav-btn ${state.activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
           <span>${t.label}</span>${count}
         </button>`;
@@ -1423,9 +1431,7 @@
       const cashOnHand = receipts - expenses - custody;
 
       const netAssets = cashOnHand + receivables + stockValue;
-      const openTickets = state.tickets.filter(t => t.status !== 'delivered').length;
-
-      return { salesTotal, receivables, stockValue, cashOnHand, expenses, custody, netAssets, openTickets };
+      return { salesTotal, receivables, stockValue, cashOnHand, expenses, custody, netAssets };
     }
 
     function render() {
@@ -1443,11 +1449,10 @@
       const subEl = document.getElementById('pageSub');
 
       const tabMeta = {
-        dashboard: ['لوحة التحكم الرئيسية', 'متابعة فورية للمبيعات والعملاء والصيانة والسيولة'],
+        dashboard: ['لوحة التحكم الرئيسية', 'متابعة إيرادات الخدمات والعملاء والسيولة'],
         pos: ['بيع الخدمات والفواتير', 'إصدار فواتير للخدمات 80mm أو A4 مع تعديل وحذف الفواتير'],
         customers: ['العملاء واشتراكات الشبكة', 'إضافة، تعديل، حذف، والبحث السريع في بيانات العملاء'],
-        tickets: ['الصيانة وأوامر التركيب', 'متابعة تذاكر الصيانة والتركيب وتحديث الحالات أو حذفها'],
-        inventory: ['الخدمات والأسعار', 'إضافة وتعديل وحذف خدمات البيع وسعرها'],
+        inventory: ['الخدمة والسعر الافتراضي', 'خدمة جيجا بسعر افتراضي 150 جنيه'],
         expenses: ['المصروفات والتصنيفات', 'تسجيل مصروفات التشغيل وتصنيفها ومتابعة إجمالياتها'],
         treasury: ['الخزينة والعُهد والتقارير المالية', 'حركات القبض والمصروفات والعُهد وحساب صافي الأصول'],
         settings: ['إعدادات النظام', 'إدارة بيانات المتجر والتفضيلات والنسخ الاحتياطية']
@@ -1459,7 +1464,6 @@
       if (state.activeTab === 'dashboard') renderDashboard(container, m);
       else if (state.activeTab === 'pos') renderPOS(container);
       else if (state.activeTab === 'customers') renderCustomers(container);
-      else if (state.activeTab === 'tickets') renderTickets(container);
       else if (state.activeTab === 'inventory') renderInventory(container);
       else if (state.activeTab === 'expenses') renderExpenses(container);
       else if (state.activeTab === 'treasury') renderTreasury(container, m);
@@ -1507,7 +1511,7 @@
           </div>
         </div>
 
-        <div class="grid-4">
+        <div class="grid-3">
           <div class="card kpi-card sales-card">
             <div class="kpi-label">إجمالي الفواتير المسجلة</div>
             <div class="kpi-val">${formatMoney(m.salesTotal)}</div>
@@ -1518,11 +1522,6 @@
             <div class="kpi-val" style="color:var(--danger)">${formatMoney(m.expenses)}</div>
             <div class="kpi-sub">عدد الحركات: ${(state.expenses || []).length}</div>
           </div>
-          <div class="card kpi-card warning-card">
-            <div class="kpi-label">تذاكر صيانة وتركيب نشطة</div>
-            <div class="kpi-val" style="color:var(--warning)">${m.openTickets}</div>
-            <div class="kpi-sub">إجمالي التذاكر: ${state.tickets.length}</div>
-          </div>
           <div class="card kpi-card ${m.netAssets < 0 ? 'negative-card' : 'assets-card'}">
             <div class="kpi-label">صافي الأصول التقديري</div>
             <div class="kpi-val" style="color:${m.netAssets < 0 ? 'var(--danger)' : 'var(--success)'}">${formatMoney(m.netAssets)}</div>
@@ -1530,7 +1529,7 @@
           </div>
         </div>
 
-        <div class="grid-2">
+        <div class="grid-1">
           <div class="card">
             <h3>أحدث الفواتير</h3>
             <div class="table-wrap">
@@ -1551,24 +1550,7 @@
             </div>
           </div>
 
-          <div class="card">
-            <h3>تذاكر الصيانة والتركيب الحالية</h3>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>الكود</th><th>العميل</th><th>الخدمة</th><th>الحالة</th></tr></thead>
-                <tbody>
-                  ${state.tickets.map(t => `
-                    <tr>
-                      <td><strong>${t.code}</strong></td>
-                      <td>${getCustomerName(t.customerId)}</td>
-                      <td>${t.serviceType}</td>
-                      <td><span class="badge b-teal">${ticketStatusLabel(t.status)}</span></td>
-                    </tr>
-                  `).join('') || '<tr><td colspan="4">لا توجد تذاكر</td></tr>'}
-                </tbody>
-              </table>
-            </div>
-          </div>
+
         </div>
       `;
     }
@@ -1722,13 +1704,7 @@
                     <option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>الوضع الداكن</option>
                   </select>
                 </div>
-                <div class="form-group full">
-                  <label style="display:flex;align-items:center;gap:8px;">
-                    <input type="checkbox" id="stLowStock" ${s.lowStockAlert ? 'checked' : ''} style="width:auto;" />
-                    تفعيل تنبيه المخزون المنخفض
-                  </label>
                 </div>
-              </div>
               <button class="btn btn-primary" type="submit" style="margin-top:14px;">حفظ الإعدادات</button>
             </form>
           </div>
@@ -1822,13 +1798,13 @@
       el.innerHTML = `
         <div class="grid-pos">
           <div class="card">
-            <h3>الأصناف والخدمات المتاحة</h3>
+            <h3>الخدمة المتاحة</h3>
             <div class="form-group" style="margin-bottom:12px;">
-              <input type="text" id="posSearch" placeholder="ابحث باسم الصنف أو الكود..." oninput="filterPosProducts(this.value)" />
+              <input type="text" id="posSearch" placeholder="ابحث عن خدمة جيجا..." oninput="filterPosProducts(this.value)" />
             </div>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>الصنف</th><th>النوع</th><th>المتاح</th><th>السعر</th><th>إضافة</th></tr></thead>
+                <thead><tr><th>الخدمة</th><th>النوع</th><th>السعر الافتراضي</th><th>إضافة</th></tr></thead>
                 <tbody id="posProductRows">
                   ${posProductRowsHtml('')}
                 </tbody>
@@ -1958,16 +1934,8 @@
 
     function posProductRowsHtml(q) {
       const term = (q || '').trim().toLowerCase();
-      const list = state.products.filter(p => p.isService).filter(p => !term || p.name.toLowerCase().includes(term) || (p.code || '').toLowerCase().includes(term));
-      return list.map(p => `
-        <tr>
-          <td><strong>${p.name}</strong><br><small style="color:var(--muted)">${p.code || ''}</small></td>
-          <td><span class="badge ${p.isService ? 'b-teal' : 'b-blue'}">${p.isService ? 'خدمة' : 'منتج'}</span></td>
-          <td>${p.isService ? '—' : p.stock}</td>
-          <td>${formatMoney(p.price)}</td>
-          <td><button class="btn btn-primary btn-sm" onclick="addToCart(${p.id})">+ إضافة</button></td>
-        </tr>
-      `).join('');
+      if (term && !'جيجا giga'.includes(term)) return '';
+      return `<tr><td><strong>جيجا</strong><br><small style="color:var(--muted)">GIGA</small></td><td><span class="badge b-teal">خدمة</span></td><td>${formatMoney(150)}</td><td><button class="btn btn-primary btn-sm" onclick="addToCart(1)">+ إضافة</button></td></tr>`;
     }
 
     function filterPosProducts(q) {
@@ -1993,18 +1961,11 @@
     }
 
     function addToCart(prodId) {
-      const p = state.products.find(x => x.id === prodId);
+      const p = prodId === 1 ? { id: 1, name: 'جيجا', price: 150, cost: 0, isService: true } : null;
       if (!p) return;
-      if (!p.isService && p.stock <= 0) {
-        showToast('الكمية غير متوفرة في المخزون');
-        return;
-      }
+
       const existing = state.cart.find(c => c.id === prodId);
       if (existing) {
-        if (!p.isService && existing.qty + 1 > p.stock) {
-          showToast('تجاوزت الكمية المتاحة بالمخزون');
-          return;
-        }
         existing.qty += 1;
       } else {
         state.cart.push({ id: p.id, name: p.name, price: Number(p.price), cost: Number(p.cost || 0), qty: 1, isService: p.isService });
@@ -2020,9 +1981,6 @@
       const nextQty = item.qty + delta;
       if (nextQty <= 0) {
         state.cart.splice(idx, 1);
-      } else if (prod && !prod.isService && nextQty > prod.stock) {
-        showToast('لا توجد كمية كافية في المخزون');
-        return;
       } else {
         item.qty = nextQty;
       }
@@ -2089,14 +2047,6 @@
       const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
       const total = Math.max(0, subtotal - discount);
       const paid = method === 'cash' ? total : 0;
-
-      // خصم المخزون
-      state.cart.forEach(item => {
-        const prod = state.products.find(p => p.id === item.id);
-        if (prod && !prod.isService) {
-          prod.stock = Math.max(0, Number(prod.stock) - Number(item.qty));
-        }
-      });
 
       // تحديث رصيد العميل إذا كان آجل
       if (method === 'credit') {
@@ -2590,300 +2540,20 @@
       render();
     }
 
-    /* Tickets */
-    function renderTickets(el) {
-      el.innerHTML = `
-        <div class="grid-2">
-          <div class="card">
-            <h3>فتح تذكرة صيانة أو أمر تركيب</h3>
-            <form onsubmit="addTicket(event)" class="form-grid">
-              <div class="form-group">
-                <label>العميل</label>
-                <select id="tCust">
-                  ${state.customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
-                </select>
-              </div>
-              <div class="form-group">
-                <label>نوع الخدمة</label>
-                <select id="tService">
-                  <option value="صيانة لابتوب">صيانة لابتوب</option>
-                  <option value="تركيب كاميرات">تركيب كاميرات</option>
-                  <option value="تأسيس وربط شبكة">تأسيس وربط شبكة</option>
-                  <option value="تركيب حامل شاشة">تركيب حامل شاشة</option>
-                </select>
-              </div>
-              <div class="form-group full">
-                <label>وصف العطل أو نطاق التركيب</label>
-                <input type="text" id="tScope" required placeholder="مثال: تركيب 4 كاميرات + كابلات" />
-              </div>
-              <div class="form-group">
-                <label>التكلفة التقديرية (ج.م)</label>
-                <input type="number" id="tCost" value="0" />
-              </div>
-              <div class="form-group">
-                <label>الحالة</label>
-                <select id="tStatus">
-                  <option value="new">جديد</option>
-                  <option value="in_progress">قيد التنفيذ</option>
-                  <option value="waiting_part">بانتظار قطعة</option>
-                  <option value="ready">جاهز للتسليم</option>
-                  <option value="delivered">تم التسليم</option>
-                </select>
-              </div>
-              <div class="form-group full">
-                <button class="btn btn-primary" type="submit">إضافة التذكرة</button>
-              </div>
-            </form>
-          </div>
-
-          <div class="card">
-            <h3>ملخص حالات العمل</h3>
-            <p style="font-size:13px;color:var(--muted)">يمكنك تغيير حالة أي تذكرة مباشرة من الجدول أو تعديل تفاصيلها وحذفها.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-              <span class="badge b-blue">جديد: ${state.tickets.filter(t => t.status === 'new').length}</span>
-              <span class="badge b-warn">قيد التنفيذ: ${state.tickets.filter(t => t.status === 'in_progress').length}</span>
-              <span class="badge b-green">جاهز / مسلم: ${state.tickets.filter(t => t.status === 'ready' || t.status === 'delivered').length}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>سجل الصيانة والتركيبات</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>الكود</th><th>العميل</th><th>الخدمة</th><th>الوصف</th><th>التكلفة</th><th>الحالة</th><th>إجراءات</th></tr></thead>
-              <tbody>
-                ${state.tickets.map(t => `
-                  <tr>
-                    <td><strong>${t.code}</strong></td>
-                    <td>${getCustomerName(t.customerId)}</td>
-                    <td>${t.serviceType}</td>
-                    <td>${t.scope}</td>
-                    <td>${formatMoney(t.estCost)}</td>
-                    <td>
-                      <select onchange="quickTicketStatus(${t.id}, this.value)" style="padding:4px 8px;font-size:12px;">
-                        <option value="new" ${t.status === 'new' ? 'selected' : ''}>جديد</option>
-                        <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>قيد التنفيذ</option>
-                        <option value="waiting_part" ${t.status === 'waiting_part' ? 'selected' : ''}>بانتظار قطعة</option>
-                        <option value="ready" ${t.status === 'ready' ? 'selected' : ''}>جاهز للتسليم</option>
-                        <option value="delivered" ${t.status === 'delivered' ? 'selected' : ''}>تم التسليم</option>
-                      </select>
-                    </td>
-                    <td class="action-btns">
-                      <button class="btn btn-outline btn-sm" onclick="editTicketModal(${t.id})">تعديل</button>
-                      <button class="btn btn-danger btn-sm" onclick="deleteTicket(${t.id})">حذف</button>
-                    </td>
-                  </tr>
-                `).join('') || '<tr><td colspan="7">لا توجد تذاكر</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function addTicket(e) {
-      e.preventDefault();
-      const nextId = state.tickets.reduce((m, t) => Math.max(m, t.id), 200) + 1;
-      state.tickets.push({
-        id: nextId,
-        code: `TKT-${nextId}`,
-        customerId: Number(document.getElementById('tCust').value),
-        serviceType: document.getElementById('tService').value,
-        scope: document.getElementById('tScope').value.trim(),
-        estCost: Number(document.getElementById('tCost').value || 0),
-        status: document.getElementById('tStatus').value,
-        date: new Date().toISOString().slice(0, 10)
-      });
-      saveState();
-      showToast('تمت إضافة التذكرة');
-      render();
-    }
-
-    function quickTicketStatus(id, status) {
-      const t = state.tickets.find(x => x.id === id);
-      if (!t) return;
-      t.status = status;
-      saveState();
-      showToast('تم تحديث حالة التذكرة');
-    }
-
-    function editTicketModal(id) {
-      const t = state.tickets.find(x => x.id === id);
-      if (!t) return;
-      openModal(`تعديل التذكرة ${t.code}`, `
-        <div class="form-grid">
-          <div class="form-group">
-            <label>العميل</label>
-            <select id="etCust">
-              ${state.customers.map(c => `<option value="${c.id}" ${c.id === t.customerId ? 'selected' : ''}>${c.name}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label>نوع الخدمة</label>
-            <input type="text" id="etService" value="${t.serviceType}" />
-          </div>
-          <div class="form-group full">
-            <label>الوصف</label>
-            <input type="text" id="etScope" value="${t.scope}" />
-          </div>
-          <div class="form-group">
-            <label>التكلفة التقديرية</label>
-            <input type="number" id="etCost" value="${t.estCost}" />
-          </div>
-          <div class="form-group">
-            <label>الحالة</label>
-            <select id="etStatus">
-              <option value="new" ${t.status === 'new' ? 'selected' : ''}>جديد</option>
-              <option value="in_progress" ${t.status === 'in_progress' ? 'selected' : ''}>قيد التنفيذ</option>
-              <option value="waiting_part" ${t.status === 'waiting_part' ? 'selected' : ''}>بانتظار قطعة</option>
-              <option value="ready" ${t.status === 'ready' ? 'selected' : ''}>جاهز للتسليم</option>
-              <option value="delivered" ${t.status === 'delivered' ? 'selected' : ''}>تم التسليم</option>
-            </select>
-          </div>
-        </div>
-        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
-          <button class="btn btn-primary" onclick="saveTicketEdit(${t.id})">حفظ التعديل</button>
-        </div>
-      `);
-    }
-
-    function saveTicketEdit(id) {
-      const t = state.tickets.find(x => x.id === id);
-      if (!t) return;
-      t.customerId = Number(document.getElementById('etCust').value);
-      t.serviceType = document.getElementById('etService').value.trim();
-      t.scope = document.getElementById('etScope').value.trim();
-      t.estCost = Number(document.getElementById('etCost').value || 0);
-      t.status = document.getElementById('etStatus').value;
-      saveState();
-      closeModal();
-      showToast('تم تعديل التذكرة');
-      render();
-    }
-
-    function deleteTicket(id) {
-      const idx = state.tickets.findIndex(x => x.id === id);
-      if (idx === -1) return;
-      if (!confirm('هل أنت متأكد من حذف هذه التذكرة؟')) return;
-      state.tickets.splice(idx, 1);
-      saveState();
-      showToast('تم حذف التذكرة');
-      render();
-    }
-
     /* Inventory */
     function renderInventory(el) {
       el.innerHTML = `
-        <div class="card" style="margin-bottom:18px;">
-          <h3>إضافة خدمة للبيـع</h3>
-          <form onsubmit="addProduct(event)" class="form-grid">
-            <div class="form-group">
-              <label>اسم الخدمة *</label>
-              <input type="text" id="pName" required placeholder="مثال: صيانة لابتوب أو تركيب كاميرات" />
-            </div>
-            <div class="form-group">
-              <label>كود الخدمة</label>
-              <input type="text" id="pCode" placeholder="SRV-001" />
-            </div>
-            <div class="form-group">
-              <label>سعر البيع (ج.م)</label>
-              <input type="number" id="pPrice" value="0" required />
-            </div>
-            <div class="form-group full">
-              <button class="btn btn-primary" type="submit">إضافة الخدمة</button>
-            </div>
-          </form>
-        </div>
-
         <div class="card">
-          <h3>قائمة الخدمات والأسعار</h3>
+          <h3>الخدمة المعتمدة</h3>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>الكود</th><th>الخدمة</th><th>سعر البيع</th><th>إجراءات</th></tr></thead>
-              <tbody>
-                ${state.products.filter(p => p.isService).map(p => `
-                  <tr>
-                    <td>${p.code || '—'}</td>
-                    <td><strong>${p.name}</strong></td>
-                    <td><strong>${formatMoney(p.price)}</strong></td>
-                    <td class="action-btns">
-                      <button class="btn btn-outline btn-sm" onclick="editProductModal(${p.id})">تعديل</button>
-                      <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">حذف</button>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
+              <thead><tr><th>اسم الخدمة</th><th>الكود</th><th>السعر الافتراضي</th><th>طريقة التسعير</th></tr></thead>
+              <tbody><tr><td><strong>جيجا</strong></td><td>GIGA</td><td><strong>${formatMoney(150)}</strong></td><td>يمكن تعديل السعر داخل كل فاتورة قبل الحفظ</td></tr></tbody>
             </table>
           </div>
+          <p style="color:var(--muted);margin-top:14px;">لا يوجد مخزون أو منتجات أو كميات. يتم تسجيل الخدمة فقط، ويُعتمد سعر 150 جنيه تلقائيًا ويمكن تغييره في الفاتورة حسب الاتفاق.</p>
         </div>
       `;
-    }
-
-    function addProduct(e) {
-      e.preventDefault();
-      const nextId = state.products.reduce((m, p) => Math.max(m, p.id), 0) + 1;
-      state.products.push({
-        id: nextId,
-        name: document.getElementById('pName').value.trim(),
-        code: document.getElementById('pCode').value.trim(),
-        category: 'خدمات',
-        isService: true,
-        cost: 0,
-        price: Number(document.getElementById('pPrice').value || 0),
-        stock: 999,
-        minStock: 2
-      });
-      saveState();
-      showToast('تمت إضافة الصنف');
-      render();
-    }
-
-    function editProductModal(id) {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      openModal(`تعديل الصنف: ${p.name}`, `
-        <div class="form-grid">
-          <div class="form-group">
-            <label>الاسم</label>
-            <input type="text" id="epName" value="${p.name}" />
-          </div>
-          <div class="form-group">
-            <label>الكود</label>
-            <input type="text" id="epCode" value="${p.code || ''}" />
-          </div>
-          <div class="form-group">
-            <label>سعر البيع</label>
-            <input type="number" id="epPrice" value="${p.price}" />
-          </div>
-        </div>
-        <div style="margin-top:14px;display:flex;justify-content:flex-end;">
-          <button class="btn btn-primary" onclick="saveProductEdit(${p.id})">حفظ التعديل</button>
-        </div>
-      `);
-    }
-
-    function saveProductEdit(id) {
-      const p = state.products.find(x => x.id === id);
-      if (!p) return;
-      p.name = document.getElementById('epName').value.trim();
-      p.code = document.getElementById('epCode').value.trim();
-      p.cost = 0;
-      p.price = Number(document.getElementById('epPrice').value || 0);
-      saveState();
-      closeModal();
-      showToast('تم تعديل الصنف');
-      render();
-    }
-
-    function deleteProduct(id) {
-      const idx = state.products.findIndex(x => x.id === id);
-      if (idx === -1) return;
-      if (!confirm('هل أنت متأكد من حذف هذا الصنف؟')) return;
-      state.products.splice(idx, 1);
-      saveState();
-      showToast('تم حذف الصنف');
-      render();
     }
 
     /* Expenses */
@@ -3356,6 +3026,7 @@
       reader.onload = (e) => {
         try {
           state = { ...structuredClone(defaultData), ...JSON.parse(e.target.result) };
+          normalizeServiceCatalog(state);
           saveState();
           showToast('تمت استعادة النسخة الاحتياطية');
           render();
@@ -3369,6 +3040,7 @@
     function resetDemoData() {
       if (!confirm('هل تريد إعادة ضبط جميع البيانات إلى القيم الافتراضية؟')) return;
       state = structuredClone(defaultData);
+      normalizeServiceCatalog(state);
       saveState();
       showToast('تمت إعادة الضبط');
       render();
